@@ -1,0 +1,1 @@
+rm -f data/decks/morte-do-feto-seed.json
