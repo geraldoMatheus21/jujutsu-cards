@@ -1,0 +1,9 @@
+{
+  "id": "20261224-130924-correcao-nobara",
+  "descricao": "Correcao nobara",
+  "script": "scripts/20261224-130924-correcao-nobara.sh",
+  "sha256": "2bcb9fe8612d32ebb1056cacd3811468a67e4c416cd521849354e6c27e34cd5d",
+  "criado_em": "2026-12-24T16:09:25.878Z",
+  "autor": "web:celular",
+  "status": "pendente"
+}
