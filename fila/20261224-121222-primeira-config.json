@@ -1,0 +1,9 @@
+{
+  "id": "20261224-121222-primeira-config",
+  "descricao": "Primeira config",
+  "script": "scripts/20261224-121222-primeira-config.sh",
+  "sha256": "ab82c27f71df7909d2ab5da65a3f757d2073cfd520115c3acd2c0e79cc2f2066",
+  "criado_em": "2026-12-24T15:12:24.394Z",
+  "autor": "web:celular",
+  "status": "pendente"
+}
