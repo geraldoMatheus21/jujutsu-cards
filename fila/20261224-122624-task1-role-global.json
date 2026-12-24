@@ -1,0 +1,9 @@
+{
+  "id": "20261224-122624-task1-role-global",
+  "descricao": "Task1 rolê global",
+  "script": "scripts/20261224-122624-task1-role-global.sh",
+  "sha256": "9868d5bc1ccd8057a432c2699c00f6937498c9189c4e026603c4321ee42bb01d",
+  "criado_em": "2026-12-24T15:26:26.033Z",
+  "autor": "web:celular",
+  "status": "pendente"
+}
