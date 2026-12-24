@@ -1,0 +1,9 @@
+{
+  "id": "20261224-132844-correcao-de-commit",
+  "descricao": "Correção de commit",
+  "script": "scripts/20261224-132844-correcao-de-commit.sh",
+  "sha256": "17b02dbbef855cabd996c2d19cd340faf9aff4b0a5fb121b429dccbc1ff7882d",
+  "criado_em": "2026-12-24T16:28:46.405Z",
+  "autor": "web:celular",
+  "status": "pendente"
+}
