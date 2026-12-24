@@ -1,0 +1,3 @@
+[submodule ".maquinario"]
+	path = .maquinario
+	url = https://github.com/geraldoMatheus21/maquinario-core.git

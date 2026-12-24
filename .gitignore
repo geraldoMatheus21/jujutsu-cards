@@ -1,0 +1,5 @@
+# maquinario - execucao descartavel e logs
+sandbox/*
+!sandbox/.gitkeep
+logs/*
+!logs/.gitkeep
