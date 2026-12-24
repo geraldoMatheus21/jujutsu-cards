@@ -1,0 +1,36 @@
+{
+  "id": "megumi-fushiguro-morte-feto",
+  "name": "Megumi Fushiguro",
+  "arc": "A Morte do Feto Amaldiçoado",
+  "schema_slots": {
+    "1_grau": "2º Grau",
+    "2_categoria_taxonomica": ["Feiticeiro"],
+    "3_pv_base": 28,
+    "4_ea_base": 70,
+    "5_def_base": 4,
+    "6_atk_base": 6,
+    "7_manipulacao_ea": "2º Grau",
+    "8_vocacao": ["Artes Marciais", "Mestre de Shikigami"],
+    "9_inventario": {
+      "weapon_slots": 1,
+      "equipped_weapon": null,
+      "deck_capacity": "padrao",
+      "pending_tasks": []
+    },
+    "10_removido": null,
+    "11_estado_ea_switch": {
+      "ui_control": "foguinho",
+      "default_state": "OFF",
+      "targets": ["TASO", "card"]
+    }
+  },
+  "nivel_barreira": 2,
+  "skills": [
+    {
+      "id": "cortina-de-ocultacao",
+      "nome": "Cortina de Ocultação",
+      "descricao": "Ergue cortina sobre a área; aciona nivel_barreira: 2 (verde-esmeralda).",
+      "efeito": { "nivel_barreira": 2 }
+    }
+  ]
+}
