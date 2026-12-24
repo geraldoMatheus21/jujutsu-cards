@@ -1,0 +1,10 @@
+== maquinario: 20261224-160518-comiiitada
+== inicio: 2026-12-24T19:07:10+0000
+== script: scripts/20261224-160518-comiiitada.sh
+== sha256: 360374d54ddbd4c63a7dac1d181c4b412e0dcc3f0ac4fafb8712eb1bab1eaf90
+
+/home/runner/work/jujutsu-cards/jujutsu-cards/scripts/20261224-160518-comiiitada.sh: line 1: cd: /workspaces/jujutsu-cards: No such file or directory
+
+== fim: 2026-12-24T19:07:10+0000
+== codigo_saida: 1
+== duracao_ms: 18

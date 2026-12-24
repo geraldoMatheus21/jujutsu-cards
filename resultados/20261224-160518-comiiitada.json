@@ -1,0 +1,9 @@
+{
+  "id": "20261224-160518-comiiitada",
+  "codigo_saida": 1,
+  "duracao_ms": 18,
+  "inicio": "2026-12-24T19:07:10+0000",
+  "fim": "2026-12-24T19:07:10+0000",
+  "log": "logs/20261224-160518-comiiitada.log",
+  "saida": "== maquinario: 20261224-160518-comiiitada\n== inicio: 2026-12-24T19:07:10+0000\n== script: scripts/20261224-160518-comiiitada.sh\n== sha256: 360374d54ddbd4c63a7dac1d181c4b412e0dcc3f0ac4fafb8712eb1bab1eaf90\n\n/home/runner/work/jujutsu-cards/jujutsu-cards/scripts/20261224-160518-comiiitada.sh: line 1: cd: /workspaces/jujutsu-cards: No such file or directory\n\n== fim: 2026-12-24T19:07:10+0000\n== codigo_saida: 1\n== duracao_ms: 18"
+}
