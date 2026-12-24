@@ -1,0 +1,9 @@
+{
+  "id": "20261224-135540-correcao-de-diretorio",
+  "descricao": "Correção de diretório",
+  "script": "scripts/20261224-135540-correcao-de-diretorio.sh",
+  "sha256": "9caf48f9d8c728ec08b397c8ceb4a086799e832bc90de6c7137e7cab7e3cae54",
+  "criado_em": "2026-12-24T16:55:42.025Z",
+  "autor": "web:celular",
+  "status": "pendente"
+}
