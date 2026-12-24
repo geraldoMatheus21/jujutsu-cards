@@ -1,0 +1,9 @@
+{
+  "id": "20261224-134730-task-7-manifesto",
+  "descricao": "Task 7 manifesto",
+  "script": "scripts/20261224-134730-task-7-manifesto.sh",
+  "sha256": "06e105337e95b35b61ee7c5ae3194272a6044e8449b7a6bd987c25f91512e804",
+  "criado_em": "2026-12-24T16:47:32.152Z",
+  "autor": "web:celular",
+  "status": "pendente"
+}
