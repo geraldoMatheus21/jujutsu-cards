@@ -1,0 +1,9 @@
+{
+  "id": "20261224-130520-corrigindo-o-megumi",
+  "descricao": "Corrigindo o megumi",
+  "script": "scripts/20261224-130520-corrigindo-o-megumi.sh",
+  "sha256": "0f1913c97e372b386eacef28b8eff7703913e4e3e8bee9379f650a4263279a6f",
+  "criado_em": "2026-12-24T16:05:22.741Z",
+  "autor": "web:celular",
+  "status": "pendente"
+}
