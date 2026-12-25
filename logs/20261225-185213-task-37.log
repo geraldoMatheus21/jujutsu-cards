@@ -1,0 +1,11 @@
+== maquinario: 20261225-185213-task-37
+== inicio: 2026-12-25T21:53:46+0000
+== script: scripts/20261225-185213-task-37.sh
+== sha256: e360943409359faec099943a5e1a822b47c3879f58d6bd8397e09be1ee670327
+
+==> task-37-write: data/loader.ts
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/data/loader.ts criado
+
+== fim: 2026-12-25T21:53:46+0000
+== codigo_saida: 0
+== duracao_ms: 32

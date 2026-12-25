@@ -1,0 +1,9 @@
+{
+  "id": "20261225-185213-task-37",
+  "codigo_saida": 0,
+  "duracao_ms": 32,
+  "inicio": "2026-12-25T21:53:46+0000",
+  "fim": "2026-12-25T21:53:46+0000",
+  "log": "logs/20261225-185213-task-37.log",
+  "saida": "== maquinario: 20261225-185213-task-37\n== inicio: 2026-12-25T21:53:46+0000\n== script: scripts/20261225-185213-task-37.sh\n== sha256: e360943409359faec099943a5e1a822b47c3879f58d6bd8397e09be1ee670327\n\n==> task-37-write: data/loader.ts\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/data/loader.ts criado\n\n== fim: 2026-12-25T21:53:46+0000\n== codigo_saida: 0\n== duracao_ms: 32"
+}
