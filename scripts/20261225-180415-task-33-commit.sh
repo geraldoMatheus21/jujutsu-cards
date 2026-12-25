@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# task-33-commit.sh — commita src/types/game.ts
+set -euo pipefail
+
+echo "==> task-33-commit: types/game.ts"
+
+RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
+FILE="src/types/game.ts"
+[ -f "$RAIZ/$FILE" ] || { echo "ERRO: $FILE não existe em $RAIZ" >&2; exit 1; }
+
+cd "$RAIZ"
+BRANCH="$(git rev-parse --abbrev-ref HEAD)"
+[ "$BRANCH" = "main" ] || echo "AVISO: branch '$BRANCH' (spec pede 'main')" >&2
+
+git add "$FILE"
+if git diff --cached --quiet; then echo "SKIP: nada pra commitar (já em dia)"; exit 0; fi
+git commit -m "feat(types): task-33 — tipos de combate e jogador (JogadorEstado, PartidaEstado, fases, ações)"
+echo "OK: commit $(git rev-parse --short HEAD) @ $BRANCH"
