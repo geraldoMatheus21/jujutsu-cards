@@ -1,0 +1,11 @@
+== maquinario: 20261225-163937-task-27b-commit
+== inicio: 2026-12-25T19:44:12+0000
+== script: scripts/20261225-163937-task-27b-commit.sh
+== sha256: 51bf38e15ec85c3e74a10241a7ea1b933b0b601bd36facbb56a8a3c38bd013d1
+
+==> task-27b-commit: engine/torcer.ts (+sem_cura guard +sangramento_ativo)
+SKIP: nada pra commitar (já em dia)
+
+== fim: 2026-12-25T19:44:12+0000
+== codigo_saida: 0
+== duracao_ms: 27
