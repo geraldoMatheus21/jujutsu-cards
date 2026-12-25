@@ -1,0 +1,11 @@
+== maquinario: 20261225-140529-task-15-yuji-tosama
+== inicio: 2026-12-25T17:06:11+0000
+== script: scripts/20261225-140529-task-15-yuji-tosama.sh
+== sha256: a120800909b0dab130bbfaba319765af196d3c49324e080ff31225184836930d
+
+==> task-15-write: ficha 01 (Yuji) — resolve pendência da faca
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/data/characters/01-yuji-itadori-morte-feto.json atualizado
+
+== fim: 2026-12-25T17:06:11+0000
+== codigo_saida: 0
+== duracao_ms: 33
