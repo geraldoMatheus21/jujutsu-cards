@@ -1,0 +1,11 @@
+== maquinario: 20261225-132936-cards-tsx-commit-task-12
+== inicio: 2026-12-25T16:30:47+0000
+== script: scripts/20261225-132936-cards-tsx-commit-task-12.sh
+== sha256: 969c0e3fdfff890c69105d0737914a9c8c3fd6e069335a12f334d3721249ad91
+
+==> task-12-commit: components/CardPersonagem.tsx
+SKIP: nada pra commitar (já em dia)
+
+== fim: 2026-12-25T16:30:47+0000
+== codigo_saida: 0
+== duracao_ms: 50
