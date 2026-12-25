@@ -1,0 +1,9 @@
+{
+  "id": "20261225-115329-task-9-switch-ea",
+  "codigo_saida": 0,
+  "duracao_ms": 84,
+  "inicio": "2026-12-25T14:55:27+0000",
+  "fim": "2026-12-25T14:55:27+0000",
+  "log": "logs/20261225-115329-task-9-switch-ea.log",
+  "saida": "== maquinario: 20261225-115329-task-9-switch-ea\n== inicio: 2026-12-25T14:55:27+0000\n== script: scripts/20261225-115329-task-9-switch-ea.sh\n== sha256: 615e68856ee12dc2b8b1aea451d615c163d9c8371de022511ee40854de558ef7\n\n==> task-9-write: engine/switchEa.ts\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/switchEa.ts criado\n\n== fim: 2026-12-25T14:55:27+0000\n== codigo_saida: 0\n== duracao_ms: 84"
+}

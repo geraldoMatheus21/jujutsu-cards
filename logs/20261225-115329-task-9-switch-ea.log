@@ -1,0 +1,11 @@
+== maquinario: 20261225-115329-task-9-switch-ea
+== inicio: 2026-12-25T14:55:27+0000
+== script: scripts/20261225-115329-task-9-switch-ea.sh
+== sha256: 615e68856ee12dc2b8b1aea451d615c163d9c8371de022511ee40854de558ef7
+
+==> task-9-write: engine/switchEa.ts
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/switchEa.ts criado
+
+== fim: 2026-12-25T14:55:27+0000
+== codigo_saida: 0
+== duracao_ms: 84
