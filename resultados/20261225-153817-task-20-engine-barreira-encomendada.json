@@ -1,0 +1,9 @@
+{
+  "id": "20261225-153817-task-20-engine-barreira-encomendada",
+  "codigo_saida": 0,
+  "duracao_ms": 921,
+  "inicio": "2026-12-25T18:39:23+0000",
+  "fim": "2026-12-25T18:39:24+0000",
+  "log": "logs/20261225-153817-task-20-engine-barreira-encomendada.log",
+  "saida": "== maquinario: 20261225-153817-task-20-engine-barreira-encomendada\n== inicio: 2026-12-25T18:39:23+0000\n== script: scripts/20261225-153817-task-20-engine-barreira-encomendada.sh\n== sha256: 4e38ce632eb1f1f5c79d21236a315a937bc988d1e12e7d980ecdb8fe86997deb\n\n==> task-20-write: engine/barreiraEncomendada.ts\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/barreiraEncomendada.ts criado\n\n== fim: 2026-12-25T18:39:24+0000\n== codigo_saida: 0\n== duracao_ms: 921"
+}
