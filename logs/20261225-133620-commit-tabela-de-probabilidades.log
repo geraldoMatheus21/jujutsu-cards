@@ -1,0 +1,11 @@
+== maquinario: 20261225-133620-commit-tabela-de-probabilidades
+== inicio: 2026-12-25T16:36:54+0000
+== script: scripts/20261225-133620-commit-tabela-de-probabilidades.sh
+== sha256: 3462b6a37c0d2cf0a184e6986afb713e1b1e047b8458bb78c59b282bbfcf4d22
+
+==> task-13-commit: components/TabelaProbabilidade.tsx
+SKIP: nada pra commitar (já em dia)
+
+== fim: 2026-12-25T16:36:54+0000
+== codigo_saida: 0
+== duracao_ms: -437
