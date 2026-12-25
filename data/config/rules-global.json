@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "nome": "Jujutsu Kaisen RPG — Regras Globais",
   "arc": "A Morte do Feto Amaldiçoado",
   "tabelas": {
@@ -70,7 +70,17 @@
       "Especial": 1.80,
       "Especial Calamidade": 2.20
     },
-    "regra": "Nível de luta usa a mesma escala de graus do feiticeiro. A eficácia dos golpes de arte marcial e das técnicas de luta escala por eficacia_mult[nivel_luta]."
+    "regra": "[LEGADO] Escala de nível de luta usada por barreiraEncomendada.ts (task 20). Mantida intacta para retrocompatibilidade — não remover. A curva de combate (acerto + dano) vive em nivel_luta_curva."
+  },
+  "nivel_luta_curva": {
+    "regra": "Curva de combate baseada em nivel_luta (1-5), independente do switch_ea_mult. multiplicador_acerto afeta a chance de acerto de golpes; multiplicador_dano afeta o dano base de artes marciais.",
+    "niveis": {
+      "1": { "multiplicador_acerto": 1.00, "multiplicador_dano": 1.00 },
+      "2": { "multiplicador_acerto": 1.10, "multiplicador_dano": 1.15 },
+      "3": { "multiplicador_acerto": 1.20, "multiplicador_dano": 1.30 },
+      "4": { "multiplicador_acerto": 1.30, "multiplicador_dano": 1.45 },
+      "5": { "multiplicador_acerto": 1.40, "multiplicador_dano": 1.60 }
+    }
   },
   "cartas": {
     "tipos": {
@@ -110,10 +120,7 @@
     },
     "distribuicao": {
       "regra": "Turno padrão: 3 cartas de arte_marcial/esquiva + 1 carta de outro tipo. Tipos exclusivos não entram na distribuição.",
-      "por_turno": {
-        "arte_marcial_ou_esquiva": 3,
-        "outro_tipo": 1
-      }
+      "por_turno": { "arte_marcial_ou_esquiva": 3, "outro_tipo": 1 }
     }
   },
   "barreira_encomendada": {
@@ -129,6 +136,8 @@
     "uso_unico": true,
     "pode_ser_permanente": true,
     "flags_ficha": ["pacto_vinculativo_usado", "pacto_vinculativo_ativo"],
+    "BUFF_FEITICO_MULT": 1.10,
+    "BUFF_STATUS_RESTRICAO_MULT": 1.20,
     "ui": { "botao": "pacto_vinculativo", "local": "painel do player", "habilitado_apos_uso": false }
   },
   "itens": {
