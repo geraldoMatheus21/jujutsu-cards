@@ -1,0 +1,11 @@
+== maquinario: 20261225-180135-task-33
+== inicio: 2026-12-25T21:02:22+0000
+== script: scripts/20261225-180135-task-33.sh
+== sha256: 7b206baa2079547e7e0b89193987c334e7ffceeea60add3fcdb9d441d73275f1
+
+==> task-33-write: types/game.ts
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/types/game.ts criado
+
+== fim: 2026-12-25T21:02:22+0000
+== codigo_saida: 0
+== duracao_ms: 27
