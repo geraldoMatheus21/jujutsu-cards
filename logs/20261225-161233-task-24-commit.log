@@ -1,0 +1,11 @@
+== maquinario: 20261225-161233-task-24-commit
+== inicio: 2026-12-25T19:13:34+0000
+== script: scripts/20261225-161233-task-24-commit.sh
+== sha256: eb1f05a8f8464108a55341cccd9a670e792351ef713453b7ba8182d830485706
+
+==> task-24-commit: rules-global.json (+buff pact constants +nivel_luta_curva)
+SKIP: nada pra commitar (já em dia)
+
+== fim: 2026-12-25T19:13:34+0000
+== codigo_saida: 0
+== duracao_ms: 28
