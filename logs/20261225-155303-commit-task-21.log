@@ -1,0 +1,11 @@
+== maquinario: 20261225-155303-commit-task-21
+== inicio: 2026-12-25T18:55:05+0000
+== script: scripts/20261225-155303-commit-task-21.sh
+== sha256: 18682259821709a436c461638479d6a573d7b2ce26ab66733d35de29d2b10a31
+
+==> task-21-commit: docs/tasks.md
+SKIP: nada pra commitar (já em dia)
+
+== fim: 2026-12-25T18:55:05+0000
+== codigo_saida: 0
+== duracao_ms: 17
