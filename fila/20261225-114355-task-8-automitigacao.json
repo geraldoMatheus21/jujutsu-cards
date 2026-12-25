@@ -1,0 +1,9 @@
+{
+  "id": "20261225-114355-task-8-automitigacao",
+  "descricao": "Task 8 automitigação",
+  "script": "scripts/20261225-114355-task-8-automitigacao.sh",
+  "sha256": "01247f8f2944adbbfb562288db067f24a3a53938abf036e7b1c57b1665dd0723",
+  "criado_em": "2026-12-25T14:43:57.315Z",
+  "autor": "web:celular",
+  "status": "pendente"
+}
