@@ -1,0 +1,9 @@
+{
+  "id": "20261225-150048-commit-task-16",
+  "codigo_saida": 0,
+  "duracao_ms": 21,
+  "inicio": "2026-12-25T18:03:04+0000",
+  "fim": "2026-12-25T18:03:04+0000",
+  "log": "logs/20261225-150048-commit-task-16.log",
+  "saida": "== maquinario: 20261225-150048-commit-task-16\n== inicio: 2026-12-25T18:03:04+0000\n== script: scripts/20261225-150048-commit-task-16.sh\n== sha256: 6c5312b7a0d09966a66f013962b142b21ca91d6b0db810f07c0b8d02929a6b91\n\n==> task-16-commit: rules-global.json (+cartas, +nivel_luta, +barreira, +pacto)\nSKIP: nada pra commitar (já em dia)\n\n== fim: 2026-12-25T18:03:04+0000\n== codigo_saida: 0\n== duracao_ms: 21"
+}
