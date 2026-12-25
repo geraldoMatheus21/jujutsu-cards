@@ -1,5 +1,5 @@
 {
-  "version": "1.4.1",
+  "version": "1.5.0",
   "nome": "Jujutsu Kaisen RPG — Regras Globais",
   "arc": "A Morte do Feto Amaldiçoado",
   "tabelas": {
@@ -111,11 +111,180 @@
     },
     "artes_marciais": {
       "regra": "4 artes marciais, cada uma com 4 técnicas. Eficácia escala com nivel_luta do feiticeiro.",
+      "alcances_validos": ["corpo-a-corpo", "curta", "media", "longa"],
       "artes": [
-        { "id": "arte-1", "nome": "", "tecnicas": [] },
-        { "id": "arte-2", "nome": "", "tecnicas": [] },
-        { "id": "arte-3", "nome": "", "tecnicas": [] },
-        { "id": "arte-4", "nome": "", "tecnicas": [] }
+        {
+          "id": "punho-divergente",
+          "nome": "Punho Divergente",
+          "descricao": "Estilo baseado em impacto com energia amaldiçoada atrasada — assinatura de Yuji Itadori.",
+          "tecnicas": [
+            {
+              "id": "pd-manji-kick",
+              "nome": "Manji Kick",
+              "custo_ea": 1,
+              "modificador_acerto": 1.10,
+              "modificador_dano": 1.20,
+              "alcance": "corpo-a-corpo",
+              "efeito_adicional": null
+            },
+            {
+              "id": "pd-golpe-duplo",
+              "nome": "Golpe Duplo",
+              "custo_ea": 2,
+              "modificador_acerto": 1.15,
+              "modificador_dano": 1.35,
+              "alcance": "corpo-a-corpo",
+              "efeito_adicional": null
+            },
+            {
+              "id": "pd-black-flash",
+              "nome": "Black Flash",
+              "custo_ea": 3,
+              "modificador_acerto": 0.90,
+              "modificador_dano": 2.00,
+              "alcance": "corpo-a-corpo",
+              "efeito_adicional": { "tipo": "critico_especial", "nota": "ignora parte da defesa do alvo" }
+            },
+            {
+              "id": "pd-impacto-divergente",
+              "nome": "Impacto Divergente",
+              "custo_ea": 2,
+              "modificador_acerto": 1.05,
+              "modificador_dano": 1.50,
+              "alcance": "corpo-a-corpo",
+              "efeito_adicional": { "tipo": "dano_atrasado", "turnos": 1, "dano_percentual": 0.50 }
+            }
+          ]
+        },
+        {
+          "id": "estilo-sombras",
+          "nome": "Estilo das Sombras",
+          "descricao": "Combate corpo-a-corpo sincronizado com shikigamis das Dez Sombras — assinatura de Megumi Fushiguro.",
+          "tecnicas": [
+            {
+              "id": "es-passo-sombrio",
+              "nome": "Passo Sombrio",
+              "custo_ea": 1,
+              "modificador_acerto": 1.20,
+              "modificador_dano": 1.10,
+              "alcance": "corpo-a-corpo",
+              "efeito_adicional": { "tipo": "mobilidade", "casas": 2 }
+            },
+            {
+              "id": "es-golpe-sombras",
+              "nome": "Golpe das Sombras",
+              "custo_ea": 2,
+              "modificador_acerto": 1.15,
+              "modificador_dano": 1.35,
+              "alcance": "corpo-a-corpo",
+              "efeito_adicional": { "tipo": "empurrao", "casas": 2 }
+            },
+            {
+              "id": "es-lamina-sombra",
+              "nome": "Lâmina de Sombra",
+              "custo_ea": 2,
+              "modificador_acerto": 1.10,
+              "modificador_dano": 1.45,
+              "alcance": "corpo-a-corpo",
+              "efeito_adicional": { "tipo": "sangramento", "dano_por_turno": 3, "turnos": 2 }
+            },
+            {
+              "id": "es-invocacao-apoio",
+              "nome": "Invocação de Apoio",
+              "custo_ea": 3,
+              "modificador_acerto": 1.00,
+              "modificador_dano": 1.25,
+              "alcance": "corpo-a-corpo",
+              "efeito_adicional": { "tipo": "invoca_shikigami", "shikigami_id": "dez-sombras-generico" }
+            }
+          ]
+        },
+        {
+          "id": "karate-energia",
+          "nome": "Karatê de Energia",
+          "descricao": "Refinamento de golpes corpo-a-corpo com energia amaldiçoada — estilo acessível a feiticeiros de alto grau.",
+          "tecnicas": [
+            {
+              "id": "ke-palma-ea",
+              "nome": "Palma de EA",
+              "custo_ea": 1,
+              "modificador_acerto": 1.10,
+              "modificador_dano": 1.15,
+              "alcance": "corpo-a-corpo",
+              "efeito_adicional": null
+            },
+            {
+              "id": "ke-chute-reforcado",
+              "nome": "Chute Reforçado",
+              "custo_ea": 2,
+              "modificador_acerto": 1.15,
+              "modificador_dano": 1.30,
+              "alcance": "corpo-a-corpo",
+              "efeito_adicional": null
+            },
+            {
+              "id": "ke-punho-concentrado",
+              "nome": "Punho Concentrado",
+              "custo_ea": 2,
+              "modificador_acerto": 1.05,
+              "modificador_dano": 1.45,
+              "alcance": "corpo-a-corpo",
+              "efeito_adicional": { "tipo": "critico_ponto_fraco" }
+            },
+            {
+              "id": "ke-barragem-ea",
+              "nome": "Barragem de EA",
+              "custo_ea": 3,
+              "modificador_acerto": 0.95,
+              "modificador_dano": 1.55,
+              "alcance": "corpo-a-corpo",
+              "efeito_adicional": { "tipo": "atordoamento", "turnos": 1 }
+            }
+          ]
+        },
+        {
+          "id": "combate-tatico",
+          "nome": "Combate Tático Jujutsu",
+          "descricao": "Estilo cirúrgico baseado em proporção, ponto fraco e controle de oportunidade — assinatura de Kento Nanami.",
+          "tecnicas": [
+            {
+              "id": "ct-golpe-proporcional",
+              "nome": "Golpe Proporcional",
+              "custo_ea": 2,
+              "modificador_acerto": 1.20,
+              "modificador_dano": 1.30,
+              "alcance": "corpo-a-corpo",
+              "efeito_adicional": { "tipo": "ponto_fraco", "proporcao": [7, 3] }
+            },
+            {
+              "id": "ct-corte-oportunidade",
+              "nome": "Corte de Oportunidade",
+              "custo_ea": 1,
+              "modificador_acerto": 1.25,
+              "modificador_dano": 1.15,
+              "alcance": "corpo-a-corpo",
+              "efeito_adicional": { "tipo": "contra_ataque", "bonus": 0.15 }
+            },
+            {
+              "id": "ct-finta-estrategica",
+              "nome": "Finta Estratégica",
+              "custo_ea": 1,
+              "modificador_acerto": 1.30,
+              "modificador_dano": 1.10,
+              "alcance": "corpo-a-corpo",
+              "efeito_adicional": { "tipo": "evasao", "bonus": 0.20 }
+            },
+            {
+              "id": "ct-finalizar-proporcao",
+              "nome": "Finalizar Proporção",
+              "custo_ea": 3,
+              "modificador_acerto": 1.10,
+              "modificador_dano": 1.60,
+              "alcance": "corpo-a-corpo",
+              "efeito_adicional": { "tipo": "critico_execucao", "condicao": "pv_alvo_abaixo_50pct" }
+            }
+          ]
+        }
       ]
     },
     "distribuicao": {
