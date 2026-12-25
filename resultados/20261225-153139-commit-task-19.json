@@ -1,0 +1,9 @@
+{
+  "id": "20261225-153139-commit-task-19",
+  "codigo_saida": 0,
+  "duracao_ms": 18,
+  "inicio": "2026-12-25T18:33:42+0000",
+  "fim": "2026-12-25T18:33:42+0000",
+  "log": "logs/20261225-153139-commit-task-19.log",
+  "saida": "== maquinario: 20261225-153139-commit-task-19\n== inicio: 2026-12-25T18:33:42+0000\n== script: scripts/20261225-153139-commit-task-19.sh\n== sha256: 3ed7bbb3da2373874118c2cdada7810c210e2651c0f3f7aa55b656586a2dc004\n\n==> task-19-commit: engine/pactoVinculativo.ts\nSKIP: nada pra commitar (já em dia)\n\n== fim: 2026-12-25T18:33:42+0000\n== codigo_saida: 0\n== duracao_ms: 18"
+}
