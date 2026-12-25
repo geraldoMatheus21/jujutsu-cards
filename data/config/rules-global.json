@@ -1,13 +1,16 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "nome": "Jujutsu Kaisen RPG — Regras Globais",
   "arc": "A Morte do Feto Amaldiçoado",
   "tabelas": {
     "graus": {
+      "4º Grau": { "pv_base": [14, 18], "ea_base": [20, 30], "def_base": [1, 2], "atk_base": [2, 3], "switch_ea_mult": 1.10 },
       "3º Grau": { "pv_base": [20, 24], "ea_base": [30, 45], "def_base": [2, 3], "atk_base": [4, 5], "switch_ea_mult": 1.25 },
       "2º Grau": { "pv_base": [26, 32], "ea_base": [50, 75], "def_base": [4, 5], "atk_base": [5, 7], "switch_ea_mult": 1.35 },
+      "Semi-1º Grau": { "pv_base": [32, 36], "ea_base": [75, 95], "def_base": [5, 6], "atk_base": [6, 8], "switch_ea_mult": 1.42 },
       "1º Grau": { "pv_base": [36, 44], "ea_base": [60, 110], "def_base": [6, 8], "atk_base": [7, 9], "switch_ea_mult": 1.50 },
-      "Especial": { "pv_base": [70, 90], "ea_base": [200, 300], "def_base": [12, 15], "atk_base": [14, 18], "switch_ea_mult": 1.80, "flags": ["mugen_no_gojo"] }
+      "Especial": { "pv_base": [70, 90], "ea_base": [200, 300], "def_base": [12, 15], "atk_base": [14, 18], "switch_ea_mult": 1.80, "flags": ["mugen_no_gojo"] },
+      "Especial Calamidade": { "pv_base": [120, 200], "ea_base": [400, 600], "def_base": [22, 30], "atk_base": [24, 35], "switch_ea_mult": 2.20 }
     }
   },
   "ajustes_vocacao": {
@@ -45,12 +48,15 @@
   },
   "raridade": {
     "niveis": {
-      "1": { "nome": "Comum", "peso": 60 },
-      "2": { "nome": "Incomum", "peso": 30 },
-      "3": { "nome": "Raro", "peso": 9 },
-      "4": { "nome": "Épico", "peso": 1 }
+      "1": { "nome": "4º Grau", "grau": "4º Grau" },
+      "2": { "nome": "3º Grau", "grau": "3º Grau" },
+      "3": { "nome": "2º Grau", "grau": "2º Grau" },
+      "4": { "nome": "Semi-1º Grau", "grau": "Semi-1º Grau" },
+      "5": { "nome": "1º Grau", "grau": "1º Grau" },
+      "6": { "nome": "Especial", "grau": "Especial" },
+      "7": { "nome": "Especial Calamidade", "grau": "Especial Calamidade" }
     },
-    "regra": "Rolagem de raridade durante partidas: probabilidade = peso / soma_pesos."
+    "regra": "Raridade = tier do grau do feiticeiro. Item de raridade N corresponde ao grau N (ex: raridade 2 = 3º Grau)."
   },
   "itens": {
     "faca-amaldicoada": {
@@ -59,6 +65,7 @@
       "tipo": "arma",
       "categoria": "ferramenta_amaldicoada",
       "raridade": 2,
+      "raridade_grau": "3º Grau",
       "descricao": "Faca com energia amaldiçoada sempre ativa. Não aumenta o alcance do personagem, mas o dano com EA é acima do normal.",
       "efeito": {
         "energia_sempre_ativa": true,
