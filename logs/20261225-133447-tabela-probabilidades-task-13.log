@@ -1,0 +1,11 @@
+== maquinario: 20261225-133447-tabela-probabilidades-task-13
+== inicio: 2026-12-25T16:35:41+0000
+== script: scripts/20261225-133447-tabela-probabilidades-task-13.sh
+== sha256: 45918e29ba4d6701a0ee432340d1d1f1a4a9da086f0885ad10aba87f7b159315
+
+==> task-13-write: components/TabelaProbabilidade.tsx
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/components/TabelaProbabilidade.tsx criado
+
+== fim: 2026-12-25T16:35:41+0000
+== codigo_saida: 0
+== duracao_ms: 45
