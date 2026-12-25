@@ -1,0 +1,11 @@
+== maquinario: 20261225-130454-task-11-commit
+== inicio: 2026-12-25T16:05:42+0000
+== script: scripts/20261225-130454-task-11-commit.sh
+== sha256: 0ccb34193dc57d948e3087d606245de9167232bd62ad5b102dcd14d91da2a0a5
+
+==> task-11-commit: engine/prego.ts
+SKIP: nada pra commitar (já em dia)
+
+== fim: 2026-12-25T16:05:42+0000
+== codigo_saida: 0
+== duracao_ms: 24
