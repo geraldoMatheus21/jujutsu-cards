@@ -1,0 +1,9 @@
+{
+  "id": "20261225-152944-task-19-pacto-vinculativo",
+  "descricao": "Task 19 pacto vinculativo",
+  "script": "scripts/20261225-152944-task-19-pacto-vinculativo.sh",
+  "sha256": "bf488855f59c5848f4bc22364b2ba55ecfc06a7dde89c57c37e66da6a5c84fd3",
+  "criado_em": "2026-12-25T18:29:46.229Z",
+  "autor": "web:celular",
+  "status": "pendente"
+}
