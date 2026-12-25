@@ -1,0 +1,9 @@
+{
+  "id": "20261225-162811-task-27a",
+  "codigo_saida": 0,
+  "duracao_ms": 43,
+  "inicio": "2026-12-25T19:29:07+0000",
+  "fim": "2026-12-25T19:29:07+0000",
+  "log": "logs/20261225-162811-task-27a.log",
+  "saida": "== maquinario: 20261225-162811-task-27a\n== inicio: 2026-12-25T19:29:07+0000\n== script: scripts/20261225-162811-task-27a.sh\n== sha256: d8ba04a3da334adf235b21a6af2619a6bbb3beccfb2d4636c791abd31d00418b\n\n==> task-27a-write: rules-global.json (faca: flat + mult)\nAVISO: atualizando /home/runner/work/jujutsu-cards/jujutsu-cards/data/config/rules-global.json (diff abaixo; git preserva versão anterior)\n--- /home/runner/work/jujutsu-cards/jujutsu-cards/data/config/rules-global.json\t2026-12-25 19:29:01.774709907 +0000\n+++ /tmp/tmp.HYV6FNKm4X\t2026-12-25 19:29:07.555328350 +0000\n@@ -1,5 +1,5 @@\n {\n-  \"version\": \"1.4.0\",\n+  \"version\": \"1.4.1\",\n   \"nome\": \"Jujutsu Kaisen RPG — Regras Globais\",\n   \"arc\": \"A Morte do Feto Amaldiçoado\",\n   \"tabelas\": {\n@@ -149,12 +149,13 @@\n       \"tipo_carta\": \"ferramenta\",\n       \"raridade\": 2,\n       \"raridade_grau\": \"3º Grau\",\n-      \"descricao\": \"Faca com energia amaldiçoada sempre ativa. Não aumenta o alcance do personagem, mas o dano com EA é acima do normal.\",\n+      \"descricao\": \"Faca com energia amaldiçoada sempre ativa. Não aumenta o alcance do personagem; o dano com EA é acima do normal (plano + multiplicador).\",\n       \"efeito\": {\n         \"energia_sempre_ativa\": true,\n         \"nao_desligavel\": true,\n         \"range_bonus\": 0,\n         \"dano_ea_mult\": 1.5,\n+        \"dano_ea_flat\": 3,\n         \"dano_ea_bonus\": \"acima_do_normal\"\n       }\n     }\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/data/config/rules-global.json atualizado\n\n== fim: 2026-12-25T19:29:07+0000\n== codigo_saida: 0\n== duracao_ms: 43"
+}

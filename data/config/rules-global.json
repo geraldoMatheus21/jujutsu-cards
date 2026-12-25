@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.4.1",
   "nome": "Jujutsu Kaisen RPG — Regras Globais",
   "arc": "A Morte do Feto Amaldiçoado",
   "tabelas": {
@@ -149,12 +149,13 @@
       "tipo_carta": "ferramenta",
       "raridade": 2,
       "raridade_grau": "3º Grau",
-      "descricao": "Faca com energia amaldiçoada sempre ativa. Não aumenta o alcance do personagem, mas o dano com EA é acima do normal.",
+      "descricao": "Faca com energia amaldiçoada sempre ativa. Não aumenta o alcance do personagem; o dano com EA é acima do normal (plano + multiplicador).",
       "efeito": {
         "energia_sempre_ativa": true,
         "nao_desligavel": true,
         "range_bonus": 0,
         "dano_ea_mult": 1.5,
+        "dano_ea_flat": 3,
         "dano_ea_bonus": "acima_do_normal"
       }
     }
