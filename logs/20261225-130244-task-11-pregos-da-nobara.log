@@ -1,0 +1,11 @@
+== maquinario: 20261225-130244-task-11-pregos-da-nobara
+== inicio: 2026-12-25T16:03:55+0000
+== script: scripts/20261225-130244-task-11-pregos-da-nobara.sh
+== sha256: 464937f01a6ae96ce64faa933c3d5aef57af3571b2d4f06ee77fd961ce8214b2
+
+==> task-11-write: engine/prego.ts
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/prego.ts criado
+
+== fim: 2026-12-25T16:03:55+0000
+== codigo_saida: 0
+== duracao_ms: 25
