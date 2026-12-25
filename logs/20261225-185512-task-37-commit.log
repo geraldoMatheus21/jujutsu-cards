@@ -1,0 +1,11 @@
+== maquinario: 20261225-185512-task-37-commit
+== inicio: 2026-12-25T21:56:04+0000
+== script: scripts/20261225-185512-task-37-commit.sh
+== sha256: 17b8faf4c3e1efc1386f7fc5ab489527fbed99dd47d21d7a588fd895705d170d
+
+==> task-37-commit: data/loader.ts
+SKIP: nada pra commitar (já em dia)
+
+== fim: 2026-12-25T21:56:04+0000
+== codigo_saida: 0
+== duracao_ms: 287
