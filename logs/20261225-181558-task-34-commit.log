@@ -1,0 +1,11 @@
+== maquinario: 20261225-181558-task-34-commit
+== inicio: 2026-12-25T21:17:30+0000
+== script: scripts/20261225-181558-task-34-commit.sh
+== sha256: 660a1dc1709f6bb2100db3b860101c73ffc4e768f94b45d8ab1c91b1099821cd
+
+==> task-34-commit: engine/turno.ts
+SKIP: nada pra commitar (já em dia)
+
+== fim: 2026-12-25T21:17:30+0000
+== codigo_saida: 0
+== duracao_ms: 30

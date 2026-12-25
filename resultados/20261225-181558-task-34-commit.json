@@ -1,0 +1,9 @@
+{
+  "id": "20261225-181558-task-34-commit",
+  "codigo_saida": 0,
+  "duracao_ms": 30,
+  "inicio": "2026-12-25T21:17:30+0000",
+  "fim": "2026-12-25T21:17:30+0000",
+  "log": "logs/20261225-181558-task-34-commit.log",
+  "saida": "== maquinario: 20261225-181558-task-34-commit\n== inicio: 2026-12-25T21:17:30+0000\n== script: scripts/20261225-181558-task-34-commit.sh\n== sha256: 660a1dc1709f6bb2100db3b860101c73ffc4e768f94b45d8ab1c91b1099821cd\n\n==> task-34-commit: engine/turno.ts\nSKIP: nada pra commitar (já em dia)\n\n== fim: 2026-12-25T21:17:30+0000\n== codigo_saida: 0\n== duracao_ms: 30"
+}
