@@ -1,0 +1,11 @@
+== maquinario: 20261225-170430-task-29-commit
+== inicio: 2026-12-25T20:05:28+0000
+== script: scripts/20261225-170430-task-29-commit.sh
+== sha256: 02bce0a5ee678ed6c75ef1939a50b2dfd93a35d714d6cf049378aa64b80e548f
+
+==> task-29-commit: rules-global.json (+4 artes marciais x 4 técnicas)
+SKIP: nada pra commitar (já em dia)
+
+== fim: 2026-12-25T20:05:28+0000
+== codigo_saida: 0
+== duracao_ms: 32
