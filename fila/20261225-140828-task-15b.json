@@ -1,0 +1,9 @@
+{
+  "id": "20261225-140828-task-15b",
+  "descricao": "Task 15b",
+  "script": "scripts/20261225-140828-task-15b.sh",
+  "sha256": "409038cbbd1451c4b6e703eaec67d48f1352646b10770c211565e6a26b8cb152",
+  "criado_em": "2026-12-25T17:08:29.641Z",
+  "autor": "web:celular",
+  "status": "pendente"
+}
