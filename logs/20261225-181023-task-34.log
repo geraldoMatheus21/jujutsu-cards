@@ -1,0 +1,11 @@
+== maquinario: 20261225-181023-task-34
+== inicio: 2026-12-25T21:11:45+0000
+== script: scripts/20261225-181023-task-34.sh
+== sha256: fd7f377566b91b41daddf15739829dfcf17e6feb13d07cbf25a31c5adfbae07d
+
+==> task-34-write: engine/turno.ts
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/turno.ts criado
+
+== fim: 2026-12-25T21:11:45+0000
+== codigo_saida: 0
+== duracao_ms: 31
