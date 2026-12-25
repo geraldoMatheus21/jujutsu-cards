@@ -1,0 +1,11 @@
+== maquinario: 20261225-173736-task-32
+== inicio: 2026-12-25T20:38:24+0000
+== script: scripts/20261225-173736-task-32.sh
+== sha256: c9e95d9c8dc46fb9a55af8ba4de6b7c2eeeae4052363057467bf623ae0fd83c3
+
+==> task-32-write: decks/shikigamis-seed.json
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/data/decks/shikigamis-seed.json criado
+
+== fim: 2026-12-25T20:38:24+0000
+== codigo_saida: 0
+== duracao_ms: 26
