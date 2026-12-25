@@ -1,0 +1,9 @@
+{
+  "id": "20261225-162418-task-26-commit",
+  "codigo_saida": 0,
+  "duracao_ms": 592,
+  "inicio": "2026-12-25T19:25:56+0000",
+  "fim": "2026-12-25T19:25:57+0000",
+  "log": "logs/20261225-162418-task-26-commit.log",
+  "saida": "== maquinario: 20261225-162418-task-26-commit\n== inicio: 2026-12-25T19:25:56+0000\n== script: scripts/20261225-162418-task-26-commit.sh\n== sha256: b9a17373ed37b0ea51021b830a550f4e5035da93e0ba79a9639be696cb7d4249\n\n==> task-26-commit: engine/mitigacao.ts (+mitigarComSwitch)\nSKIP: nada pra commitar (já em dia)\n\n== fim: 2026-12-25T19:25:57+0000\n== codigo_saida: 0\n== duracao_ms: 592"
+}
