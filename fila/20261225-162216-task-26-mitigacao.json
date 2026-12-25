@@ -1,0 +1,9 @@
+{
+  "id": "20261225-162216-task-26-mitigacao",
+  "descricao": "task 26 mitigacao",
+  "script": "scripts/20261225-162216-task-26-mitigacao.sh",
+  "sha256": "386cadc6b7069084c293e4b08581bf24eddf1f3619d962b57abe57b4d2219c7a",
+  "criado_em": "2026-12-25T19:22:17.881Z",
+  "autor": "web:celular",
+  "status": "pendente"
+}
