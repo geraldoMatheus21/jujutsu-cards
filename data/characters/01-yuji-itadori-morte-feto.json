@@ -13,7 +13,7 @@
     "8_vocacao": ["Artes Marciais", "Esquiva"],
     "9_inventario": {
       "weapon_slots": 1,
-      "equipped_weapon": null,
+      "equipped_weapon": "faca-amaldicoada",
       "deck_capacity": "padrao",
       "pending_tasks": []
     },
