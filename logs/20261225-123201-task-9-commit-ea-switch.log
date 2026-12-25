@@ -1,0 +1,11 @@
+== maquinario: 20261225-123201-task-9-commit-ea-switch
+== inicio: 2026-12-25T15:32:44+0000
+== script: scripts/20261225-123201-task-9-commit-ea-switch.sh
+== sha256: cb0bfb94e15ae05f8464fd3d882ee6b2d2bb2d20f80773231e8a255df8efc599
+
+==> task-9-commit: engine/switchEa.ts
+SKIP: nada pra commitar (já em dia)
+
+== fim: 2026-12-25T15:32:44+0000
+== codigo_saida: 0
+== duracao_ms: 25
