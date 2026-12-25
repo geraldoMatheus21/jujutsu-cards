@@ -1,0 +1,9 @@
+{
+  "id": "20261225-153817-task-20-engine-barreira-encomendada",
+  "descricao": "Task 20 engine barreira encomendada",
+  "script": "scripts/20261225-153817-task-20-engine-barreira-encomendada.sh",
+  "sha256": "4e38ce632eb1f1f5c79d21236a315a937bc988d1e12e7d980ecdb8fe86997deb",
+  "criado_em": "2026-12-25T18:38:19.521Z",
+  "autor": "web:celular",
+  "status": "pendente"
+}
