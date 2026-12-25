@@ -1,0 +1,11 @@
+== maquinario: 20261225-171114-task-30-commit
+== inicio: 2026-12-25T20:12:43+0000
+== script: scripts/20261225-171114-task-30-commit.sh
+== sha256: f806da4419504be7310e1ce1e0a314663509d5154433d995f1e512808d60a141
+
+==> task-30-commit: rules-global.json (+6 cartas de reação)
+SKIP: nada pra commitar (já em dia)
+
+== fim: 2026-12-25T20:12:44+0000
+== codigo_saida: 0
+== duracao_ms: 119
