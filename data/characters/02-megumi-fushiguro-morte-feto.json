@@ -22,7 +22,8 @@
       "ui_control": "foguinho",
       "default_state": "OFF",
       "targets": ["TASO", "card"]
-    }
+    },
+    "12_nivel_luta": "2º Grau"
   },
   "nivel_barreira": 2,
   "skills": [
@@ -32,5 +33,7 @@
       "descricao": "Ergue cortina sobre a área; aciona nivel_barreira: 2 (verde-esmeralda).",
       "efeito": { "nivel_barreira": 2 }
     }
-  ]
+  ],
+  "pacto_vinculativo_usado": false,
+  "pacto_vinculativo_ativo": false
 }

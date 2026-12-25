@@ -22,7 +22,8 @@
       "ui_control": "foguinho",
       "default_state": "OFF",
       "targets": ["TASO", "card"]
-    }
+    },
+    "12_nivel_luta": "1º Grau"
   },
   "nivel_barreira": 0,
   "skills": [
@@ -38,5 +39,7 @@
       "descricao": "Ativa modo de restrição; bônus de ataque durante a janela ativa.",
       "efeito": { "modo_restricao": true }
     }
-  ]
+  ],
+  "pacto_vinculativo_usado": false,
+  "pacto_vinculativo_ativo": false
 }

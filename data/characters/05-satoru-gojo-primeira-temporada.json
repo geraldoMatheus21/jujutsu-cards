@@ -22,7 +22,8 @@
       "ui_control": "foguinho",
       "default_state": "OFF",
       "targets": ["TASO", "card"]
-    }
+    },
+    "12_nivel_luta": "Especial"
   },
   "nivel_barreira": 4,
   "skills": [
@@ -87,5 +88,7 @@
       "descricao": "Junção de Azul + Vermelho; projétil em linha reta com alcance de 10 casas e dano elevado.",
       "efeito": { "composicao": ["azul", "vermelho"], "alcance_casas": 10 }
     }
-  ]
+  ],
+  "pacto_vinculativo_usado": false,
+  "pacto_vinculativo_ativo": false
 }

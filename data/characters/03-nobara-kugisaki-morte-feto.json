@@ -22,7 +22,8 @@
       "ui_control": "foguinho",
       "default_state": "OFF",
       "targets": ["TASO", "card"]
-    }
+    },
+    "12_nivel_luta": "2º Grau"
   },
   "nivel_barreira": 0,
   "skills": [
@@ -44,5 +45,7 @@
       "descricao": "Dano remoto ao acertar/marcar um prego no inimigo; curta, média e longa distância.",
       "efeito": { "alcances": ["curta", "media", "longa"], "requer_marca_prego": true }
     }
-  ]
+  ],
+  "pacto_vinculativo_usado": false,
+  "pacto_vinculativo_ativo": false
 }

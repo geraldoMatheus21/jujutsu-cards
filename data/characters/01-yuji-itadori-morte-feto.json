@@ -22,8 +22,11 @@
       "ui_control": "foguinho",
       "default_state": "OFF",
       "targets": ["TASO", "card"]
-    }
+    },
+    "12_nivel_luta": "1º Grau"
   },
   "nivel_barreira": 0,
-  "skills": []
+  "skills": [],
+  "pacto_vinculativo_usado": false,
+  "pacto_vinculativo_ativo": false
 }

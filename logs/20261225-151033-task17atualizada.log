@@ -1,0 +1,116 @@
+== maquinario: 20261225-151033-task17atualizada
+== inicio: 2026-12-25T18:11:24+0000
+== script: scripts/20261225-151033-task17atualizada.sh
+== sha256: a1ad1592f8fca0b7ab6042934fe372c47a1673f3efce9116da3761b8f6798aab
+
+==> task-17-write: 5 fichas (+12_nivel_luta +pacto flags)
+AVISO: atualizando /home/runner/work/jujutsu-cards/jujutsu-cards/data/characters/01-yuji-itadori-morte-feto.json (diff abaixo)
+--- /home/runner/work/jujutsu-cards/jujutsu-cards/data/characters/01-yuji-itadori-morte-feto.json	2026-12-25 18:11:18.709614508 +0000
++++ /tmp/tmp.J86mXx5kzD	2026-12-25 18:11:24.859088834 +0000
+@@ -22,8 +22,11 @@
+       "ui_control": "foguinho",
+       "default_state": "OFF",
+       "targets": ["TASO", "card"]
+-    }
++    },
++    "12_nivel_luta": "1º Grau"
+   },
+   "nivel_barreira": 0,
+-  "skills": []
++  "skills": [],
++  "pacto_vinculativo_usado": false,
++  "pacto_vinculativo_ativo": false
+ }
+AVISO: atualizando /home/runner/work/jujutsu-cards/jujutsu-cards/data/characters/02-megumi-fushiguro-morte-feto.json (diff abaixo)
+--- /home/runner/work/jujutsu-cards/jujutsu-cards/data/characters/02-megumi-fushiguro-morte-feto.json	2026-12-25 18:11:18.709665461 +0000
++++ /tmp/tmp.J86mXx5kzD	2026-12-25 18:11:24.866088845 +0000
+@@ -22,7 +22,8 @@
+       "ui_control": "foguinho",
+       "default_state": "OFF",
+       "targets": ["TASO", "card"]
+-    }
++    },
++    "12_nivel_luta": "2º Grau"
+   },
+   "nivel_barreira": 2,
+   "skills": [
+@@ -32,5 +33,7 @@
+       "descricao": "Ergue cortina sobre a área; aciona nivel_barreira: 2 (verde-esmeralda).",
+       "efeito": { "nivel_barreira": 2 }
+     }
+-  ]
++  ],
++  "pacto_vinculativo_usado": false,
++  "pacto_vinculativo_ativo": false
+ }
+AVISO: atualizando /home/runner/work/jujutsu-cards/jujutsu-cards/data/characters/03-nobara-kugisaki-morte-feto.json (diff abaixo)
+--- /home/runner/work/jujutsu-cards/jujutsu-cards/data/characters/03-nobara-kugisaki-morte-feto.json	2026-12-25 18:11:18.709665461 +0000
++++ /tmp/tmp.J86mXx5kzD	2026-12-25 18:11:24.877088864 +0000
+@@ -22,7 +22,8 @@
+       "ui_control": "foguinho",
+       "default_state": "OFF",
+       "targets": ["TASO", "card"]
+-    }
++    },
++    "12_nivel_luta": "2º Grau"
+   },
+   "nivel_barreira": 0,
+   "skills": [
+@@ -44,5 +45,7 @@
+       "descricao": "Dano remoto ao acertar/marcar um prego no inimigo; curta, média e longa distância.",
+       "efeito": { "alcances": ["curta", "media", "longa"], "requer_marca_prego": true }
+     }
+-  ]
++  ],
++  "pacto_vinculativo_usado": false,
++  "pacto_vinculativo_ativo": false
+ }
+AVISO: atualizando /home/runner/work/jujutsu-cards/jujutsu-cards/data/characters/04-kento-nanami-morte-feto.json (diff abaixo)
+--- /home/runner/work/jujutsu-cards/jujutsu-cards/data/characters/04-kento-nanami-morte-feto.json	2026-12-25 18:11:18.709665461 +0000
++++ /tmp/tmp.J86mXx5kzD	2026-12-25 18:11:24.884088875 +0000
+@@ -22,7 +22,8 @@
+       "ui_control": "foguinho",
+       "default_state": "OFF",
+       "targets": ["TASO", "card"]
+-    }
++    },
++    "12_nivel_luta": "1º Grau"
+   },
+   "nivel_barreira": 0,
+   "skills": [
+@@ -38,5 +39,7 @@
+       "descricao": "Ativa modo de restrição; bônus de ataque durante a janela ativa.",
+       "efeito": { "modo_restricao": true }
+     }
+-  ]
++  ],
++  "pacto_vinculativo_usado": false,
++  "pacto_vinculativo_ativo": false
+ }
+AVISO: atualizando /home/runner/work/jujutsu-cards/jujutsu-cards/data/characters/05-satoru-gojo-primeira-temporada.json (diff abaixo)
+--- /home/runner/work/jujutsu-cards/jujutsu-cards/data/characters/05-satoru-gojo-primeira-temporada.json	2026-12-25 18:11:18.709665461 +0000
++++ /tmp/tmp.J86mXx5kzD	2026-12-25 18:11:24.889088884 +0000
+@@ -22,7 +22,8 @@
+       "ui_control": "foguinho",
+       "default_state": "OFF",
+       "targets": ["TASO", "card"]
+-    }
++    },
++    "12_nivel_luta": "Especial"
+   },
+   "nivel_barreira": 4,
+   "skills": [
+@@ -87,5 +88,7 @@
+       "descricao": "Junção de Azul + Vermelho; projétil em linha reta com alcance de 10 casas e dano elevado.",
+       "efeito": { "composicao": ["azul", "vermelho"], "alcance_casas": 10 }
+     }
+-  ]
++  ],
++  "pacto_vinculativo_usado": false,
++  "pacto_vinculativo_ativo": false
+ }
+OK: 5 fichas atualizadas
+
+== fim: 2026-12-25T18:11:24+0000
+== codigo_saida: 0
+== duracao_ms: 57
