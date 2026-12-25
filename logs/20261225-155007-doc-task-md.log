@@ -1,0 +1,11 @@
+== maquinario: 20261225-155007-doc-task-md
+== inicio: 2026-12-25T18:52:04+0000
+== script: scripts/20261225-155007-doc-task-md.sh
+== sha256: 272c968bbf533cdae42551ff9e7ac3565eff3ac847153eefa36acef9ceaeea7f
+
+==> task-21-write: docs/tasks.md
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/docs/tasks.md criado
+
+== fim: 2026-12-25T18:52:04+0000
+== codigo_saida: 0
+== duracao_ms: 63
