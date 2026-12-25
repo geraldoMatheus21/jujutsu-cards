@@ -1,0 +1,11 @@
+== maquinario: 20261225-182210-task-35
+== inicio: 2026-12-25T21:23:39+0000
+== script: scripts/20261225-182210-task-35.sh
+== sha256: 23141c64dde27e92c00203fafec90b9260746302e184c10c9e9e436113f9b088
+
+==> task-35-write: engine/acao.ts
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/acao.ts criado
+
+== fim: 2026-12-25T21:23:39+0000
+== codigo_saida: 0
+== duracao_ms: 33
