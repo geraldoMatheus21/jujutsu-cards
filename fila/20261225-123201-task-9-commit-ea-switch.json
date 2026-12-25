@@ -1,0 +1,9 @@
+{
+  "id": "20261225-123201-task-9-commit-ea-switch",
+  "descricao": "Task 9 commit EA switch",
+  "script": "scripts/20261225-123201-task-9-commit-ea-switch.sh",
+  "sha256": "cb0bfb94e15ae05f8464fd3d882ee6b2d2bb2d20f80773231e8a255df8efc599",
+  "criado_em": "2026-12-25T15:32:02.738Z",
+  "autor": "web:celular",
+  "status": "pendente"
+}
