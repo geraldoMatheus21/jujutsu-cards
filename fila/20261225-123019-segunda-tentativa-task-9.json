@@ -1,0 +1,9 @@
+{
+  "id": "20261225-123019-segunda-tentativa-task-9",
+  "descricao": "Segunda tentativa task 9",
+  "script": "scripts/20261225-123019-segunda-tentativa-task-9.sh",
+  "sha256": "615e68856ee12dc2b8b1aea451d615c163d9c8371de022511ee40854de558ef7",
+  "criado_em": "2026-12-25T15:30:24.376Z",
+  "autor": "web:celular",
+  "status": "pendente"
+}
