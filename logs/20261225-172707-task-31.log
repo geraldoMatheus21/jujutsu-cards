@@ -1,0 +1,11 @@
+== maquinario: 20261225-172707-task-31
+== inicio: 2026-12-25T20:29:26+0000
+== script: scripts/20261225-172707-task-31.sh
+== sha256: 2f448201e45b5c3867feaaa919e263d7048d3ae9181494965bba211702e9d6d3
+
+==> task-31-write: rules-global.json (+5 cartas de condição)
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/data/config/rules-global.json atualizado (condicao: 5 cartas)
+
+== fim: 2026-12-25T20:29:26+0000
+== codigo_saida: 0
+== duracao_ms: 192
