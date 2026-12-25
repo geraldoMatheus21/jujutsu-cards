@@ -1,0 +1,287 @@
+#!/usr/bin/env bash
+# task-33-write.sh — cria src/types/game.ts
+set -euo pipefail
+
+echo "==> task-33-write: types/game.ts"
+
+RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
+FILE="$RAIZ/src/types/game.ts"
+
+TMP="$(mktemp)"
+trap 'rm -f "$TMP"' EXIT
+
+cat > "$TMP" <<'EOF'
+/**
+ * Modelagem de tipos do combate e jogador — Jujutsu Cards (task 33).
+ *
+ * Consumido por:
+ *   - task 34 (engine/turno.ts)
+ *   - task 35 (engine/acao.ts)
+ *   - task 36 (engine/partida.ts)
+ *   - task 39/40 (UI — PainelJogador, ArenaCombate)
+ *
+ * Sem `any`. Reusa tipos de engine/ onde aplicável.
+ */
+
+import type { Grau } from '../engine/mitigacao';
+import type { SwitchEstado } from '../engine/switchEa';
+import type { TorcerStatus } from '../engine/torcer';
+import type { Barreira } from '../engine/barreiraEncomendada';
+import type { Carta } from '../engine/deck';
+import type { Prego } from '../engine/prego';
+
+// ============================================================
+// Identificação
+// ============================================================
+
+export type IdJogador = 'p1' | 'p2';
+
+/** Retorna o id do oponente (o outro jogador). */
+export function oponenteDe(id: IdJogador): IdJogador {
+  return id === 'p1' ? 'p2' : 'p1';
+}
+
+// ============================================================
+// Fases do turno (task 34)
+// ============================================================
+
+export type FaseTurno =
+  | 'inicio'
+  | 'compra'
+  | 'acao'
+  | 'resolucao'
+  | 'fim';
+
+/** Ordem canônica das fases. Task 34 usa isto para avançar. */
+export const FASES_ORDEM: readonly FaseTurno[] = [
+  'inicio',
+  'compra',
+  'acao',
+  'resolucao',
+  'fim',
+];
+
+// ============================================================
+// Ficha base do personagem (espelha JSON em data/characters/)
+// ============================================================
+
+export interface PersonagemBase {
+  id: string;
+  name: string;
+  arc?: string;
+  schema_slots: {
+    '1_grau': Grau;
+    '2_categoria_taxonomica': string[];
+    '3_pv_base': number;
+    '4_ea_base': number;
+    '5_def_base': number;
+    '6_atk_base': number;
+    '7_manipulacao_ea': string;
+    '8_vocacao': string[];
+    '9_inventario': {
+      weapon_slots: number;
+      equipped_weapon: string | null;
+      deck_capacity: string;
+      pending_tasks: string[];
+    };
+    '10_removido': null;
+    '11_estado_ea_switch': {
+      ui_control: string;
+      default_state: SwitchEstado;
+      targets: string[];
+    };
+    '12_nivel_luta': string;
+  };
+  nivel_barreira: 0 | 1 | 2 | 3 | 4;
+  skills: Array<{
+    id: string;
+    nome: string;
+    descricao: string;
+    efeito: Record<string, unknown>;
+  }>;
+  pacto_vinculativo_usado: boolean;
+  pacto_vinculativo_ativo: boolean;
+  pacto_vinculativo_permanente?: boolean;
+}
+
+// ============================================================
+// Stats efetivos (após switch EA)
+// ============================================================
+
+export interface StatsEfetivos {
+  pv_base: number;
+  ea_base: number;
+  def_base: number;
+  atk_base: number;
+}
+
+// ============================================================
+// Status contínuo (cartas de condição — task 31)
+// ============================================================
+
+export interface StatusAtivo {
+  id_carta: string;
+  nome: string;
+  conjurador: IdJogador;
+  duracao_restante: number;
+  modificadores: Record<string, number | boolean>;
+  custo_manutencao_ea?: number;
+  dreno_ea_por_turno?: number;
+}
+
+// ============================================================
+// Jogador em combate
+// ============================================================
+
+export interface JogadorEstado {
+  id_jogador: IdJogador;
+  ficha: PersonagemBase;
+
+  // Recursos atuais
+  pv_atual: number;
+  pv_max: number;
+  ea_atual: number;
+  ea_max: number;
+
+  // Switch EA (foguinho) e stats derivados (cacheados)
+  estado_foguinho: SwitchEstado;
+  stats_efetivos: StatsEfetivos;
+  mugen_ativo: boolean;
+  custo_ea_mult: number;
+
+  // Mecânicas específicas
+  /** Pregos cravados NESTE jogador (como alvo). */
+  pregos_cravados: Prego[];
+  /** Status Torcer ativo neste jogador (ou null). */
+  status_torcer: TorcerStatus | null;
+  /** Barreira ativa (ou null). */
+  barreira: Barreira | null;
+  /** Status contínuos aplicados especificamente neste jogador. */
+  status_ativos: StatusAtivo[];
+
+  // Cartas
+  cartas_mao: Carta[];
+  pilha_compra: Carta[];
+  pilha_descarte: Carta[];
+
+  // Pacto vinculativo (estado por partida)
+  pacto_usado: boolean;
+  pacto_ativo: boolean;
+  pacto_permanente: boolean;
+}
+
+// ============================================================
+// Log de combate
+// ============================================================
+
+export type TipoEventoLog =
+  | 'inicio_partida'
+  | 'inicio_turno'
+  | 'fim_turno'
+  | 'compra'
+  | 'acao'
+  | 'dano'
+  | 'cura'
+  | 'ea_gasto'
+  | 'ea_ganho'
+  | 'barreira'
+  | 'torcer'
+  | 'prego'
+  | 'pacto'
+  | 'status'
+  | 'vitoria';
+
+export interface LogEntry {
+  turno: number;
+  fase: FaseTurno;
+  tipo: TipoEventoLog;
+  mensagem: string;
+  autor?: IdJogador;
+  alvo?: IdJogador;
+  payload?: Record<string, number | string | boolean | null>;
+}
+
+// ============================================================
+// Estado da partida
+// ============================================================
+
+export interface PartidaEstado {
+  id_partida: string;
+  turno_atual: number;
+  fase_atual: FaseTurno;
+  jogador_ativo: IdJogador;
+  /** Sempre oponenteDe(jogador_ativo) — o motor mantém em sincronia. */
+  oponente: IdJogador;
+  jogadores: {
+    p1: JogadorEstado;
+    p2: JogadorEstado;
+  };
+  /** Status globais (afetam ambos — cartas de condição). */
+  status_globais: StatusAtivo[];
+  log_combate: LogEntry[];
+  vencedor: IdJogador | null;
+  encerrada: boolean;
+}
+
+// ============================================================
+// Config de partida (usada por task 36 ao inicializar)
+// ============================================================
+
+export interface PartidaConfig {
+  id_partida: string;
+  ficha_p1: PersonagemBase;
+  ficha_p2: PersonagemBase;
+  deck_p1?: Carta[];
+  deck_p2?: Carta[];
+}
+
+// ============================================================
+// Ações (task 35 — antecipação de tipos)
+// ============================================================
+
+export type TipoAcao =
+  | 'ataque_basico'
+  | 'arte_marcial'
+  | 'tecnica'
+  | 'esquiva'
+  | 'usar_item'
+  | 'usar_barreira'
+  | 'usar_torcer'
+  | 'atirar_prego'
+  | 'grampo'
+  | 'boneco_de_palha'
+  | 'usar_reacao'
+  | 'ativar_pacto'
+  | 'passar';
+
+export interface IntencaoAcao {
+  tipo: TipoAcao;
+  /** ID da carta usada (quando aplicável). */
+  carta_id?: string;
+  /** Alvo (default: o oponente). */
+  alvo_id?: IdJogador;
+  /** Parâmetros extras (ex: com_ea, alcance). */
+  parametros?: Record<string, unknown>;
+}
+
+export interface ResultadoAcao {
+  ok: boolean;
+  /** Motivo de falha (quando ok=false). */
+  motivo?: string;
+  /** Novo estado da partida após a ação. */
+  partida: PartidaEstado;
+  /** Logs detalhados da ação (vão pro log_combate). */
+  logs: LogEntry[];
+}
+EOF
+
+if [ -e "$FILE" ]; then
+  if cmp -s "$TMP" "$FILE"; then echo "SKIP: $FILE já está idêntico"; exit 0; fi
+  echo "ERRO: $FILE existe com conteúdo diferente — não sobrescrevo sem ler." >&2
+  diff -u "$FILE" "$TMP" >&2 || true
+  exit 1
+fi
+
+mkdir -p "$(dirname "$FILE")"
+cp "$TMP" "$FILE"
+echo "OK: $FILE criado"
