@@ -1,0 +1,11 @@
+== maquinario: 20261225-140026-commit-task-14
+== inicio: 2026-12-25T17:01:04+0000
+== script: scripts/20261225-140026-commit-task-14.sh
+== sha256: 43c961d9d5c68d69ec491d62a83e55a896496585c470fa729f08e9fc3d8d8493
+
+==> task-14-commit: rules-global.json (+ cursed tools + rarity + knife)
+SKIP: nada pra commitar (já em dia)
+
+== fim: 2026-12-25T17:01:04+0000
+== codigo_saida: 0
+== duracao_ms: 19
