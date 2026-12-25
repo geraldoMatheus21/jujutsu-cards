@@ -1,0 +1,11 @@
+== maquinario: 20261225-161814-task-25-commit
+== inicio: 2026-12-25T19:19:30+0000
+== script: scripts/20261225-161814-task-25-commit.sh
+== sha256: 58e8a253cc02b0ca1f91e6ef46c4c15cde9fad9baae29749e9909af5471a25fa
+
+==> task-25-commit: engine/pactoVinculativo.ts (buffs externos + desativar)
+SKIP: nada pra commitar (já em dia)
+
+== fim: 2026-12-25T19:19:30+0000
+== codigo_saida: 0
+== duracao_ms: 31
