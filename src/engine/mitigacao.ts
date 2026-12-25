@@ -1,13 +1,20 @@
 /**
  * Motor de mitigação de dano — Jujutsu Cards.
  *
- * Fórmula base: dano_final = dano_bruto * (10 / (10 + def_atual))
- * `def_atual` já inclui o multiplicador do switch EA (grau) quando ligado.
- * Camadas adicionais (bloqueio, escudo de técnica) são aplicadas após a
- * mitigação base, sem criar atributo novo na ficha.
+ * Duas entradas:
+ *
+ *   1) aplicarMitigacao(input) — versão base (task 8), intacta.
+ *      Pipeline: dano_bruto -> LoL com def_atual -> bloqueio % -> escudo absoluto.
+ *
+ *   2) mitigarComSwitch(input) — versão completa (task 26).
+ *      Pipeline: dano_bruto -> switch EA (def_atual dinâmico) -> barreira (absorve)
+ *      -> armadura (LoL com def_atual) -> dano final em PV.
+ *
+ * Fórmula LoL (ambas): dano_final = dano_bruto * (10 / (10 + def_atual))
  */
 
 import rulesGlobal from '../../data/config/rules-global.json';
+import { Barreira, aplicarDano as aplicarDanoNaBarreira } from './barreiraEncomendada';
 
 export type Grau = '3º Grau' | '2º Grau' | '1º Grau' | 'Especial';
 
@@ -29,6 +36,28 @@ export interface MitigacaoResult {
   dano_apos_mitigacao: number;
   dano_apos_bloqueio: number;
   dano_final: number;
+}
+
+export interface MitigarComSwitchInput {
+  dano_bruto: number;
+  def_base: number;
+  grau: Grau;
+  switch_on: boolean;
+  /** Barreira opcional — se presente e ativa, absorve dano antes da armadura. */
+  barreira?: Barreira | null;
+}
+
+export interface MitigarComSwitchResult {
+  dano_bruto: number;
+  def_atual: number;
+  multiplicador_switch: number;
+  /** Dano que chega na armadura (após absorção da barreira). */
+  dano_apos_barreira: number;
+  /** Barreira resultante (nova instância; pode ter quebrado). null se não havia barreira. */
+  barreira_resultante: Barreira | null;
+  /** Dano final que vai pros PVs. */
+  dano_final: number;
+  barreira_quebrada: boolean;
 }
 
 /** Lê o switch_ea_mult do grau em rules-global.json. */
@@ -77,5 +106,46 @@ export function aplicarMitigacao(input: MitigacaoInput): MitigacaoResult {
     dano_apos_mitigacao,
     dano_apos_bloqueio,
     dano_final,
+  };
+}
+
+/**
+ * Mitigação completa com switch EA defensivo + barreira + armadura (task 26).
+ *
+ * Pipeline:
+ *   1. def_atual = def_base * switch_ea_mult[grau] (se switch ON; senão def_base)
+ *   2. Se barreira ativa: barreira absorve (fórmula própria, ver barreiraEncomendada.ts)
+ *      → dano_excedente passa; barreira quebrada = true se hp_atual <= 0
+ *   3. Armadura (LoL): dano_final = dano_restante * (10 / (10 + def_atual))
+ *
+ * Se não houver barreira (null/undefined/inativa), passo 2 é no-op.
+ */
+export function mitigarComSwitch(input: MitigarComSwitchInput): MitigarComSwitchResult {
+  const { dano_bruto, def_base, grau, switch_on, barreira = null } = input;
+
+  const mult = switch_on ? multiplicadorSwitch(grau) : 1;
+  const d_atual = def_base * mult;
+
+  let dano_restante = dano_bruto;
+  let barreira_resultante: Barreira | null = barreira;
+  let barreira_quebrada = false;
+
+  if (barreira && barreira.ativa && dano_bruto > 0) {
+    const dano_barreira = aplicarDanoNaBarreira(barreira, dano_bruto);
+    barreira_resultante = dano_barreira.barreira;
+    barreira_quebrada = dano_barreira.quebrada;
+    dano_restante = dano_barreira.dano_excedente;
+  }
+
+  const dano_final = dano_restante * (10 / (10 + d_atual));
+
+  return {
+    dano_bruto,
+    def_atual: d_atual,
+    multiplicador_switch: mult,
+    dano_apos_barreira: dano_restante,
+    barreira_resultante,
+    dano_final,
+    barreira_quebrada,
   };
 }
