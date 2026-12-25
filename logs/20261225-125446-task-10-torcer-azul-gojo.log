@@ -1,0 +1,11 @@
+== maquinario: 20261225-125446-task-10-torcer-azul-gojo
+== inicio: 2026-12-25T15:56:01+0000
+== script: scripts/20261225-125446-task-10-torcer-azul-gojo.sh
+== sha256: ca379690a27d3fae22f9441666aeae066a672ffa17377fdce10bd3d9f8add4a7
+
+==> task-10-write: engine/torcer.ts
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/torcer.ts criado
+
+== fim: 2026-12-25T15:56:01+0000
+== codigo_saida: 0
+== duracao_ms: 28
