@@ -1,0 +1,9 @@
+{
+  "id": "20261225-164633-task-28-tests-motor",
+  "codigo_saida": 0,
+  "duracao_ms": 30,
+  "inicio": "2026-12-25T19:47:29+0000",
+  "fim": "2026-12-25T19:47:29+0000",
+  "log": "logs/20261225-164633-task-28-tests-motor.log",
+  "saida": "== maquinario: 20261225-164633-task-28-tests-motor\n== inicio: 2026-12-25T19:47:29+0000\n== script: scripts/20261225-164633-task-28-tests-motor.sh\n== sha256: e8981c5ba88298875e213d4a8e4f0f318c8793dc464fa5df4b5c71e63d88ebf4\n\n==> task-28-write: engine/tests/motor.test.ts\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/tests/motor.test.ts criado\n\n== fim: 2026-12-25T19:47:29+0000\n== codigo_saida: 0\n== duracao_ms: 30"
+}
