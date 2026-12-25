@@ -1,0 +1,9 @@
+{
+  "id": "20261225-114355-task-8-automitigacao",
+  "codigo_saida": 0,
+  "duracao_ms": 32,
+  "inicio": "2026-12-25T14:45:15+0000",
+  "fim": "2026-12-25T14:45:15+0000",
+  "log": "logs/20261225-114355-task-8-automitigacao.log",
+  "saida": "== maquinario: 20261225-114355-task-8-automitigacao\n== inicio: 2026-12-25T14:45:15+0000\n== script: scripts/20261225-114355-task-8-automitigacao.sh\n== sha256: 01247f8f2944adbbfb562288db067f24a3a53938abf036e7b1c57b1665dd0723\n\n==> task-8-write: engine/mitigacao.ts\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/mitigacao.ts criado\n\n== fim: 2026-12-25T14:45:15+0000\n== codigo_saida: 0\n== duracao_ms: 32"
+}

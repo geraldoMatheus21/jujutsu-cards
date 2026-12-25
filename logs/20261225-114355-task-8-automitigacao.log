@@ -1,0 +1,11 @@
+== maquinario: 20261225-114355-task-8-automitigacao
+== inicio: 2026-12-25T14:45:15+0000
+== script: scripts/20261225-114355-task-8-automitigacao.sh
+== sha256: 01247f8f2944adbbfb562288db067f24a3a53938abf036e7b1c57b1665dd0723
+
+==> task-8-write: engine/mitigacao.ts
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/mitigacao.ts criado
+
+== fim: 2026-12-25T14:45:15+0000
+== codigo_saida: 0
+== duracao_ms: 32
