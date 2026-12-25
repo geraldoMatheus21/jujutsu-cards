@@ -1,0 +1,9 @@
+{
+  "id": "20261225-195737-task-38-3",
+  "codigo_saida": 0,
+  "duracao_ms": 24,
+  "inicio": "2026-12-25T22:58:42+0000",
+  "fim": "2026-12-25T22:58:42+0000",
+  "log": "logs/20261225-195737-task-38-3.log",
+  "saida": "== maquinario: 20261225-195737-task-38-3\n== inicio: 2026-12-25T22:58:42+0000\n== script: scripts/20261225-195737-task-38-3.sh\n== sha256: 05b97f0b03594173da80540c8d64b41c1ec52ddd3783308294825202e78620e5\n\n==> task-38-write: App.tsx\nAVISO: /home/runner/work/jujutsu-cards/jujutsu-cards/src/App.tsx é o template Vite — sobrescrevendo (backup em git).\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/App.tsx criado\n\n== fim: 2026-12-25T22:58:42+0000\n== codigo_saida: 0\n== duracao_ms: 24"
+}

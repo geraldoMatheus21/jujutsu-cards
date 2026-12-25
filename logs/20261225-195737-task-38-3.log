@@ -1,0 +1,12 @@
+== maquinario: 20261225-195737-task-38-3
+== inicio: 2026-12-25T22:58:42+0000
+== script: scripts/20261225-195737-task-38-3.sh
+== sha256: 05b97f0b03594173da80540c8d64b41c1ec52ddd3783308294825202e78620e5
+
+==> task-38-write: App.tsx
+AVISO: /home/runner/work/jujutsu-cards/jujutsu-cards/src/App.tsx é o template Vite — sobrescrevendo (backup em git).
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/App.tsx criado
+
+== fim: 2026-12-25T22:58:42+0000
+== codigo_saida: 0
+== duracao_ms: 24
