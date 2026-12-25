@@ -1,0 +1,11 @@
+== maquinario: 20261225-114904-task8commit
+== inicio: 2026-12-25T14:50:01+0000
+== script: scripts/20261225-114904-task8commit.sh
+== sha256: e5dbffcdc512393ead927d0173d5ebd8a49325cacd0b17d2b816653db6cb3b72
+
+==> task-8-commit: engine/mitigacao.ts
+SKIP: nada pra commitar (já em dia)
+
+== fim: 2026-12-25T14:50:01+0000
+== codigo_saida: 0
+== duracao_ms: 17
