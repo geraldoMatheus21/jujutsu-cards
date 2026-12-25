@@ -1,0 +1,11 @@
+== maquinario: 20261225-183513-task-36
+== inicio: 2026-12-25T21:36:03+0000
+== script: scripts/20261225-183513-task-36.sh
+== sha256: 9580d062dd63976870d899832636d9071151399871dde3567870a8c5e23bbb43
+
+==> task-36-write: engine/partida.ts
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/partida.ts criado
+
+== fim: 2026-12-25T21:36:03+0000
+== codigo_saida: 0
+== duracao_ms: 27

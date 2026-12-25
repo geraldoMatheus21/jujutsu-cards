@@ -1,0 +1,9 @@
+{
+  "id": "20261225-183513-task-36",
+  "codigo_saida": 0,
+  "duracao_ms": 27,
+  "inicio": "2026-12-25T21:36:03+0000",
+  "fim": "2026-12-25T21:36:03+0000",
+  "log": "logs/20261225-183513-task-36.log",
+  "saida": "== maquinario: 20261225-183513-task-36\n== inicio: 2026-12-25T21:36:03+0000\n== script: scripts/20261225-183513-task-36.sh\n== sha256: 9580d062dd63976870d899832636d9071151399871dde3567870a8c5e23bbb43\n\n==> task-36-write: engine/partida.ts\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/partida.ts criado\n\n== fim: 2026-12-25T21:36:03+0000\n== codigo_saida: 0\n== duracao_ms: 27"
+}
