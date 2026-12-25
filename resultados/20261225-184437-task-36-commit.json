@@ -1,0 +1,9 @@
+{
+  "id": "20261225-184437-task-36-commit",
+  "codigo_saida": 0,
+  "duracao_ms": 30,
+  "inicio": "2026-12-25T21:52:27+0000",
+  "fim": "2026-12-25T21:52:27+0000",
+  "log": "logs/20261225-184437-task-36-commit.log",
+  "saida": "== maquinario: 20261225-184437-task-36-commit\n== inicio: 2026-12-25T21:52:27+0000\n== script: scripts/20261225-184437-task-36-commit.sh\n== sha256: 7571147b6ae16e46320c0e909180a6b55d8a776ec9371b68d6ec401540bbb236\n\n==> task-36-commit: engine/partida.ts\nSKIP: nada pra commitar (já em dia)\n\n== fim: 2026-12-25T21:52:27+0000\n== codigo_saida: 0\n== duracao_ms: 30"
+}
