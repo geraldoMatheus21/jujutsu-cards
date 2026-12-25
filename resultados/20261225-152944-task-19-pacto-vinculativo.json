@@ -1,0 +1,9 @@
+{
+  "id": "20261225-152944-task-19-pacto-vinculativo",
+  "codigo_saida": 0,
+  "duracao_ms": 21,
+  "inicio": "2026-12-25T18:30:55+0000",
+  "fim": "2026-12-25T18:30:55+0000",
+  "log": "logs/20261225-152944-task-19-pacto-vinculativo.log",
+  "saida": "== maquinario: 20261225-152944-task-19-pacto-vinculativo\n== inicio: 2026-12-25T18:30:55+0000\n== script: scripts/20261225-152944-task-19-pacto-vinculativo.sh\n== sha256: bf488855f59c5848f4bc22364b2ba55ecfc06a7dde89c57c37e66da6a5c84fd3\n\n==> task-19-write: engine/pactoVinculativo.ts\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/pactoVinculativo.ts criado\n\n== fim: 2026-12-25T18:30:55+0000\n== codigo_saida: 0\n== duracao_ms: 21"
+}

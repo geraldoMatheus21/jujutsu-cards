@@ -1,0 +1,11 @@
+== maquinario: 20261225-152944-task-19-pacto-vinculativo
+== inicio: 2026-12-25T18:30:55+0000
+== script: scripts/20261225-152944-task-19-pacto-vinculativo.sh
+== sha256: bf488855f59c5848f4bc22364b2ba55ecfc06a7dde89c57c37e66da6a5c84fd3
+
+==> task-19-write: engine/pactoVinculativo.ts
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/pactoVinculativo.ts criado
+
+== fim: 2026-12-25T18:30:55+0000
+== codigo_saida: 0
+== duracao_ms: 21
