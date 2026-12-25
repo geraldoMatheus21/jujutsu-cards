@@ -1,0 +1,9 @@
+{
+  "id": "20261225-132734-task-12-cards-tsx",
+  "codigo_saida": 0,
+  "duracao_ms": 27,
+  "inicio": "2026-12-25T16:28:40+0000",
+  "fim": "2026-12-25T16:28:40+0000",
+  "log": "logs/20261225-132734-task-12-cards-tsx.log",
+  "saida": "== maquinario: 20261225-132734-task-12-cards-tsx\n== inicio: 2026-12-25T16:28:40+0000\n== script: scripts/20261225-132734-task-12-cards-tsx.sh\n== sha256: 1845f0997451deae31d080eed82272962ddc48b0879b4802d987b957f043ebea\n\n==> task-12-write: components/CardPersonagem.tsx\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/components/CardPersonagem.tsx criado\n\n== fim: 2026-12-25T16:28:40+0000\n== codigo_saida: 0\n== duracao_ms: 27"
+}

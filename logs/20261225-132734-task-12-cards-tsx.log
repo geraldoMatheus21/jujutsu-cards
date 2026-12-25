@@ -1,0 +1,11 @@
+== maquinario: 20261225-132734-task-12-cards-tsx
+== inicio: 2026-12-25T16:28:40+0000
+== script: scripts/20261225-132734-task-12-cards-tsx.sh
+== sha256: 1845f0997451deae31d080eed82272962ddc48b0879b4802d987b957f043ebea
+
+==> task-12-write: components/CardPersonagem.tsx
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/components/CardPersonagem.tsx criado
+
+== fim: 2026-12-25T16:28:40+0000
+== codigo_saida: 0
+== duracao_ms: 27
