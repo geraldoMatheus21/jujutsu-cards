@@ -1,0 +1,168 @@
+== maquinario: 20261225-163359-task-27b
+== inicio: 2026-12-25T19:35:38+0000
+== script: scripts/20261225-163359-task-27b.sh
+== sha256: d599bd6a35b1a9d7022ebcba39c27e5fec21caeb8c014fde1ab1172715c8bd56
+
+==> task-27b-write: engine/torcer.ts (+sem_cura guard +sangramento_ativo)
+AVISO: atualizando /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/torcer.ts (diff abaixo; git preserva versão anterior)
+--- /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/torcer.ts	2026-12-25 19:35:28.100486118 +0000
++++ /tmp/tmp.aWQKPqYBuh	2026-12-25 19:35:38.164789568 +0000
+@@ -3,32 +3,39 @@
+  *
+  * Efeito no alvo:
+  *   - 4 rounds sem atacar (turnos_sem_atacar)
+- *   - morte após 3 rodadas se não houver cura/reversão (morte_apos_rodadas)
++ *   - sangramento residual ativo (sangramento_ativo: true enquanto ATIVO)
++ *   - morte após 3 rodadas se não houver reversão de técnica amaldiçoada
++ *     apropriada (morte_apos_rodadas)
+  *
+- * Como 3 < 4, a morte chega antes do fim do silêncio (se não curado).
+- * Ordem de eventos com os valores padrão:
+- *   aplicado → 4/3 (silenciado)
++ * Ordem de eventos (valores padrão 4/3):
++ *   aplicado → 4/3 (silenciado, sangrando)
+  *     tick    → 3/2
+  *     tick    → 2/1
+  *     tick    → 1/0 → MORTO
+  *
+- * Cura/reversão: zera o efeito (estado = CURADO). A spec §6.5 é explícita
+- * ("sem cura/reversão, morre após 3 rodadas"), então a cura previne a morte.
+- * O flag `sem_cura=true` na skill do Gojo é descritivo (sem cura → morte),
+- * não uma trava. Se quiser torná-lo trava real, descomente o guard em
+- * `curarTorcer`.
++ * Guarda sem_cura (task 27):
++ *   - Quando a skill traz sem_cura=true, cura convencional (técnica de cura
++ *     comum, regeneração passiva) é BLOQUEADA enquanto Torcer está ATIVO.
++ *   - Reversão de técnica amaldiçoada apropriada (`via: 'reversao'`) sempre
++ *     passa — é a exceção explícita da spec.
++ *   - `curarTorcer(status, via)` retorna status inalterado quando a cura é
++ *     bloqueada (não lança erro — é um no-op intencional).
++ *   - Helpers `podeCurarComConvencional` / `podeCurarComReversao` para o
++ *     motor/UI consultar antes de tentar.
+  *
+- * A engine não aplica dano aqui — o dano alto do Azul — Torcer é definido
+- * na mesa e aplicado pelo módulo de mitigação (task 8). Este módulo cuida
+- * apenas da contagem de turnos e do estado do alvo.
++ * A engine não aplica dano de sangramento aqui — o sangramento é a própria
++ * contagem regressiva de `rodadas_ate_morte_restantes`. O dano alto do Azul
++ * — Torcer (definido na mesa) é aplicado pelo módulo de mitigação (task 8/26).
+  */
+ 
+ export type TorcerEstado = 'ATIVO' | 'CURADO' | 'MORTO';
+ 
++export type ViaCura = 'convencional' | 'reversao';
++
+ export interface TorcerEfeito {
+   turnos_sem_atacar: number;
+   morte_apos_rodadas: number;
+-  /** Flag da skill. Interpretação adotada: descritivo (sem cura → morte). */
++  /** Flag da skill. true → cura convencional bloqueada enquanto ATIVO. */
+   sem_cura?: boolean;
+ }
+ 
+@@ -40,12 +47,14 @@
+   /** Rodada em que o efeito foi aplicado (para auditoria/log). */
+   rodada_aplicacao: number;
+   efeito_original: TorcerEfeito;
++  /** Sangramento residual ativo — true enquanto ATIVO; false em CURADO/MORTO. */
++  sangramento_ativo: boolean;
+ }
+ 
+ export const TORCER_TURNOS_PADRAO = 4;
+ export const TORCER_RODADAS_MORTE_PADRAO = 3;
+ 
+-/** Aplica o efeito no alvo. Retorna o estado inicial ATIVO. */
++/** Aplica o efeito no alvo. Retorna o estado inicial ATIVO (com sangramento). */
+ export function aplicarTorcer(
+   alvo_id: string,
+   rodada_atual: number,
+@@ -68,13 +77,14 @@
+     rodadas_ate_morte_restantes: cfg.morte_apos_rodadas,
+     rodada_aplicacao: rodada_atual,
+     efeito_original: cfg,
++    sangramento_ativo: true,
+   };
+ }
+ 
+ /**
+  * Avança uma rodada no contador. Decrementa ambos os contadores.
+- * Quando rodadas_ate_morte_restantes chega a 0, estado vira MORTO.
+- * Não faz nada se o estado já for CURADO ou MORTO.
++ * Quando rodadas_ate_morte_restantes chega a 0, estado vira MORTO
++ * e sangramento_ativo vira false. No-op se já CURADO ou MORTO.
+  */
+ export function avancarRodada(status: TorcerStatus): TorcerStatus {
+   if (status.estado !== 'ATIVO') return status;
+@@ -88,6 +98,7 @@
+       estado: 'MORTO',
+       turnos_sem_atacar_restantes: turnos,
+       rodadas_ate_morte_restantes: 0,
++      sangramento_ativo: false,
+     };
+   }
+   return {
+@@ -98,23 +109,51 @@
+ }
+ 
+ /**
+- * Cura/reversão: cancela o efeito. Só funciona enquanto estado === 'ATIVO'.
+- * Após MORTO, não revive. Após CURADO, é idempotente.
++ * Pode aplicar cura convencional? (técnica de cura comum, regeneração passiva)
++ * Bloqueado quando ATIVO e sem_cura=true. Fora de ATIVO (CURADO/MORTO/sem
++ * efeito) → true (cura normal segue seu curso).
++ */
++export function podeCurarComConvencional(status: TorcerStatus | null): boolean {
++  if (!status || status.estado !== 'ATIVO') return true;
++  return status.efeito_original.sem_cura !== true;
++}
++
++/**
++ * Pode aplicar reversão de técnica amaldiçoada? (exceção explícita da spec)
++ * Sempre passa enquanto o alvo não estiver MORTO. Em MORTO → false (não revive).
++ */
++export function podeCurarComReversao(status: TorcerStatus | null): boolean {
++  if (!status) return true;
++  if (status.estado === 'MORTO') return false;
++  return true;
++}
++
++/**
++ * Cura/reversão do efeito.
++ *
++ * - `via: 'convencional'` (default): respeita o guard sem_cura. Se sem_cura=true
++ *   e ATIVO → no-op (retorna status inalterado, NÃO lança).
++ * - `via: 'reversao'`: sempre passa (é a exceção da spec). Cancela o efeito.
++ * - Após MORTO: nunca cura (não revive).
++ * - Após CURADO: idempotente.
+  */
+-export function curarTorcer(status: TorcerStatus): TorcerStatus {
++export function curarTorcer(
++  status: TorcerStatus,
++  via: ViaCura = 'convencional'
++): TorcerStatus {
+   if (status.estado !== 'ATIVO') return status;
+ 
+-  // Interpretação adotada: cura previne a morte.
+-  // Se quiser que sem_cura=true seja trava real (alvo imune a cura), descomente:
+-  // if (status.efeito_original.sem_cura) {
+-  //   throw new Error('Azul — Torcer: efeito marcado sem_cura=true — alvo imune a cura');
+-  // }
++  // Guard sem_cura: cura convencional bloqueada enquanto Torcer ATIVO.
++  if (via === 'convencional' && status.efeito_original.sem_cura === true) {
++    return status;
++  }
+ 
+   return {
+     ...status,
+     estado: 'CURADO',
+     turnos_sem_atacar_restantes: 0,
+     rodadas_ate_morte_restantes: 0,
++    sangramento_ativo: false,
+   };
+ }
+ 
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/torcer.ts atualizado
+
+== fim: 2026-12-25T19:35:38+0000
+== codigo_saida: 0
+== duracao_ms: 32
