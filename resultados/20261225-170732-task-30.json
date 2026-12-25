@@ -1,0 +1,9 @@
+{
+  "id": "20261225-170732-task-30",
+  "codigo_saida": 0,
+  "duracao_ms": 172,
+  "inicio": "2026-12-25T20:08:31+0000",
+  "fim": "2026-12-25T20:08:31+0000",
+  "log": "logs/20261225-170732-task-30.log",
+  "saida": "== maquinario: 20261225-170732-task-30\n== inicio: 2026-12-25T20:08:31+0000\n== script: scripts/20261225-170732-task-30.sh\n== sha256: 9e0bbf36931666a2765aa66bcc24d50a0390169abb1556b2f69f17d9b857639e\n\n==> task-30-write: rules-global.json (+6 cartas de reação)\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/data/config/rules-global.json atualizado (reacao: 6 cartas)\n\n== fim: 2026-12-25T20:08:31+0000\n== codigo_saida: 0\n== duracao_ms: 172"
+}
