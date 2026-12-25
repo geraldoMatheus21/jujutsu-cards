@@ -1,0 +1,9 @@
+{
+  "id": "20261225-154126-task-20-commit",
+  "codigo_saida": 0,
+  "duracao_ms": 197,
+  "inicio": "2026-12-25T18:42:50+0000",
+  "fim": "2026-12-25T18:42:50+0000",
+  "log": "logs/20261225-154126-task-20-commit.log",
+  "saida": "== maquinario: 20261225-154126-task-20-commit\n== inicio: 2026-12-25T18:42:50+0000\n== script: scripts/20261225-154126-task-20-commit.sh\n== sha256: a9e8478113e6de8161bb21d0a91af3836f84dd9e58e97d07bab4bd040a8f6149\n\n==> task-20-commit: engine/barreiraEncomendada.ts\nSKIP: nada pra commitar (já em dia)\n\n== fim: 2026-12-25T18:42:50+0000\n== codigo_saida: 0\n== duracao_ms: 197"
+}
