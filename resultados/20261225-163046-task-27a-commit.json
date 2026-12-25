@@ -1,0 +1,9 @@
+{
+  "id": "20261225-163046-task-27a-commit",
+  "codigo_saida": 0,
+  "duracao_ms": 24,
+  "inicio": "2026-12-25T19:31:40+0000",
+  "fim": "2026-12-25T19:31:40+0000",
+  "log": "logs/20261225-163046-task-27a-commit.log",
+  "saida": "== maquinario: 20261225-163046-task-27a-commit\n== inicio: 2026-12-25T19:31:40+0000\n== script: scripts/20261225-163046-task-27a-commit.sh\n== sha256: 2941a3d500ac1cbf4334b04d8c458c31fbd3772d0162c2391197af3d83f80ac1\n\n==> task-27a-commit: rules-global.json (faca: flat + mult)\nSKIP: nada pra commitar (já em dia)\n\n== fim: 2026-12-25T19:31:40+0000\n== codigo_saida: 0\n== duracao_ms: 24"
+}
