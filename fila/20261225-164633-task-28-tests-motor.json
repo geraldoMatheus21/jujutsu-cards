@@ -1,0 +1,9 @@
+{
+  "id": "20261225-164633-task-28-tests-motor",
+  "descricao": "task 28 tests motor",
+  "script": "scripts/20261225-164633-task-28-tests-motor.sh",
+  "sha256": "e8981c5ba88298875e213d4a8e4f0f318c8793dc464fa5df4b5c71e63d88ebf4",
+  "criado_em": "2026-12-25T19:46:35.755Z",
+  "autor": "web:celular",
+  "status": "pendente"
+}
