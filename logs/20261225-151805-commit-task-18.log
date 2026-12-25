@@ -1,0 +1,11 @@
+== maquinario: 20261225-151805-commit-task-18
+== inicio: 2026-12-25T18:19:17+0000
+== script: scripts/20261225-151805-commit-task-18.sh
+== sha256: 8ba8191604bad357c590f947919ec8b77a3572a77c09f43ed9b0b0215d5a9468
+
+==> task-18-commit: engine/deck.ts
+SKIP: nada pra commitar (já em dia)
+
+== fim: 2026-12-25T18:19:17+0000
+== codigo_saida: 0
+== duracao_ms: 22
