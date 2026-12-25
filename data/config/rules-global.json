@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "nome": "Jujutsu Kaisen RPG — Regras Globais",
   "arc": "A Morte do Feto Amaldiçoado",
   "tabelas": {
@@ -58,12 +58,86 @@
     },
     "regra": "Raridade = tier do grau do feiticeiro. Item de raridade N corresponde ao grau N (ex: raridade 2 = 3º Grau)."
   },
+  "nivel_luta": {
+    "campo_ficha": "12_nivel_luta",
+    "escala": ["4º Grau", "3º Grau", "2º Grau", "Semi-1º Grau", "1º Grau", "Especial", "Especial Calamidade"],
+    "eficacia_mult": {
+      "4º Grau": 1.10,
+      "3º Grau": 1.25,
+      "2º Grau": 1.35,
+      "Semi-1º Grau": 1.42,
+      "1º Grau": 1.50,
+      "Especial": 1.80,
+      "Especial Calamidade": 2.20
+    },
+    "regra": "Nível de luta usa a mesma escala de graus do feiticeiro. A eficácia dos golpes de arte marcial e das técnicas de luta escala por eficacia_mult[nivel_luta]."
+  },
+  "cartas": {
+    "tipos": {
+      "arte_marcial": { "exclusiva": false, "distribuivel": true, "quantidade_por_turno": 3, "escala": "nivel_luta" },
+      "esquiva": { "exclusiva": false, "distribuivel": true, "quantidade_por_turno": 3, "escala": "nivel_luta" },
+      "ferramenta": { "exclusiva": false, "distribuivel": true, "dropavel": true, "quantidade_por_turno": 1 },
+      "jujutsu": {
+        "exclusiva": false, "distribuivel": true, "quantidade_por_turno": 1,
+        "subtipos": {
+          "barreira_simples": { "hp_escala": "nivel_feiticeiro" },
+          "barreira_encomendada": { "hp_escala": "nivel_feiticeiro", "resistencia_formula": "nivel_ea + nivel_feiticeiro" },
+          "aprimoramento": { "tipo_efeito": "status_buff_ea" }
+        }
+      },
+      "reacao": { "exclusiva": false, "distribuivel": true, "quantidade_por_turno": 1, "nota": "pendente — golpe por golpe, será definido carta a carta" },
+      "condicao": { "exclusiva": false, "distribuivel": true, "quantidade_por_turno": 1, "nota": "pendente — bloqueia poderes por eventos; detalhar depois" },
+      "tecnica_inata": { "exclusiva": true, "distribuivel": false },
+      "reversao": { "exclusiva": true, "distribuivel": false, "nota": "exclusiva pra quem tem, mas pode escolher qualquer alvo — inclui curar aliados" },
+      "invocacao": {
+        "exclusiva": true, "distribuivel": false,
+        "subtipos": {
+          "amuleto": { "nota": "não confeccionado ainda" },
+          "dez_sombras": { "nota": "Megumi — não confeccionado ainda" },
+          "rika": { "nota": "Yuta — não confeccionado ainda" }
+        }
+      },
+      "dominio": { "exclusiva": true, "distribuivel": false }
+    },
+    "artes_marciais": {
+      "regra": "4 artes marciais, cada uma com 4 técnicas. Eficácia escala com nivel_luta do feiticeiro.",
+      "artes": [
+        { "id": "arte-1", "nome": "", "tecnicas": [] },
+        { "id": "arte-2", "nome": "", "tecnicas": [] },
+        { "id": "arte-3", "nome": "", "tecnicas": [] },
+        { "id": "arte-4", "nome": "", "tecnicas": [] }
+      ]
+    },
+    "distribuicao": {
+      "regra": "Turno padrão: 3 cartas de arte_marcial/esquiva + 1 carta de outro tipo. Tipos exclusivos não entram na distribuição.",
+      "por_turno": {
+        "arte_marcial_ou_esquiva": 3,
+        "outro_tipo": 1
+      }
+    }
+  },
+  "barreira_encomendada": {
+    "tipo_carta": "jujutsu",
+    "subtipo": "barreira_encomendada",
+    "hp_formula": "pv_base_do_feiticeiro * eficacia_mult[nivel_luta]",
+    "resistencia_formula": "nivel_ea + nivel_feiticeiro",
+    "nota": "Barreira com efeito (do anime). Resistência escala com EA + nível do feiticeiro; HP escala com o nível do feiticeiro."
+  },
+  "pacto_vinculativo": {
+    "tipo_feiticeiro": true,
+    "descricao": "Revela o feitiço, buffa levemente o feitiço e aumenta o status base da restrição congênita.",
+    "uso_unico": true,
+    "pode_ser_permanente": true,
+    "flags_ficha": ["pacto_vinculativo_usado", "pacto_vinculativo_ativo"],
+    "ui": { "botao": "pacto_vinculativo", "local": "painel do player", "habilitado_apos_uso": false }
+  },
   "itens": {
     "faca-amaldicoada": {
       "id": "faca-amaldicoada",
       "nome": "Faca Amaldiçoada",
       "tipo": "arma",
       "categoria": "ferramenta_amaldicoada",
+      "tipo_carta": "ferramenta",
       "raridade": 2,
       "raridade_grau": "3º Grau",
       "descricao": "Faca com energia amaldiçoada sempre ativa. Não aumenta o alcance do personagem, mas o dano com EA é acima do normal.",
