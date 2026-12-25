@@ -1,0 +1,11 @@
+== maquinario: 20261225-142608-commit-task-14b
+== inicio: 2026-12-25T17:27:03+0000
+== script: scripts/20261225-142608-commit-task-14b.sh
+== sha256: 48ddb632530a6c37af9b13362db030775b772fff88e3c491695b0099ebc1b575
+
+==> task-14b-commit: rules-global.json (7 tiers + 3 graus novos)
+SKIP: nada pra commitar (já em dia)
+
+== fim: 2026-12-25T17:27:03+0000
+== codigo_saida: 0
+== duracao_ms: 22
