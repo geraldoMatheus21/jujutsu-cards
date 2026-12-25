@@ -1,0 +1,9 @@
+{
+  "id": "20261225-155633-task-23-1-doc-md",
+  "codigo_saida": 0,
+  "duracao_ms": 187,
+  "inicio": "2026-12-25T18:57:25+0000",
+  "fim": "2026-12-25T18:57:25+0000",
+  "log": "logs/20261225-155633-task-23-1-doc-md.log",
+  "saida": "== maquinario: 20261225-155633-task-23-1-doc-md\n== inicio: 2026-12-25T18:57:25+0000\n== script: scripts/20261225-155633-task-23-1-doc-md.sh\n== sha256: 5cfd39d75d4190a43d2f154f16679e14252166ae7df25ace8345e1a46db35937\n\n==> task-22-write: docs/documentacao.md\n/home/runner/work/jujutsu-cards/jujutsu-cards/scripts/20261225-155633-task-23-1-doc-md.sh: line 27: warning: here-document at line 13 delimited by end-of-file (wanted `EOF')\n\n== fim: 2026-12-25T18:57:25+0000\n== codigo_saida: 0\n== duracao_ms: 187"
+}
