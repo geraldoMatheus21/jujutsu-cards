@@ -1,0 +1,342 @@
+== maquinario: 20261226-155553-task-41
+== inicio: 2026-12-26T18:56:32+0000
+== script: scripts/20261226-155553-task-41.sh
+== sha256: 587ccbc970d5f1067c8e985c0ec2305efdca718cf076bb0cc67aa0695c8133c7
+
+==> task-41-write: CardPersonagem (Vocação + Inventário)
+ERRO: /home/runner/work/jujutsu-cards/jujutsu-cards/src/components/CardPersonagem.tsx existe com conteúdo diferente — não sobrescrevo sem ler.
+--- /home/runner/work/jujutsu-cards/jujutsu-cards/src/components/CardPersonagem.tsx	2026-12-26 18:56:26.634499602 +0000
++++ /tmp/tmp.vWGAon4ndd	2026-12-26 18:56:32.564941603 +0000
+@@ -1,30 +1,23 @@
+ /**
+- * Página 1 — Card do personagem (Jujutsu Cards).
++ * Página 1 — Card do personagem (Jujutsu Cards) — task 41.
+  *
+- * Layout em 2 colunas (spec §2.1):
+- *   - ESQUERDA: grau + nome, arte/retrato com seta ">" (alterna estado),
+- *               pílula de golpes (skills.length) no rodapé.
+- *   - DIREITA:  status base (PV/DEF/ATK) com valores efetivos do switch,
+- *               atalhos (MEA + foguinho ON/OFF, Vocação, Inventário),
+- *               área de rolagem interna única com tags taxonômicas,
+- *               pill de nivel_barreira com cor, e lista de skills.
++ * Expande o CardPersonagem (task 12) com:
++ *   - Modal de Vocação (descreve cada vocação via rules-global.ajustes_vocacao)
++ *   - Modal de Inventário de Armas (slot equipado + stats do item via rules-global.itens)
+  *
+- * Consome:
+- *   - aplicarSwitch (engine/switchEa) para os stats efetivos + estado do Mugen.
+- *   - rules-global.json para cor/descrição de nivel_barreira.
+- *
+- * Não faz render de arte real (só placeholder) — a imagem fica a cargo
+- * do container que usar este componente.
++ * Botões Vocação/Inventário agora abrem os modais. Botão MEA continua
++ * com o foguinho do switch. Fecha modal por clique no backdrop ou X.
+  */
+ 
+ import { useMemo, useState } from 'react';
++import type { CSSProperties, ReactNode } from 'react';
+ import rulesGlobal from '../../data/config/rules-global.json';
+ import {
+   aplicarSwitch,
+-  SwitchEstado,
+-  Personagem as PersonagemMotor,
++  type SwitchEstado,
++  type Personagem as PersonagemMotor,
+ } from '../engine/switchEa';
+-import { Grau } from '../engine/mitigacao';
++import type { Grau } from '../engine/mitigacao';
+ 
+ export interface SkillRender {
+   id: string;
+@@ -73,16 +66,48 @@
+   descricao: string;
+ }
+ 
++type ModalAberta = 'vocacao' | 'inventario' | null;
++
+ function lerCorBarreira(nivel: number): CorBarreira {
+   const cores = (rulesGlobal as any).cores?.nivel_barreira;
+   const entry = cores?.[String(nivel)];
+   return entry ?? { nome: 'Nenhuma', cor: null, descricao: 'Inativo' };
+ }
+ 
++interface VocacaoInfo {
++  efeito?: string;
++  alvos?: string[];
++  nota?: string;
++}
++
++function infoVocacao(nome: string): VocacaoInfo | null {
++  const a = (rulesGlobal as any).ajustes_vocacao;
++  const entry = a?.[nome];
++  if (!entry) return null;
++  return entry as VocacaoInfo;
++}
++
++interface ArmaInfo {
++  nome?: string;
++  descricao?: string;
++  raridade?: number;
++  raridade_grau?: string;
++  efeito?: Record<string, unknown>;
++}
++
++function infoItem(weapon_id: string | null): ArmaInfo | null {
++  if (!weapon_id) return null;
++  const itens = (rulesGlobal as any).itens;
++  const entry = itens?.[weapon_id];
++  if (!entry) return null;
++  return entry as ArmaInfo;
++}
++
+ export function CardPersonagem({ personagem, onToggleSwitch }: CardPersonagemProps) {
+   const [estadoSwitch, setEstadoSwitch] = useState<SwitchEstado>(
+     personagem.schema_slots['11_estado_ea_switch'].default_state
+   );
++  const [modalAberta, setModalAberta] = useState<ModalAberta>(null);
+ 
+   const switchResult = useMemo(
+     () => aplicarSwitch(personagem as unknown as PersonagemMotor, estadoSwitch),
+@@ -100,10 +125,14 @@
+ 
+   const stats = switchResult.stats_efetivos;
+   const statsBase = switchResult.stats_base;
++  const vocacao = personagem.schema_slots['8_vocacao'];
++  const inventario = personagem.schema_slots['9_inventario'];
++  const armaEquipada = inventario.equipped_weapon;
++  const armaInfo = infoItem(armaEquipada);
+ 
+   return (
+     <div style={{ display: 'flex', gap: '1rem', fontFamily: 'sans-serif', maxWidth: 900 }}>
+-      {/* Coluna esquerda — card / retrato */}
++      {/* Coluna esquerda */}
+       <div
+         style={{
+           flex: '0 0 280px',
+@@ -167,7 +196,7 @@
+         </div>
+       </div>
+ 
+-      {/* Coluna direita — stats, atalhos, rolagem */}
++      {/* Coluna direita */}
+       <div
+         style={{
+           flex: 1,
+@@ -207,13 +236,12 @@
+             ativo={estadoSwitch === 'ON'}
+             onClick={toggle}
+           />
+-          <BotaoAtalho label="Vocação" />
+-          <BotaoAtalho label="Inventário" />
++          <BotaoAtalho label="Vocação" onClick={() => setModalAberta('vocacao')} />
++          <BotaoAtalho label="Inventário" onClick={() => setModalAberta('inventario')} />
+         </div>
+ 
+-        {/* Área de rolagem interna única */}
++        {/* Rolagem */}
+         <div style={{ flex: 1, overflowY: 'auto', paddingRight: 4 }}>
+-          {/* Tags + nivel_barreira */}
+           <div
+             style={{
+               display: 'flex',
+@@ -250,7 +278,6 @@
+             </span>
+           </div>
+ 
+-          {/* Skills / Grimório */}
+           {personagem.skills.length === 0 ? (
+             <p style={{ opacity: 0.6, fontStyle: 'italic', fontSize: '0.85rem' }}>
+               Sem skills neste recorte.
+@@ -283,6 +310,119 @@
+           )}
+         </div>
+       </div>
++
++      {/* Modal de Vocação */}
++      {modalAberta === 'vocacao' && (
++        <Modal titulo="Vocação" onClose={() => setModalAberta(null)}>
++          {vocacao.length === 0 ? (
++            <p style={{ opacity: 0.7 }}>Sem vocação definida.</p>
++          ) : (
++            vocacao.map((v) => {
++              const info = infoVocacao(v);
++              return (
++                <div
++                  key={v}
++                  style={{
++                    marginBottom: '0.75rem',
++                    paddingBottom: '0.75rem',
++                    borderBottom: '1px solid #2a2a3a',
++                  }}
++                >
++                  <div style={{ fontWeight: 700, marginBottom: '0.25rem' }}>{v}</div>
++                  {info ? (
++                    <>
++                      {info.efeito && (
++                        <div style={{ fontSize: '0.85rem' }}>
++                          Efeito: <strong>{info.efeito}</strong>
++                        </div>
++                      )}
++                      {info.alvos && info.alvos.length > 0 && (
++                        <div style={{ fontSize: '0.85rem' }}>
++                          Alvos: {info.alvos.join(', ')}
++                        </div>
++                      )}
++                      {info.nota && (
++                        <div style={{ fontSize: '0.85rem', fontStyle: 'italic', opacity: 0.8 }}>
++                          {info.nota}
++                        </div>
++                      )}
++                    </>
++                  ) : (
++                    <div style={{ fontSize: '0.85rem', opacity: 0.6 }}>
++                      Sem descrição no rules-global.
++                    </div>
++                  )}
++                </div>
++              );
++            })
++          )}
++        </Modal>
++      )}
++
++      {/* Modal de Inventário */}
++      {modalAberta === 'inventario' && (
++        <Modal titulo="Inventário de Armas" onClose={() => setModalAberta(null)}>
++          {armaEquipada ? (
++            <div>
++              <div style={{ fontWeight: 700, fontSize: '1.05rem', marginBottom: '0.25rem' }}>
++                {armaInfo?.nome ?? armaEquipada}
++              </div>
++              {armaInfo?.descricao && (
++                <p style={{ opacity: 0.8, fontSize: '0.9rem', marginTop: 0 }}>
++                  {armaInfo.descricao}
++                </p>
++              )}
++              {armaInfo?.raridade && (
++                <div style={{ fontSize: '0.85rem', marginBottom: '0.5rem' }}>
++                  Raridade: <strong>{armaInfo.raridade}</strong>
++                  {armaInfo.raridade_grau ? ` (${armaInfo.raridade_grau})` : ''}
++                </div>
++              )}
++              {armaInfo?.efeito && (
++                <div
++                  style={{
++                    background: 'rgba(0,0,0,0.06)',
++                    borderRadius: 8,
++                    padding: '0.5rem 0.75rem',
++                    fontSize: '0.85rem',
++                  }}
++                >
++                  <div style={{ fontWeight: 600, marginBottom: '0.35rem' }}>Efeitos</div>
++                  {(() => {
++                    const ef = armaInfo.efeito as Record<string, unknown>;
++                    const linhas: ReactNode[] = [];
++                    if (typeof ef.dano_ea_mult === 'number') {
++                      linhas.push(<div key="dm">Dano EA (multiplicador): ×{ef.dano_ea_mult}</div>);
++                    }
++                    if (typeof ef.dano_ea_flat === 'number') {
++                      linhas.push(<div key="df">Dano EA (plano): +{ef.dano_ea_flat}</div>);
++                    }
++                    if (typeof ef.range_bonus === 'number') {
++                      linhas.push(<div key="rb">Alcance: +{ef.range_bonus} casas</div>);
++                    }
++                    if (ef.energia_sempre_ativa === true) {
++                      linhas.push(<div key="es">EA sempre ativa (não desligável)</div>);
++                    }
++                    return linhas.length > 0 ? linhas : (
++                      <div style={{ opacity: 0.6 }}>Sem efeitos numéricos.</div>
++                    );
++                  })()}
++                </div>
++              )}
++              <div style={{ marginTop: '0.75rem', fontSize: '0.8rem', opacity: 0.6 }}>
++                Slot de arma: {inventario.weapon_slots} · Capacidade: {inventario.deck_capacity}
++              </div>
++              {inventario.pending_tasks.length > 0 && (
++                <div style={{ marginTop: '0.5rem', fontSize: '0.8rem', color: '#f59e0b' }}>
++                  Pendências: {inventario.pending_tasks.join(', ')}
++                </div>
++              )}
++            </div>
++          ) : (
++            <p style={{ opacity: 0.7 }}>Nenhuma arma equipada.</p>
++          )}
++        </Modal>
++      )}
+     </div>
+   );
+ }
+@@ -346,4 +486,68 @@
+   );
+ }
+ 
++function Modal({
++  titulo,
++  onClose,
++  children,
++}: {
++  titulo: string;
++  onClose: () => void;
++  children: ReactNode;
++}) {
++  const backdrop: CSSProperties = {
++    position: 'fixed',
++    inset: 0,
++    background: 'rgba(0,0,0,0.7)',
++    display: 'flex',
++    alignItems: 'center',
++    justifyContent: 'center',
++    zIndex: 1000,
++  };
++  const caixa: CSSProperties = {
++    background: '#16161f',
++    border: '1px solid #2a2a3a',
++    borderRadius: 12,
++    padding: '1.5rem',
++    minWidth: 340,
++    maxWidth: 520,
++    maxHeight: '80vh',
++    overflowY: 'auto',
++    color: '#e8e8f0',
++    fontFamily: 'system-ui, sans-serif',
++  };
++  return (
++    <div style={backdrop} onClick={onClose}>
++      <div style={caixa} onClick={(e) => e.stopPropagation()}>
++        <div
++          style={{
++            display: 'flex',
++            justifyContent: 'space-between',
++            alignItems: 'center',
++            marginBottom: '1rem',
++          }}
++        >
++          <h3 style={{ margin: 0 }}>{titulo}</h3>
++          <button
++            type="button"
++            onClick={onClose}
++            style={{
++              background: 'transparent',
++              border: '1px solid #2a2a3a',
++              borderRadius: 6,
++              color: '#e8e8f0',
++              padding: '0.2rem 0.6rem',
++              cursor: 'pointer',
++              fontSize: '0.9rem',
++            }}
++          >
++            ✕
++          </button>
++        </div>
++        {children}
++      </div>
++    </div>
++  );
++}
++
+ export default CardPersonagem;
+
+== fim: 2026-12-26T18:56:32+0000
+== codigo_saida: 1
+== duracao_ms: 39
