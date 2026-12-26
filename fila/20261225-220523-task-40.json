@@ -1,0 +1,9 @@
+{
+  "id": "20261225-220523-task-40",
+  "descricao": "task 40",
+  "script": "scripts/20261225-220523-task-40.sh",
+  "sha256": "1ed312e5fd076eb0e6f664546d08e9a3e51d3e38dfaf797f3d1ff80351c9daf0",
+  "criado_em": "2026-12-26T01:05:25.882Z",
+  "autor": "web:celular",
+  "status": "pendente"
+}
