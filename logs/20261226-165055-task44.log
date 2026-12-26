@@ -1,0 +1,11 @@
+== maquinario: 20261226-165055-task44
+== inicio: 2026-12-26T19:52:22+0000
+== script: scripts/20261226-165055-task44.sh
+== sha256: 35ad6e887ce91144e1e8fc1864ce75ca2955ffe9b8675f21eb009e450e74cb5a
+
+==> task-44-write: engine/posicionamento.ts
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/posicionamento.ts criado
+
+== fim: 2026-12-26T19:52:22+0000
+== codigo_saida: 0
+== duracao_ms: 22
