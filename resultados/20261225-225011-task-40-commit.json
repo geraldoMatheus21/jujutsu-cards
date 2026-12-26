@@ -1,0 +1,9 @@
+{
+  "id": "20261225-225011-task-40-commit",
+  "codigo_saida": 0,
+  "duracao_ms": -722,
+  "inicio": "2026-12-26T01:51:33+0000",
+  "fim": "2026-12-26T01:51:33+0000",
+  "log": "logs/20261225-225011-task-40-commit.log",
+  "saida": "== maquinario: 20261225-225011-task-40-commit\n== inicio: 2026-12-26T01:51:33+0000\n== script: scripts/20261225-225011-task-40-commit.sh\n== sha256: 2acb7180c5835b558a56c9de484facecd78e40253dbf1facc6e24ea62a99c546\n\n==> task-40-commit: components/ArenaCombate.tsx\nSKIP: nada pra commitar (já em dia)\n\n== fim: 2026-12-26T01:51:33+0000\n== codigo_saida: 0\n== duracao_ms: -722"
+}

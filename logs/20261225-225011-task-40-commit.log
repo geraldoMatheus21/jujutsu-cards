@@ -1,0 +1,11 @@
+== maquinario: 20261225-225011-task-40-commit
+== inicio: 2026-12-26T01:51:33+0000
+== script: scripts/20261225-225011-task-40-commit.sh
+== sha256: 2acb7180c5835b558a56c9de484facecd78e40253dbf1facc6e24ea62a99c546
+
+==> task-40-commit: components/ArenaCombate.tsx
+SKIP: nada pra commitar (já em dia)
+
+== fim: 2026-12-26T01:51:33+0000
+== codigo_saida: 0
+== duracao_ms: -722
