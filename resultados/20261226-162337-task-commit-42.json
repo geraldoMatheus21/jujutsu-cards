@@ -1,0 +1,9 @@
+{
+  "id": "20261226-162337-task-commit-42",
+  "codigo_saida": 128,
+  "duracao_ms": 20,
+  "inicio": "2026-12-26T19:26:21+0000",
+  "fim": "2026-12-26T19:26:21+0000",
+  "log": "logs/20261226-162337-task-commit-42.log",
+  "saida": "== maquinario: 20261226-162337-task-commit-42\n== inicio: 2026-12-26T19:26:21+0000\n== script: scripts/20261226-162337-task-commit-42.sh\n== sha256: 228b037506e75cb19194e05efba674b7b359921645cb21f3a001c61c96c79fda\n\n==> task-42-commit: engine/tests/partida.test.ts\nAuthor identity unknown\n\n*** Please tell me who you are.\n\nRun\n\n  git config --global user.email \"you@example.com\"\n  git config --global user.name \"Your Name\"\n\nto set your account's default identity.\nOmit --global to set the identity only in this repository.\n\nfatal: empty ident name (for <runner@ip-10-0-128-117.us-west-2.compute.internal>) not allowed\n\n== fim: 2026-12-26T19:26:21+0000\n== codigo_saida: 128\n== duracao_ms: 20"
+}

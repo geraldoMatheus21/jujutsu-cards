@@ -1,0 +1,23 @@
+== maquinario: 20261226-162337-task-commit-42
+== inicio: 2026-12-26T19:26:21+0000
+== script: scripts/20261226-162337-task-commit-42.sh
+== sha256: 228b037506e75cb19194e05efba674b7b359921645cb21f3a001c61c96c79fda
+
+==> task-42-commit: engine/tests/partida.test.ts
+Author identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: empty ident name (for <runner@ip-10-0-128-117.us-west-2.compute.internal>) not allowed
+
+== fim: 2026-12-26T19:26:21+0000
+== codigo_saida: 128
+== duracao_ms: 20

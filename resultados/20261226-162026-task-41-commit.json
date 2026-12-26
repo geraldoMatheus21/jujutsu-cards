@@ -1,0 +1,9 @@
+{
+  "id": "20261226-162026-task-41-commit",
+  "codigo_saida": 0,
+  "duracao_ms": 20,
+  "inicio": "2026-12-26T19:26:21+0000",
+  "fim": "2026-12-26T19:26:21+0000",
+  "log": "logs/20261226-162026-task-41-commit.log",
+  "saida": "== maquinario: 20261226-162026-task-41-commit\n== inicio: 2026-12-26T19:26:21+0000\n== script: scripts/20261226-162026-task-41-commit.sh\n== sha256: fb3e5a9a80e9965b6806637ccfaac7022d8e3c1bbb92778633af0a76fe889634\n\n==> task-42-write: engine/tests/partida.test.ts\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/tests/partida.test.ts criado\n\n== fim: 2026-12-26T19:26:21+0000\n== codigo_saida: 0\n== duracao_ms: 20"
+}
