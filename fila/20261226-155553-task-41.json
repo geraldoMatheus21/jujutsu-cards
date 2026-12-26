@@ -1,0 +1,9 @@
+{
+  "id": "20261226-155553-task-41",
+  "descricao": "Task 41",
+  "script": "scripts/20261226-155553-task-41.sh",
+  "sha256": "587ccbc970d5f1067c8e985c0ec2305efdca718cf076bb0cc67aa0695c8133c7",
+  "criado_em": "2026-12-26T18:55:55.490Z",
+  "autor": "web:celular",
+  "status": "pendente"
+}
