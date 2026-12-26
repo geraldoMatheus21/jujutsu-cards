@@ -1,0 +1,127 @@
+== maquinario: 20261226-172534-cat245
+== inicio: 2026-12-26T20:26:04+0000
+== script: scripts/20261226-172534-cat245.sh
+== sha256: 370b1fdc236e12383eb52f3ce0743852f34bbdddf146bb4cff325abfc4fec2f4
+
+==> task-45-cat2: topo + helpers de src/engine/acao.ts
+TOTAL: 868 linhas
+
+===== 1) PRIMEIRAS 80 LINHAS (imports + tipos) =====
+/**
+ * Resolvedor unificado de ações — Jujutsu Cards (task 35).
+ *
+ * `resolverAcao(partida, intencao, rng?)` processa uma intenção do jogador
+ * ativo (fase `acao`) e devolve `ResultadoAcao`:
+ *
+ *   - ok=true  → partida atualizada + logs detalhados de cada sub-etapa
+ *   - ok=false → motivo explicando por que a ação não rodou
+ *
+ * Pipeline por ação:
+ *   1. Valida fase (`acao`) + EA suficiente
+ *   2. Debita EA (com custo_ea_mult do atacante — desconto Mugen automático)
+ *   3. Rola acerto (d100 vs chance) — opcional por tipo
+ *   4. Calcula dano bruto (atk × modificador_dano × mult_dano_nivel_luta)
+ *   5. Delega mitigação ao `mitigarComSwitch` (barreira + armadura LoL)
+ *   6. Deduz PV/barreira do alvo; checa morte
+ *
+ * Buffs do pacto são aplicados on-the-fly (getAtkEfetivo / getDefEfetiva /
+ * getDanoTecnica) quando `pacto_ativo` — não muta `stats_efetivos`.
+ *
+ * `rng` injetável (default Math.random) para testes determinísticos.
+ *
+ * Ações implementadas: ataque_basico, arte_marcial, atirar_prego, grampo,
+ * boneco_de_palha, usar_torcer, usar_barreira, ativar_pacto, passar.
+ * Ações NÃO implementadas (retornam ok=false): tecnica, esquiva, usar_item,
+ * usar_reacao — dependem de dados/spec que ainda não temos.
+ */
+
+import type {
+  IdJogador,
+  JogadorEstado,
+  PartidaEstado,
+  LogEntry,
+  IntencaoAcao,
+  ResultadoAcao,
+} from '../types/game';
+import { mitigarComSwitch } from './mitigacao';
+import { criarBarreira, grauParaNivel } from './barreiraEncomendada';
+import { aplicarTorcer } from './torcer';
+import {
+  atirarPrego,
+  grampo,
+  bonecoDePalha,
+  type EstadoAlvo,
+} from './prego';
+import {
+  podeAtivar as pactoPodeAtivar,
+  ativar as pactoAtivar,
+  buffsPacto,
+  type PersonagemPacto,
+} from './pactoVinculativo';
+import rulesGlobal from '../../data/config/rules-global.json';
+
+// ============================================================
+// Constantes (placeholders para custos ainda não definidos em dados)
+// ============================================================
+
+const ACERTO_BASE = 0.75;
+const CUSTO_TORCER_PADRAO = 5;
+const CUSTO_BARREIRA_PADRAO = 4;
+const DANO_BONECO_PCT = 0.50;
+
+// ============================================================
+// Helpers de curva (nivel_luta_curva)
+// ============================================================
+
+interface CurvaNivel {
+  multiplicador_acerto?: number;
+  multiplicador_dano?: number;
+}
+
+function getCurvaNivel(nivel: number): CurvaNivel {
+  const raw = (rulesGlobal as any)?.nivel_luta_curva?.niveis?.[String(nivel)];
+  return (raw as CurvaNivel) ?? {};
+}
+
+function multAcertoNivel(nivel: number): number {
+  return getCurvaNivel(nivel).multiplicador_acerto ?? 1.0;
+}
+
+
+===== 2) ASSINATURAS DOS HELPERS acao* =====
+262:function acaoAtaqueBasico(
+309:function acaoArteMarcial(
+404:function acaoAtirarPrego(
+454:function acaoGrampo(
+522:function acaoBonecoDePalha(
+597:function acaoUsarTorcer(
+670:function acaoUsarBarreira(
+727:function acaoAtivarPacto(
+785:function acaoPassar(
+
+===== 3) OCORRENCIAS DE 'alcance' =====
+160:  alcance: string;
+344:    mensagem: `${atacante.ficha.name} usa "${tecnica.nome}" (${tecnica.alcance}) contra ${alvo.ficha.name}`,
+347:    payload: { custo_ea: custo, alcance: tecnica.alcance },
+532:  const alcance_raw = intencao.parametros?.alcance;
+533:  const alcance =
+534:    typeof alcance_raw === 'string' ? alcance_raw : 'media';
+538:    mensagem: `${atacante.ficha.name} usa Boneco de Palha (alcance=${alcance})`,
+541:    payload: { alcance },
+551:    res = bonecoDePalha(estado_prego, alcance);
+555:      motivo: `alcance_invalido (${alcance})`,
+581:    payload: { pregos_marcados: res.pregos_marcados, alcance: res.alcance },
+
+===== 4) OCORRENCIAS DE 'range' =====
+
+===== 5) OCORRENCIAS DE 'distancia' =====
+
+===== 6) TIPO PartidaEstado (grep no repo) =====
+/home/runner/work/jujutsu-cards/jujutsu-cards/src/types/game.ts:195:export interface PartidaEstado {
+/home/runner/work/jujutsu-cards/jujutsu-cards/src/types/game.ts:259:  partida: PartidaEstado;
+
+OK: cat2 concluído
+
+== fim: 2026-12-26T20:26:05+0000
+== codigo_saida: 0
+== duracao_ms: 174
