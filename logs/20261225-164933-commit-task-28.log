@@ -1,0 +1,11 @@
+== maquinario: 20261225-164933-commit-task-28
+== inicio: 2026-12-26T19:03:53+0000
+== script: scripts/20261225-164933-commit-task-28.sh
+== sha256: 08c961b5ea7bf01358c39c130f59503adbb0ad327c62c00555739e87a6722672
+
+==> task-28-commit: engine/tests/motor.test.ts
+SKIP: nada pra commitar (já em dia)
+
+== fim: 2026-12-26T19:03:53+0000
+== codigo_saida: 0
+== duracao_ms: 28
