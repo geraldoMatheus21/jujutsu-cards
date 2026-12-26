@@ -1,0 +1,9 @@
+{
+  "id": "20261225-220523-task-40",
+  "codigo_saida": 0,
+  "duracao_ms": 27,
+  "inicio": "2026-12-26T01:46:29+0000",
+  "fim": "2026-12-26T01:46:29+0000",
+  "log": "logs/20261225-220523-task-40.log",
+  "saida": "== maquinario: 20261225-220523-task-40\n== inicio: 2026-12-26T01:46:29+0000\n== script: scripts/20261225-220523-task-40.sh\n== sha256: 1ed312e5fd076eb0e6f664546d08e9a3e51d3e38dfaf797f3d1ff80351c9daf0\n\n==> task-40-write: components/ArenaCombate.tsx\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/components/ArenaCombate.tsx criado\n\n== fim: 2026-12-26T01:46:29+0000\n== codigo_saida: 0\n== duracao_ms: 27"
+}

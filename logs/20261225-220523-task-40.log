@@ -1,0 +1,11 @@
+== maquinario: 20261225-220523-task-40
+== inicio: 2026-12-26T01:46:29+0000
+== script: scripts/20261225-220523-task-40.sh
+== sha256: 1ed312e5fd076eb0e6f664546d08e9a3e51d3e38dfaf797f3d1ff80351c9daf0
+
+==> task-40-write: components/ArenaCombate.tsx
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/components/ArenaCombate.tsx criado
+
+== fim: 2026-12-26T01:46:29+0000
+== codigo_saida: 0
+== duracao_ms: 27
