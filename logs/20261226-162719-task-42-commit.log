@@ -1,0 +1,11 @@
+== maquinario: 20261226-162719-task-42-commit
+== inicio: 2026-12-26T19:28:35+0000
+== script: scripts/20261226-162719-task-42-commit.sh
+== sha256: 228b037506e75cb19194e05efba674b7b359921645cb21f3a001c61c96c79fda
+
+==> task-42-commit: engine/tests/partida.test.ts
+SKIP: nada pra commitar (já em dia)
+
+== fim: 2026-12-26T19:28:35+0000
+== codigo_saida: 0
+== duracao_ms: 32
