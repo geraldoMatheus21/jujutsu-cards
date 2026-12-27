@@ -1,0 +1,9 @@
+{
+  "id": "20261227-003042-tap2",
+  "codigo_saida": 0,
+  "duracao_ms": 26,
+  "inicio": "2026-12-27T03:32:21+0000",
+  "fim": "2026-12-27T03:32:21+0000",
+  "log": "logs/20261227-003042-tap2.log",
+  "saida": "== maquinario: 20261227-003042-tap2\n== inicio: 2026-12-27T03:32:21+0000\n== script: scripts/20261227-003042-tap2.sh\n== sha256: 6028380a56d89c7c64bc03e27458c5074c2345785baad29ba47881e97aebe674\n\n== 1) git log (últimos 5) ==\n47f918f aprovado: 20261227-003042-tap2\n\n== 2) workflow: git config dentro de Executar? ==\nworkflow: .github/workflows/maquinario.yml\n  PATCH AUSENTE: rodar task-fix-wf-git-identity-write.sh\n\nOK\n\n== fim: 2026-12-27T03:32:21+0000\n== codigo_saida: 0\n== duracao_ms: 26"
+}

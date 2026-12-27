@@ -1,0 +1,17 @@
+== maquinario: 20261227-003042-tap2
+== inicio: 2026-12-27T03:32:21+0000
+== script: scripts/20261227-003042-tap2.sh
+== sha256: 6028380a56d89c7c64bc03e27458c5074c2345785baad29ba47881e97aebe674
+
+== 1) git log (últimos 5) ==
+47f918f aprovado: 20261227-003042-tap2
+
+== 2) workflow: git config dentro de Executar? ==
+workflow: .github/workflows/maquinario.yml
+  PATCH AUSENTE: rodar task-fix-wf-git-identity-write.sh
+
+OK
+
+== fim: 2026-12-27T03:32:21+0000
+== codigo_saida: 0
+== duracao_ms: 26
