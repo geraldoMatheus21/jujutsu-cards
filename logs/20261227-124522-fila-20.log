@@ -1,0 +1,11 @@
+== maquinario: 20261227-124522-fila-20
+== inicio: 2026-12-27T15:46:01+0000
+== script: scripts/20261227-124522-fila-20.sh
+== sha256: 6c70fcc7368b68c464f2e5b3d3b498c15128698f717ccc056bcf2cd642472e8e
+
+==> 20/20: src/components/ModalFimPartida.tsx
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/components/ModalFimPartida.tsx criado
+
+== fim: 2026-12-27T15:46:01+0000
+== codigo_saida: 0
+== duracao_ms: 274

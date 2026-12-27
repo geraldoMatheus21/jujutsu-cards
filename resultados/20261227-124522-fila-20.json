@@ -1,0 +1,9 @@
+{
+  "id": "20261227-124522-fila-20",
+  "codigo_saida": 0,
+  "duracao_ms": 274,
+  "inicio": "2026-12-27T15:46:01+0000",
+  "fim": "2026-12-27T15:46:01+0000",
+  "log": "logs/20261227-124522-fila-20.log",
+  "saida": "== maquinario: 20261227-124522-fila-20\n== inicio: 2026-12-27T15:46:01+0000\n== script: scripts/20261227-124522-fila-20.sh\n== sha256: 6c70fcc7368b68c464f2e5b3d3b498c15128698f717ccc056bcf2cd642472e8e\n\n==> 20/20: src/components/ModalFimPartida.tsx\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/components/ModalFimPartida.tsx criado\n\n== fim: 2026-12-27T15:46:01+0000\n== codigo_saida: 0\n== duracao_ms: 274"
+}
