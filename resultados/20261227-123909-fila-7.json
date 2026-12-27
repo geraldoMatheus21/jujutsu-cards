@@ -1,0 +1,9 @@
+{
+  "id": "20261227-123909-fila-7",
+  "codigo_saida": 0,
+  "duracao_ms": 172,
+  "inicio": "2026-12-27T15:39:49+0000",
+  "fim": "2026-12-27T15:39:50+0000",
+  "log": "logs/20261227-123909-fila-7.log",
+  "saida": "== maquinario: 20261227-123909-fila-7\n== inicio: 2026-12-27T15:39:49+0000\n== script: scripts/20261227-123909-fila-7.sh\n== sha256: 7bdd83d5c8db783ba89205ad519318ca3a69a0ec68be9f85344c9df36dc1d2d0\n\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/integradorTatico.ts\n\n== fim: 2026-12-27T15:39:50+0000\n== codigo_saida: 0\n== duracao_ms: 172"
+}
