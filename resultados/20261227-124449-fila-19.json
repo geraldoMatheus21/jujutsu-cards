@@ -1,0 +1,9 @@
+{
+  "id": "20261227-124449-fila-19",
+  "codigo_saida": 0,
+  "duracao_ms": 17,
+  "inicio": "2026-12-27T15:45:38+0000",
+  "fim": "2026-12-27T15:45:38+0000",
+  "log": "logs/20261227-124449-fila-19.log",
+  "saida": "== maquinario: 20261227-124449-fila-19\n== inicio: 2026-12-27T15:45:38+0000\n== script: scripts/20261227-124449-fila-19.sh\n== sha256: 556a30c7612f981f102cfaa249ac63858ac6c58cd8cf46c3985653b7309b9e57\n\n/home/runner/work/jujutsu-cards/jujutsu-cards/scripts/20261227-124449-fila-19.sh: line 81: warning: here-document at line 4 delimited by end-of-file (wanted `E')\n\n== fim: 2026-12-27T15:45:38+0000\n== codigo_saida: 0\n== duracao_ms: 17"
+}

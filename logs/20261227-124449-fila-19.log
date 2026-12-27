@@ -1,0 +1,10 @@
+== maquinario: 20261227-124449-fila-19
+== inicio: 2026-12-27T15:45:38+0000
+== script: scripts/20261227-124449-fila-19.sh
+== sha256: 556a30c7612f981f102cfaa249ac63858ac6c58cd8cf46c3985653b7309b9e57
+
+/home/runner/work/jujutsu-cards/jujutsu-cards/scripts/20261227-124449-fila-19.sh: line 81: warning: here-document at line 4 delimited by end-of-file (wanted `E')
+
+== fim: 2026-12-27T15:45:38+0000
+== codigo_saida: 0
+== duracao_ms: 17
