@@ -1,0 +1,10 @@
+== maquinario: 20261227-124126-fila-12
+== inicio: 2026-12-27T15:42:03+0000
+== script: scripts/20261227-124126-fila-12.sh
+== sha256: 29f9c141c3a1432a6db22b71e60b850d242327a2b53adb08e85116892b040568
+
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/botIa.ts
+
+== fim: 2026-12-27T15:42:03+0000
+== codigo_saida: 0
+== duracao_ms: 21
