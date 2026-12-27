@@ -1,0 +1,11 @@
+== maquinario: 20261226-225719-task46
+== inicio: 2026-12-27T01:58:23+0000
+== script: scripts/20261226-225719-task46.sh
+== sha256: ab9edabe1fe104762186857e8363b55ea2fa6ffbc75eea6964083b851aa8b204
+
+==> task-46-write: engine/shikigami.ts
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/shikigami.ts criado
+
+== fim: 2026-12-27T01:58:23+0000
+== codigo_saida: 0
+== duracao_ms: 31
