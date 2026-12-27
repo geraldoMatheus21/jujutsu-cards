@@ -1,0 +1,9 @@
+{
+  "id": "20261227-001628-tap",
+  "descricao": "tap",
+  "script": "scripts/20261227-001628-tap.sh",
+  "sha256": "a6c5f3958491432e59258dc81bb81e04a6095f7960d85f2b538f14df4f1f4170",
+  "criado_em": "2026-12-27T03:16:29.608Z",
+  "autor": "web:celular",
+  "status": "pendente"
+}
