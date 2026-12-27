@@ -1,0 +1,10 @@
+== maquinario: 20261227-123811-fila-5
+== inicio: 2026-12-27T15:38:46+0000
+== script: scripts/20261227-123811-fila-5.sh
+== sha256: 0c1d6298b8ac57a4e20048a76d087c213168c76ba69632da29d2b76f8e9547c0
+
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/skillsEspeciaisMegumiNobara.ts
+
+== fim: 2026-12-27T15:38:46+0000
+== codigo_saida: 0
+== duracao_ms: 113

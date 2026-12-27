@@ -1,0 +1,9 @@
+{
+  "id": "20261227-123811-fila-5",
+  "codigo_saida": 0,
+  "duracao_ms": 113,
+  "inicio": "2026-12-27T15:38:46+0000",
+  "fim": "2026-12-27T15:38:46+0000",
+  "log": "logs/20261227-123811-fila-5.log",
+  "saida": "== maquinario: 20261227-123811-fila-5\n== inicio: 2026-12-27T15:38:46+0000\n== script: scripts/20261227-123811-fila-5.sh\n== sha256: 0c1d6298b8ac57a4e20048a76d087c213168c76ba69632da29d2b76f8e9547c0\n\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/skillsEspeciaisMegumiNobara.ts\n\n== fim: 2026-12-27T15:38:46+0000\n== codigo_saida: 0\n== duracao_ms: 113"
+}
