@@ -1,0 +1,9 @@
+{
+  "id": "20261226-233107-js",
+  "codigo_saida": 2,
+  "duracao_ms": 13,
+  "inicio": "2026-12-27T02:37:14+0000",
+  "fim": "2026-12-27T02:37:14+0000",
+  "log": "logs/20261226-233107-js.log",
+  "saida": "== maquinario: 20261226-233107-js\n== inicio: 2026-12-27T02:37:14+0000\n== script: scripts/20261226-233107-js.sh\n== sha256: a6b508c533f093e87e8d9f8f5abcd57296de33cff027a8f22d7b13fb1198e105\n\n/home/runner/work/jujutsu-cards/jujutsu-cards/scripts/20261226-233107-js.sh: line 1: syntax error near unexpected token `('\n\n== fim: 2026-12-27T02:37:14+0000\n== codigo_saida: 2\n== duracao_ms: 13"
+}
