@@ -1,0 +1,9 @@
+{
+  "id": "20261227-124343-fila-17",
+  "codigo_saida": 0,
+  "duracao_ms": 22,
+  "inicio": "2026-12-27T15:44:33+0000",
+  "fim": "2026-12-27T15:44:33+0000",
+  "log": "logs/20261227-124343-fila-17.log",
+  "saida": "== maquinario: 20261227-124343-fila-17\n== inicio: 2026-12-27T15:44:33+0000\n== script: scripts/20261227-124343-fila-17.sh\n== sha256: 956ad6de563ccbeeaa1ea50d5f6c9179525eb612ca3081ad2d90f23caaa18a65\n\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/tests/tatico.test.ts\n\n== fim: 2026-12-27T15:44:33+0000\n== codigo_saida: 0\n== duracao_ms: 22"
+}
