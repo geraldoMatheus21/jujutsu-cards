@@ -1,0 +1,12 @@
+== maquinario: 20261227-001236-aaaaaa
+== inicio: 2026-12-27T03:14:15+0000
+== script: scripts/20261227-001236-aaaaaa.sh
+== sha256: 572209e66a1e19e6d4038c3fb5b5d5a8bf9ce313c41370891492586b10879eb1
+
+==> task-fix-wf-git-identity-write: workflow +git config na step Executar
+Workflow: /home/runner/work/jujutsu-cards/jujutsu-cards/.github/workflows/maquinario.yml
+SKIP: /home/runner/work/jujutsu-cards/jujutsu-cards/.github/workflows/maquinario.yml já está idêntico (nada a mudar)
+
+== fim: 2026-12-27T03:14:15+0000
+== codigo_saida: 0
+== duracao_ms: 29

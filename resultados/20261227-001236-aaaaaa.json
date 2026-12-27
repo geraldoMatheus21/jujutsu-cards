@@ -1,0 +1,9 @@
+{
+  "id": "20261227-001236-aaaaaa",
+  "codigo_saida": 0,
+  "duracao_ms": 29,
+  "inicio": "2026-12-27T03:14:15+0000",
+  "fim": "2026-12-27T03:14:15+0000",
+  "log": "logs/20261227-001236-aaaaaa.log",
+  "saida": "== maquinario: 20261227-001236-aaaaaa\n== inicio: 2026-12-27T03:14:15+0000\n== script: scripts/20261227-001236-aaaaaa.sh\n== sha256: 572209e66a1e19e6d4038c3fb5b5d5a8bf9ce313c41370891492586b10879eb1\n\n==> task-fix-wf-git-identity-write: workflow +git config na step Executar\nWorkflow: /home/runner/work/jujutsu-cards/jujutsu-cards/.github/workflows/maquinario.yml\nSKIP: /home/runner/work/jujutsu-cards/jujutsu-cards/.github/workflows/maquinario.yml já está idêntico (nada a mudar)\n\n== fim: 2026-12-27T03:14:15+0000\n== codigo_saida: 0\n== duracao_ms: 29"
+}
