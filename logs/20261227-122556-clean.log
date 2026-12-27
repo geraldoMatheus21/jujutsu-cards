@@ -1,0 +1,19 @@
+== maquinario: 20261227-122556-clean
+== inicio: 2026-12-27T15:28:50+0000
+== script: scripts/20261227-122556-clean.sh
+== sha256: 94da6729c237c99d61d7630c332c45e776414d480bd96f1fd75307b766454dee
+
+removendo: src/engine/reacao.ts
+removendo: src/engine/condicao.ts
+removendo: src/engine/skillsEspeciaisGojo.ts
+removendo: src/engine/skillsEspeciaisNanami.ts
+removendo: src/engine/skillsEspeciaisMegumiNobara.ts
+removendo: src/engine/skillsEspeciais.ts
+removendo: src/engine/integradorTatico.ts
+removendo: src/components/ReguaDistancia.tsx
+OK: 8 arquivo(s) removido(s)
+Próximo: re-executar a fila tatico (21 markers) — cria os 20 compactos + commit
+
+== fim: 2026-12-27T15:28:50+0000
+== codigo_saida: 0
+== duracao_ms: 26

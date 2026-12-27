@@ -1,0 +1,9 @@
+{
+  "id": "20261227-122556-clean",
+  "codigo_saida": 0,
+  "duracao_ms": 26,
+  "inicio": "2026-12-27T15:28:50+0000",
+  "fim": "2026-12-27T15:28:50+0000",
+  "log": "logs/20261227-122556-clean.log",
+  "saida": "== maquinario: 20261227-122556-clean\n== inicio: 2026-12-27T15:28:50+0000\n== script: scripts/20261227-122556-clean.sh\n== sha256: 94da6729c237c99d61d7630c332c45e776414d480bd96f1fd75307b766454dee\n\nremovendo: src/engine/reacao.ts\nremovendo: src/engine/condicao.ts\nremovendo: src/engine/skillsEspeciaisGojo.ts\nremovendo: src/engine/skillsEspeciaisNanami.ts\nremovendo: src/engine/skillsEspeciaisMegumiNobara.ts\nremovendo: src/engine/skillsEspeciais.ts\nremovendo: src/engine/integradorTatico.ts\nremovendo: src/components/ReguaDistancia.tsx\nOK: 8 arquivo(s) removido(s)\nPróximo: re-executar a fila tatico (21 markers) — cria os 20 compactos + commit\n\n== fim: 2026-12-27T15:28:50+0000\n== codigo_saida: 0\n== duracao_ms: 26"
+}
