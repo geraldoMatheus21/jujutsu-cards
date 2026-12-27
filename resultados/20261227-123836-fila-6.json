@@ -1,0 +1,9 @@
+{
+  "id": "20261227-123836-fila-6",
+  "codigo_saida": 0,
+  "duracao_ms": 21,
+  "inicio": "2026-12-27T15:39:20+0000",
+  "fim": "2026-12-27T15:39:20+0000",
+  "log": "logs/20261227-123836-fila-6.log",
+  "saida": "== maquinario: 20261227-123836-fila-6\n== inicio: 2026-12-27T15:39:20+0000\n== script: scripts/20261227-123836-fila-6.sh\n== sha256: 91a57c83a6ccefbdf4556b1c965b372c6bb17276dcae1b8dd48ba7582da4cc93\n\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/skillsEspeciais.ts\n\n== fim: 2026-12-27T15:39:20+0000\n== codigo_saida: 0\n== duracao_ms: 21"
+}
