@@ -1,0 +1,10 @@
+== maquinario: 20261227-000703-yawl
+== inicio: 2026-12-27T03:08:09+0000
+== script: scripts/20261227-000703-yawl.sh
+== sha256: 305885d11f155163f0d32cfae3de48765f2ff19f07ee9d92f100e07cf4980285
+
+/home/runner/work/jujutsu-cards/jujutsu-cards/scripts/20261227-000703-yawl.sh: line 1: -: command not found
+
+== fim: 2026-12-27T03:08:09+0000
+== codigo_saida: 127
+== duracao_ms: 15
