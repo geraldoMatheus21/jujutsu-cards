@@ -1,0 +1,10 @@
+== maquinario: 20261227-124152-fila-13
+== inicio: 2026-12-27T15:42:30+0000
+== script: scripts/20261227-124152-fila-13.sh
+== sha256: fbe362c8f43e75cc231ca81c7d0632184f08b410d62f0e22af8b7e0ca9680b58
+
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/botIaFallbacks.ts
+
+== fim: 2026-12-27T15:42:30+0000
+== codigo_saida: 0
+== duracao_ms: 49
