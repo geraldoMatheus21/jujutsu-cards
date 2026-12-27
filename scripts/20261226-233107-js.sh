@@ -1,0 +1,1 @@
+content = content.replace(/\r\n?/g, '\n');   // antes de gravar scripts/<id>-fila-N.sh
