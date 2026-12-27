@@ -1,0 +1,54 @@
+== maquinario: 20261227-175306-revisao-pos-deploy
+== inicio: 2026-12-27T20:54:36+0000
+== script: scripts/20261227-175306-revisao-pos-deploy.sh
+== sha256: bff03438c1cd76b705b5f5239065432ff6a3c32982e323fe83b246bee2d1c337
+
+==> T01-cat: App.tsx + ArenaCombateTatico.tsx
+
+===== 1) Tamanhos =====
+src/App.tsx: 268 linhas, 7832 bytes
+src/components/ArenaCombateTatico.tsx: 86 linhas, 10882 bytes
+
+===== 2) App.tsx: JSX de <ArenaCombateTatico ...> =====
+253:             <ArenaCombateTatico
+254:               partida_inicial={partidaInicial}
+255:               seeds={{}}
+256:               deps={{ resolverAcao }}
+257:             />
+
+===== 3) App.tsx: hooks (useState/useMemo/useCallback/useEffect/useRef) =====
+5: * Navegação via useState (sem router). Seções montadas com display:none
+9:import { useEffect, useMemo, useState } from 'react';
+135:  const [abaAtiva, setAbaAtiva] = useState<Aba>('ficha');
+136:  const [fichaId, setFichaId] = useState<string>('');
+137:  const [bootErros, setBootErros] = useState<string[]>([]);
+138:  const [fichas, setFichas] = useState<PersonagemBase[]>([]);
+139:  const partidaInicial = useMemo(
+144:  useEffect(() => {
+
+===== 4) App.tsx: chamadas a inicializarPartida =====
+14:import { inicializarPartida } from './engine/partida';
+140:    () => (fichas.length >= 2 ? inicializarPartida({ id_partida: 'local', ficha_p1: fichas[0], ficha_p2: fichas[1] }) : null),
+
+===== 5) ArenaCombateTatico.tsx: interface + assinatura =====
+15:export interface ReacaoPendente{gatilho:GatilhoReacao;dano_bruto:number;atacante_id:IdJogador}
+16:export interface ArenaCombateTaticoProps{partida_inicial:PartidaTatica;seeds:Record<string,ShikigamiSeed>;deps:IntegradorDeps;modo_inicial?:ModoJogo;replay_payload?:ReplayPayload;reacao_pendente?:ReacaoPendente|null;cartas_reacao_defensor?:CartaReacao[];onReacaoDecidida?:(c:CartaReacao|null)=>void;rng?:()=>number;titulo?:string}
+21:export function ArenaCombateTatico({partida_inicial,seeds,deps,modo_inicial='1v1',replay_payload,reacao_pendente=null,cartas_reacao_defensor=[],onReacaoDecidida,rng=Math.random,titulo='Arena Tática'}:ArenaCombateTaticoProps):React.ReactElement{
+
+===== 6) ArenaCombateTatico.tsx: hooks =====
+1:import React,{useMemo,useState}from'react';
+22:const[partida,setPartida]=useState<PartidaTatica>(()=>np(partida_inicial));
+23:const[modo,setModo]=useState<ModoJogo>(modo_inicial);
+24:const[cursor,setCursor]=useState<ReplayCursor|null>(()=>replay_payload?criarCursor(replay_payload):null);
+25:const botDeps:BotExecDeps=useMemo(()=>({executar:(p,i,s,r)=>executarAcaoTatico(deps,p,i,s,r).resultado_acao}),[deps]);
+26:const deltas=useMemo(()=>extrairD(partida.log_combate,8),[partida]);
+36:const rcand=useMemo(()=>{if(!reacao_pendente)return[];const d=partida.jogadores[opDe(reacao_pendente.atacante_id)];const ctx:ContextoReacao={gatilho:reacao_pendente.gatilho,dano_bruto:reacao_pendente.dano_bruto,ea_defensor:d.ea_atual,ea_mult_defensor:d.custo_ea_mult};return listarReacoesValidas(cartas_reacao_defensor,ctx)},[reacao_pendente,cartas_reacao_defensor,partida]);
+
+===== 7) ArenaCombateTatico.tsx: uso de deps.* =====
+(nada)
+
+OK
+
+== fim: 2026-12-27T20:54:36+0000
+== codigo_saida: 0
+== duracao_ms: 34
