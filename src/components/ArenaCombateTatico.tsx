@@ -1,0 +1,86 @@
+import React,{useMemo,useState}from'react';
+import{ReguaDistancia}from'./ReguaDistancia';
+import{ModalReacao,temReacaoAtivavel}from'./ModalReacao';
+import{PainelShikigami}from'./PainelShikigami';
+import{FeedbackRecurso,bordaBarreira,type FeedbackDelta,type NivelBarreira}from'./FeedbackRecurso';
+import{executarAcaoTatico,executarInicioTurnoTatico,executarFimTurnoTatico,type PartidaTatica,type IntegradorDeps}from'../engine/integradorTatico';
+import{estadoShikigamiVazio,type ShikigamiSeed}from'../engine/shikigami';
+import{estadoCondicaoVazio}from'../engine/condicao';
+import{executarTurnoBotComFallback,type BotExecDeps}from'../engine/botIaFallbacks';
+import{listarReacoesValidas,type CartaReacao,type ContextoReacao,type GatilhoReacao}from'../engine/reacao';
+import{criarCursor,avancarTurno,voltarTurno,logsDoTurnoAtual,resumoCursor,type ReplayCursor}from'../engine/replayPlayer';
+import type{ReplayPayload}from'../engine/replayExport';
+import type{IdJogador,IntencaoAcao,JogadorEstado,LogEntry}from'../types/game';
+export type ModoJogo='1v1'|'cpu'|'replay';
+export interface ReacaoPendente{gatilho:GatilhoReacao;dano_bruto:number;atacante_id:IdJogador}
+export interface ArenaCombateTaticoProps{partida_inicial:PartidaTatica;seeds:Record<string,ShikigamiSeed>;deps:IntegradorDeps;modo_inicial?:ModoJogo;replay_payload?:ReplayPayload;reacao_pendente?:ReacaoPendente|null;cartas_reacao_defensor?:CartaReacao[];onReacaoDecidida?:(c:CartaReacao|null)=>void;rng?:()=>number;titulo?:string}
+const opDe=(id:IdJogador):IdJogador=>id==='p1'?'p2':'p1';
+function extrairD(logs:LogEntry[],lim=8):FeedbackDelta[]{const o:FeedbackDelta[]=[];for(let i=0;i<logs.length;i++){const l=logs[i];const p=l.payload??{};if(l.tipo==='dano'){const v=typeof p.dano_final==='number'?p.dano_final:0;if(v>0)o.push({id:`${l.turno}-${i}-d`,tipo:'pv_dano',valor:v})}else if(l.tipo==='cura'){const v=typeof p.cura==='number'?p.cura:typeof p.valor==='number'?p.valor:0;if(v>0)o.push({id:`${l.turno}-${i}-c`,tipo:'pv_cura',valor:v})}else if(l.tipo==='ea_gasto'){const v=typeof p.custo==='number'?p.custo:0;if(v>0)o.push({id:`${l.turno}-${i}-eg`,tipo:'ea_gasto',valor:v})}else if(l.tipo==='ea_ganho'){const v=typeof p.ganho==='number'?p.ganho:typeof p.valor==='number'?p.valor:0;if(v>0)o.push({id:`${l.turno}-${i}-ea`,tipo:'ea_ganho',valor:v})}}return o.slice(-lim)}
+const nb=(j:JogadorEstado):NivelBarreira=>{const n=j.barreira?.nivel??0;return n===0||n===1||n===2||n===3||n===4?n:0};
+const np=(p:PartidaTatica):PartidaTatica=>({...p,shikigami:p.shikigami??estadoShikigamiVazio(),condicao:p.condicao??estadoCondicaoVazio()});
+export function ArenaCombateTatico({partida_inicial,seeds,deps,modo_inicial='1v1',replay_payload,reacao_pendente=null,cartas_reacao_defensor=[],onReacaoDecidida,rng=Math.random,titulo='Arena Tática'}:ArenaCombateTaticoProps):React.ReactElement{
+const[partida,setPartida]=useState<PartidaTatica>(()=>np(partida_inicial));
+const[modo,setModo]=useState<ModoJogo>(modo_inicial);
+const[cursor,setCursor]=useState<ReplayCursor|null>(()=>replay_payload?criarCursor(replay_payload):null);
+const botDeps:BotExecDeps=useMemo(()=>({executar:(p,i,s,r)=>executarAcaoTatico(deps,p,i,s,r).resultado_acao}),[deps]);
+const deltas=useMemo(()=>extrairD(partida.log_combate,8),[partida]);
+const exec=(i:IntencaoAcao)=>{const r=executarAcaoTatico(deps,partida,i,seeds,rng);setPartida(r.partida)};
+const ab=()=>exec({tipo:'ataque_basico',alvo_id:partida.oponente});
+const pa=()=>exec({tipo:'passar'});
+const uc=(cid:string)=>exec({tipo:'arte_marcial',alvo_id:partida.oponente,carta_id:cid});
+const prox=()=>{if(partida.encerrada)return;const fim=executarFimTurnoTatico(partida);let p=fim.partida;const na=opDe(p.jogador_ativo);p={...p,jogador_ativo:na,oponente:opDe(na),turno_atual:p.turno_atual+1,log_combate:[...p.log_combate,...fim.logs]};const ini=executarInicioTurnoTatico(p,seeds);p={...ini.partida,log_combate:[...ini.partida.log_combate,...ini.logs]};setPartida(p)};
+const botJ=()=>{if(partida.encerrada||partida.jogador_ativo!=='p2')return;const r=executarTurnoBotComFallback(partida,'p2',seeds,botDeps,rng);setPartida(r.partida)};
+const rA=()=>{if(!cursor||!replay_payload)return;setCursor(avancarTurno(cursor,replay_payload))};
+const rV=()=>{if(!cursor||!replay_payload)return;setCursor(voltarTurno(cursor,replay_payload))};
+const defId:IdJogador=reacao_pendente?opDe(reacao_pendente.atacante_id):partida.jogador_ativo;
+const rcand=useMemo(()=>{if(!reacao_pendente)return[];const d=partida.jogadores[opDe(reacao_pendente.atacante_id)];const ctx:ContextoReacao={gatilho:reacao_pendente.gatilho,dano_bruto:reacao_pendente.dano_bruto,ea_defensor:d.ea_atual,ea_mult_defensor:d.custo_ea_mult};return listarReacoesValidas(cartas_reacao_defensor,ctx)},[reacao_pendente,cartas_reacao_defensor,partida]);
+const abre=reacao_pendente!==null&&temReacaoAtivavel(rcand);
+const box:React.CSSProperties={padding:10,borderRadius:6,background:'#1a1a1a',border:'1px solid #333'};
+const act:React.CSSProperties={padding:'6px 12px',border:'1px solid #1e88e5',borderRadius:4,background:'#1e88e5',color:'#fff',cursor:'pointer',fontSize:12,fontWeight:'bold'};
+const actD:React.CSSProperties={...act,border:'1px solid #555',background:'#333',cursor:'not-allowed',opacity:0.5};
+const mbt=(m:ModoJogo,dis=false):React.CSSProperties=>({padding:'4px 12px',border:`1px solid ${modo===m?'#1e88e5':'#555'}`,borderRadius:4,background:modo===m?'#1e88e5':'transparent',color:'#fff',cursor:dis?'not-allowed':'pointer',fontSize:12,fontWeight:modo===m?'bold':'normal',opacity:dis?0.4:1});
+const encerrada=partida.encerrada;const ativo=partida.jogadores[partida.jogador_ativo];const oponente=partida.jogadores[partida.oponente];
+return(<div className="arena-combate-tatica" style={{display:'flex',flexDirection:'column',gap:12,padding:12,background:'#0d0d0d',color:'#eee',fontFamily:'monospace',minHeight:'100vh'}}>
+<div style={{display:'flex',justifyContent:'space-between',alignItems:'center',...box}}><strong style={{fontSize:14}}>{titulo}</strong><div style={{display:'flex',gap:6}}>
+<button type="button" style={mbt('1v1')} onClick={()=>setModo('1v1')} disabled={encerrada}>1v1 Local</button>
+<button type="button" style={mbt('cpu')} onClick={()=>setModo('cpu')} disabled={encerrada}>Contra CPU</button>
+<button type="button" style={mbt('replay',!replay_payload)} onClick={()=>setModo('replay')} disabled={!replay_payload}>Assistir Replay</button>
+</div></div>
+{modo==='replay'&&replay_payload&&cursor&&(<div style={box}>
+<div style={{display:'flex',gap:8,alignItems:'center',marginBottom:12}}>
+<button type="button" onClick={rV} disabled={!resumoCursor(cursor).pode_voltar} style={resumoCursor(cursor).pode_voltar?act:actD}>← Voltar</button>
+<span style={{fontSize:13,color:'#ffb300',fontWeight:'bold'}}>{resumoCursor(cursor).rotulo}</span>
+<button type="button" onClick={rA} disabled={!resumoCursor(cursor).pode_avancar} style={resumoCursor(cursor).pode_avancar?act:actD}>Avançar →</button>
+</div>
+<div style={{fontSize:11,color:'#888',marginBottom:8}}>Replay: {replay_payload.meta.id_partida} · {replay_payload.meta.encerrada?`encerrada (venc: ${replay_payload.meta.vencedor??'?'})`:`turno final ${replay_payload.meta.turno_final}`}</div>
+<div style={{maxHeight:320,overflowY:'auto',border:'1px solid #333',padding:8,borderRadius:4,background:'#111',fontSize:11}}>
+{logsDoTurnoAtual(replay_payload,cursor).map((l,i)=><div key={`${l.turno}-${i}`} style={{marginBottom:4,color:l.tipo==='dano'?'#f44336':l.tipo==='cura'?'#4caf50':'#bbb'}}><span style={{color:'#666'}}>T{l.turno} [{l.fase}]</span> <span style={{color:'#888'}}>{l.tipo}</span> {l.mensagem}</div>)}
+</div></div>)}
+{modo!=='replay'&&(<>
+<ReguaDistancia distancia={partida.distancia??1} disabled={encerrada} label_atacante={ativo.ficha.name} label_alvo={oponente.ficha.name}/>
+<div style={{display:'flex',gap:12}}>{(['p1','p2']as IdJogador[]).map(jid=>{const j=partida.jogadores[jid];const nv=nb(j);const b=bordaBarreira(nv);const border=b==='none'?'1px solid #333':b;const ia=jid===partida.jogador_ativo;return(<div key={jid} style={{flex:1,...box,border,outline:ia?'2px solid #ffb300':'none',outlineOffset:-2}}>
+<div style={{display:'flex',justifyContent:'space-between',marginBottom:6}}><strong style={{fontSize:13}}>{j.ficha.name}</strong><span style={{fontSize:10,color:ia?'#ffb300':'#666'}}>{ia?'ATIVO':jid==='p2'&&modo==='cpu'?'CPU':''}</span></div>
+<div style={{fontSize:12,color:'#bbb'}}>PV {j.pv_atual.toFixed(0)}/{j.pv_max.toFixed(0)}</div>
+<div style={{fontSize:12,color:'#bbb'}}>EA {j.ea_atual.toFixed(0)}/{j.ea_max.toFixed(0)}</div>
+<div style={{fontSize:10,color:'#888',marginTop:4}}>foguinho: <span style={{color:j.estado_foguinho==='on'?'#ffb300':'#666'}}>{j.estado_foguinho}</span></div>
+</div>)})}</div>
+<FeedbackRecurso deltas={deltas} limite={8} nivel_barreira={nb(ativo)} titulo="Últimos deltas"/>
+<div style={{display:'flex',gap:12}}>{(['p1','p2']as IdJogador[]).map(jid=>(<div key={`sh-${jid}`} style={{flex:1}}><PainelShikigami invocador={partida.jogadores[jid]} tokens={partida.shikigami?.tokens??[]} custo_ea_mult={partida.jogadores[jid].custo_ea_mult} disabled={encerrada||partida.jogador_ativo!==jid}/></div>))}</div>
+{encerrada&&(<div style={{...box,textAlign:'center',fontSize:14,color:'#4caf50',fontWeight:'bold'}}>Partida encerrada. Vencedor: {partida.vencedor?partida.jogadores[partida.vencedor].ficha.name:'—'}</div>)}
+{!encerrada&&(<div style={box}>
+<div style={{fontSize:12,color:'#888',marginBottom:8}}>Ações — {ativo.ficha.name} (turno {partida.turno_atual})</div>
+<div style={{display:'flex',flexWrap:'wrap',gap:6,marginBottom:8}}>
+<button type="button" style={act} onClick={ab}>Ataque Básico</button>
+<button type="button" style={act} onClick={pa}>Passar</button>
+<button type="button" style={act} onClick={()=>exec({tipo:'ativar_pacto',alvo_id:partida.oponente})}>Ativar Pacto</button>
+<button type="button" style={act} onClick={()=>exec({tipo:'usar_barreira'})}>Ativar Barreira</button>
+</div>
+<div style={{fontSize:11,color:'#888',marginBottom:4}}>Cartas na mão ({ativo.cartas_mao.length}):</div>
+<div style={{display:'flex',flexWrap:'wrap',gap:6}}>{ativo.cartas_mao.map(c=><button key={c.id} type="button" style={act} onClick={()=>uc(c.id)}>{c.id}</button>)}</div>
+<div style={{marginTop:12,display:'flex',gap:6}}>
+<button type="button" style={act} onClick={prox}>Próximo Turno →</button>
+{modo==='cpu'&&partida.jogador_ativo==='p2'&&<button type="button" style={{...act,background:'#e65100',border:'1px solid #e65100'}} onClick={botJ}>CPU joga</button>}
+</div></div>)}</>)}
+<ModalReacao aberto={abre} gatilho={reacao_pendente?.gatilho??'ao_receber_ataque_corpo_a_corpo'} dano_bruto={reacao_pendente?.dano_bruto??0} cartas={rcand} ea_defensor={partida.jogadores[defId].ea_atual} onAtivar={c=>onReacaoDecidida?.(c)} onDeixarPassar={()=>onReacaoDecidida?.(null)}/>
+</div>)}
+export default ArenaCombateTatico;
