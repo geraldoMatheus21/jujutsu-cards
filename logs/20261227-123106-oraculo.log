@@ -1,0 +1,11 @@
+== maquinario: 20261227-123106-oraculo
+== inicio: 2026-12-27T15:32:53+0000
+== script: scripts/20261227-123106-oraculo.sh
+== sha256: a33842bdb5d536884e10233dcb08021a83897f8281202bfa89ee8476e893a999
+
+==> preclean-fila-rastreados
+SKIP: nada rastreado a remover (ou já removido em run anterior)
+
+== fim: 2026-12-27T15:32:54+0000
+== codigo_saida: 0
+== duracao_ms: 399
