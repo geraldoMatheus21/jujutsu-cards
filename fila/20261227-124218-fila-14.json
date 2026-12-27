@@ -1,0 +1,9 @@
+{
+  "id": "20261227-124218-fila-14",
+  "descricao": "fila 14",
+  "script": "scripts/20261227-124218-fila-14.sh",
+  "sha256": "ebb92c961ad9124bd4f9937c51660e83a6bdbe7e56f47585ac4e716a1ed7d41e",
+  "criado_em": "2026-12-27T15:42:19.701Z",
+  "autor": "web:fila",
+  "status": "pendente"
+}
