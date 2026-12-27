@@ -1,0 +1,9 @@
+{
+  "id": "20261226-235650-queue-simples",
+  "descricao": "queue simples",
+  "script": "scripts/20261226-235650-queue-simples.sh",
+  "sha256": "b396678da079964b2a616f5dfb94bbeb38d274aa8994236173927e35ddff6528",
+  "criado_em": "2026-12-27T02:56:53.072Z",
+  "autor": "web:celular",
+  "status": "pendente"
+}
