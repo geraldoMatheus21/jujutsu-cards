@@ -1,0 +1,10 @@
+== maquinario: 20261227-123936-fila-8
+== inicio: 2026-12-27T15:40:13+0000
+== script: scripts/20261227-123936-fila-8.sh
+== sha256: 46c484f2882d468ca8299637cee590203797fac5fb32656e0473a18e6bd76a36
+
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/components/ReguaDistancia.tsx
+
+== fim: 2026-12-27T15:40:13+0000
+== codigo_saida: 0
+== duracao_ms: 295

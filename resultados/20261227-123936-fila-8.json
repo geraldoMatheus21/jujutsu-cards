@@ -1,0 +1,9 @@
+{
+  "id": "20261227-123936-fila-8",
+  "codigo_saida": 0,
+  "duracao_ms": 295,
+  "inicio": "2026-12-27T15:40:13+0000",
+  "fim": "2026-12-27T15:40:13+0000",
+  "log": "logs/20261227-123936-fila-8.log",
+  "saida": "== maquinario: 20261227-123936-fila-8\n== inicio: 2026-12-27T15:40:13+0000\n== script: scripts/20261227-123936-fila-8.sh\n== sha256: 46c484f2882d468ca8299637cee590203797fac5fb32656e0473a18e6bd76a36\n\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/components/ReguaDistancia.tsx\n\n== fim: 2026-12-27T15:40:13+0000\n== codigo_saida: 0\n== duracao_ms: 295"
+}
