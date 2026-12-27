@@ -21,10 +21,10 @@ import { useMemo, useState } from 'react';
 import rulesGlobal from '../../data/config/rules-global.json';
 import {
   aplicarSwitch,
-  SwitchEstado,
-  Personagem as PersonagemMotor,
+  type SwitchEstado,
+  type Personagem as PersonagemMotor,
 } from '../engine/switchEa';
-import { Grau } from '../engine/mitigacao';
+import type { Grau } from '../engine/mitigacao';
 
 export interface SkillRender {
   id: string;
