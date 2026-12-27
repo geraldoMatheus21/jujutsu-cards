@@ -1,0 +1,9 @@
+{
+  "id": "20261227-123718-fila-3",
+  "codigo_saida": 0,
+  "duracao_ms": 28,
+  "inicio": "2026-12-27T15:37:57+0000",
+  "fim": "2026-12-27T15:37:57+0000",
+  "log": "logs/20261227-123718-fila-3.log",
+  "saida": "== maquinario: 20261227-123718-fila-3\n== inicio: 2026-12-27T15:37:57+0000\n== script: scripts/20261227-123718-fila-3.sh\n== sha256: f4a27c01fe7962e9d6922cf6463dee806ded5e83356f3c73aef3b523ef024467\n\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/skillsEspeciaisGojo.ts\n\n== fim: 2026-12-27T15:37:57+0000\n== codigo_saida: 0\n== duracao_ms: 28"
+}
