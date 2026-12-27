@@ -179,7 +179,7 @@ function buscarTecnica(id: string): TecnicaArteMarcial | null {
 function log(
   partida: PartidaEstado,
   logs: LogEntry[],
-  entry: LogEntry
+  entry: Omit<LogEntry, 'turno' | 'fase'>
 ): void {
   logs.push({
     turno: partida.turno_atual,

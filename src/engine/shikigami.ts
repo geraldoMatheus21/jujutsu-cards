@@ -144,7 +144,7 @@ export function indexarSeeds(
 function switchLigado(j: JogadorEstado): boolean {
   // SwitchEstado é 'on' | 'off' (src/engine/switchEa.ts).
   // Se o shape mudar, trocar aqui (único ponto do módulo).
-  return j.estado_foguinho === 'on';
+  return j.estado_foguinho === 'ON';
 }
 
 function temMestreDeShikigami(j: JogadorEstado): boolean {

@@ -1,9 +1,10 @@
 import type{PartidaEstado,JogadorEstado,LogEntry,IntencaoAcao,ResultadoAcao}from'../types/game';
-import{estadoShikigamiVazio,decrementarTravas as decTravas,manutencaoTurno as manut,invoCar as invSh,type ShikigamiEstado,type ShikigamiSeed}from'./shikigami';
+import{estadoShikigamiVazio,decrementarTravas as decTravas,manutencaoTurno as manut,invocar as invSh,type ShikigamiEstado,type ShikigamiSeed}from'./shikigami';
 import{estadoCondicaoVazio,aplicarInicioTurno as condIni,aplicarFimTurno as condFim,type CondicaoEstado,type ContextoCondicao}from'./condicao';
 import{dispatcherInfo}from'./skillsEspeciais';
 import{empurrar,puxar,avancar,recuar}from'./posicionamento';
-export interface PartidaTatica extends PartidaEstado{shikigami?:ShikigamiEstado;condicao?:CondicaoEstado}
+export interface PartidaTatica extends PartidaEstado{
+  distancia?: number;shikigami?:ShikigamiEstado;condicao?:CondicaoEstado}
 export interface IntegradorDeps{resolverAcao:(p:PartidaEstado,i:IntencaoAcao,rng?:()=>number)=>ResultadoAcao}
 export interface ResultadoInicioTatico{partida:PartidaTatica;logs:LogEntry[]}
 export interface ResultadoAcaoTatico{partida:PartidaTatica;logs:LogEntry[];resultado_acao:ResultadoAcao}

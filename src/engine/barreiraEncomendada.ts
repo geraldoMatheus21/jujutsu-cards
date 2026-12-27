@@ -36,6 +36,7 @@ export interface PersonagemBarreira {
 }
 
 export interface Barreira {
+  nivel?: number;
   criada_por: string;
   hp_max: number;
   hp_atual: number;

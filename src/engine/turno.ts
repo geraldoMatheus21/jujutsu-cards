@@ -158,7 +158,7 @@ export function processarFaseInicio(partida: PartidaEstado): PartidaEstado {
 
   // --- 4. Verificar morte por torcer ---
   let vencedor: IdJogador | null = partida.vencedor;
-  let encerrada = partida.encerrada;
+  let encerrada: boolean = partida.encerrada;
   if (novo_jogador.status_torcer?.estado === 'MORTO') {
     vencedor = partida.oponente;
     encerrada = true;
@@ -296,7 +296,7 @@ export function processarFaseResolucao(partida: PartidaEstado): PartidaEstado {
 
   // --- Checagem de morte (defensiva) ---
   let vencedor: IdJogador | null = partida.vencedor;
-  let encerrada = partida.encerrada;
+  let encerrada: boolean = partida.encerrada;
   if (!encerrada) {
     for (const id of ['p1', 'p2'] as IdJogador[]) {
       if (jogadores[id].status_torcer?.estado === 'MORTO') {

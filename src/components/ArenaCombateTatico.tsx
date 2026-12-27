@@ -62,7 +62,7 @@ return(<div className="arena-combate-tatica" style={{display:'flex',flexDirectio
 <div style={{display:'flex',justifyContent:'space-between',marginBottom:6}}><strong style={{fontSize:13}}>{j.ficha.name}</strong><span style={{fontSize:10,color:ia?'#ffb300':'#666'}}>{ia?'ATIVO':jid==='p2'&&modo==='cpu'?'CPU':''}</span></div>
 <div style={{fontSize:12,color:'#bbb'}}>PV {j.pv_atual.toFixed(0)}/{j.pv_max.toFixed(0)}</div>
 <div style={{fontSize:12,color:'#bbb'}}>EA {j.ea_atual.toFixed(0)}/{j.ea_max.toFixed(0)}</div>
-<div style={{fontSize:10,color:'#888',marginTop:4}}>foguinho: <span style={{color:j.estado_foguinho==='on'?'#ffb300':'#666'}}>{j.estado_foguinho}</span></div>
+<div style={{fontSize:10,color:'#888',marginTop:4}}>foguinho: <span style={{color:j.estado_foguinho==='ON'?'#ffb300':'#666'}}>{j.estado_foguinho}</span></div>
 </div>)})}</div>
 <FeedbackRecurso deltas={deltas} limite={8} nivel_barreira={nb(ativo)} titulo="Últimos deltas"/>
 <div style={{display:'flex',gap:12}}>{(['p1','p2']as IdJogador[]).map(jid=>(<div key={`sh-${jid}`} style={{flex:1}}><PainelShikigami invocador={partida.jogadores[jid]} tokens={partida.shikigami?.tokens??[]} custo_ea_mult={partida.jogadores[jid].custo_ea_mult} disabled={encerrada||partida.jogador_ativo!==jid}/></div>))}</div>

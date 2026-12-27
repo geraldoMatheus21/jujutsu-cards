@@ -260,3 +260,8 @@ export interface ResultadoAcao {
   /** Logs detalhados da ação (vão pro log_combate). */
   logs: LogEntry[];
 }
+
+export interface Deslocamento {
+  tipo: 'empurrar' | 'puxar' | 'avancar' | 'recuar';
+  casas: number;
+}

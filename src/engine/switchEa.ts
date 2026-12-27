@@ -11,7 +11,8 @@
  */
 
 import rulesGlobal from '../../data/config/rules-global.json';
-import { Grau, multiplicadorSwitch } from './mitigacao';
+import type { Grau } from './mitigacao';
+import { multiplicadorSwitch } from './mitigacao';
 
 export type SwitchEstado = 'ON' | 'OFF';
 

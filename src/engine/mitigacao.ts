@@ -14,7 +14,8 @@
  */
 
 import rulesGlobal from '../../data/config/rules-global.json';
-import { Barreira, aplicarDano as aplicarDanoNaBarreira } from './barreiraEncomendada';
+import type { Barreira } from './barreiraEncomendada';
+import { aplicarDano as aplicarDanoNaBarreira } from './barreiraEncomendada';
 
 export type Grau = '3º Grau' | '2º Grau' | '1º Grau' | 'Especial';
 
