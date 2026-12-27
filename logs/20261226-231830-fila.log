@@ -1,0 +1,135 @@
+== maquinario: 20261226-231830-fila
+== inicio: 2026-12-27T02:19:12+0000
+== script: scripts/20261226-231830-fila.sh
+== sha256: 59fd97e233037a576d2101fd2000e985fe9b6aefcc3bc0ca20a0d414ebad1ec0
+
+RAIZ=/home/runner/work/jujutsu-cards/jujutsu-cards
+cwd=/home/runner/work/jujutsu-cards/jujutsu-cards/sandbox/20261226-231830-fila
+
+== ls /home/runner/work/jujutsu-cards/jujutsu-cards/scripts ==
+total 748
+drwxr-xr-x  2 runner runner 12288 Dec 27 02:19 .
+drwxr-xr-x 15 runner runner  4096 Dec 27 02:19 ..
+-rw-r--r--  1 runner runner     0 Dec 27 02:19 .gitkeep
+-rw-r--r--  1 runner runner  4694 Dec 27 02:19 20261224-121222-primeira-config.sh
+-rw-r--r--  1 runner runner  3506 Dec 27 02:19 20261224-122624-task1-role-global.sh
+-rw-r--r--  1 runner runner  1016 Dec 27 02:19 20261224-122835-taks-2-yuji-itadori.sh
+-rw-r--r--  1 runner runner  2740 Dec 27 02:19 20261224-123643-commit-tal-1-e-2.sh
+-rw-r--r--  1 runner runner  2010 Dec 27 02:19 20261224-124916-megumi.sh
+-rw-r--r--  1 runner runner  2551 Dec 27 02:19 20261224-125353-nobara-kugisaki.sh
+-rw-r--r--  1 runner runner  1668 Dec 27 02:19 20261224-130520-corrigindo-o-megumi.sh
+-rw-r--r--  1 runner runner   737 Dec 27 02:19 20261224-130743-commit-megumi-fushiguro.sh
+-rw-r--r--  1 runner runner  2203 Dec 27 02:19 20261224-130924-correcao-nobara.sh
+-rw-r--r--  1 runner runner   733 Dec 27 02:19 20261224-131026-commit-nobara.sh
+-rw-r--r--  1 runner runner  1868 Dec 27 02:19 20261224-131200-task-5-kento-nanami.sh
+-rw-r--r--  1 runner runner   721 Dec 27 02:19 20261224-131312-commit-do-nanami.sh
+-rw-r--r--  1 runner runner   687 Dec 27 02:19 20261224-132844-correcao-de-commit.sh
+-rw-r--r--  1 runner runner   938 Dec 27 02:19 20261224-133256-commit-nobara-new.sh
+-rw-r--r--  1 runner runner  3811 Dec 27 02:19 20261224-134110-task-5-satoru-gojo.sh
+-rw-r--r--  1 runner runner   733 Dec 27 02:19 20261224-134443-commit-gojo.sh
+-rw-r--r--  1 runner runner  1948 Dec 27 02:19 20261224-134730-task-7-manifesto.sh
+-rw-r--r--  1 runner runner  1945 Dec 27 02:19 20261224-135204-correcao-task-7.sh
+-rw-r--r--  1 runner runner    40 Dec 27 02:19 20261224-135540-correcao-de-diretorio.sh
+-rw-r--r--  1 runner runner  1945 Dec 27 02:19 20261224-140305-task7-2.sh
+-rw-r--r--  1 runner runner  1825 Dec 27 02:19 20261224-142607-task7-3.sh
+-rw-r--r--  1 runner runner   302 Dec 27 02:19 20261224-160518-comiiitada.sh
+-rw-r--r--  1 runner runner  1174 Dec 27 02:19 20261224-172740-task7-4.sh
+-rw-r--r--  1 runner runner   711 Dec 27 02:19 20261224-172922-commit-task-7.sh
+-rw-r--r--  1 runner runner  3046 Dec 27 02:19 20261225-114355-task-8-automitigacao.sh
+-rw-r--r--  1 runner runner   712 Dec 27 02:19 20261225-114904-task8commit.sh
+-rw-r--r--  1 runner runner  3425 Dec 27 02:19 20261225-115329-task-9-switch-ea.sh
+-rw-r--r--  1 runner runner  3425 Dec 27 02:19 20261225-123019-segunda-tentativa-task-9.sh
+-rw-r--r--  1 runner runner   690 Dec 27 02:19 20261225-123201-task-9-commit-ea-switch.sh
+-rw-r--r--  1 runner runner  5039 Dec 27 02:19 20261225-125446-task-10-torcer-azul-gojo.sh
+-rw-r--r--  1 runner runner   705 Dec 27 02:19 20261225-125724-task-10-commit.sh
+-rw-r--r--  1 runner runner  5402 Dec 27 02:19 20261225-130244-task-11-pregos-da-nobara.sh
+-rw-r--r--  1 runner runner   692 Dec 27 02:19 20261225-130454-task-11-commit.sh
+-rw-r--r--  1 runner runner 10362 Dec 27 02:19 20261225-132734-task-12-cards-tsx.sh
+-rw-r--r--  1 runner runner   731 Dec 27 02:19 20261225-132936-cards-tsx-commit-task-12.sh
+-rw-r--r--  1 runner runner  9662 Dec 27 02:19 20261225-133447-tabela-probabilidades-task-13.sh
+-rw-r--r--  1 runner runner   755 Dec 27 02:19 20261225-133620-commit-tabela-de-probabilidades.sh
+-rw-r--r--  1 runner runner  4665 Dec 27 02:19 20261225-135233-task-14-tosama.sh
+-rw-r--r--  1 runner runner   774 Dec 27 02:19 20261225-140026-commit-task-14.sh
+-rw-r--r--  1 runner runner  1470 Dec 27 02:19 20261225-140529-task-15-yuji-tosama.sh
+-rw-r--r--  1 runner runner   784 Dec 27 02:19 20261225-140702-commit-task-15.sh
+-rw-r--r--  1 runner runner  1454 Dec 27 02:19 20261225-140828-task-15b.sh
+-rw-r--r--  1 runner runner   756 Dec 27 02:19 20261225-141119-task-15b-commit.sh
+-rw-r--r--  1 runner runner  5491 Dec 27 02:19 20261225-142414-task-14-b-refatoracao-rules-niveis.sh
+-rw-r--r--  1 runner runner   758 Dec 27 02:19 20261225-142608-commit-task-14b.sh
+-rw-r--r--  1 runner runner  9155 Dec 27 02:19 20261225-145646-task-16-refatorando-regras-globais.sh
+-rw-r--r--  1 runner runner   807 Dec 27 02:19 20261225-150048-commit-task-16.sh
+-rw-r--r--  1 runner runner  9112 Dec 27 02:19 20261225-151033-task17atualizada.sh
+-rw-r--r--  1 runner runner   999 Dec 27 02:19 20261225-151248-task17commit2.sh
+-rw-r--r--  1 runner runner  4801 Dec 27 02:19 20261225-151503-task-18-engine-barreira-encomendada.sh
+-rw-r--r--  1 runner runner   687 Dec 27 02:19 20261225-151805-commit-task-18.sh
+-rw-r--r--  1 runner runner  5010 Dec 27 02:19 20261225-152944-task-19-pacto-vinculativo.sh
+-rw-r--r--  1 runner runner   740 Dec 27 02:19 20261225-153139-commit-task-19.sh
+-rw-r--r--  1 runner runner  5197 Dec 27 02:19 20261225-153817-task-20-engine-barreira-encomendada.sh
+-rw-r--r--  1 runner runner   755 Dec 27 02:19 20261225-154126-task-20-commit.sh
+-rw-r--r--  1 runner runner  5402 Dec 27 02:19 20261225-155007-doc-task-md.sh
+-rw-r--r--  1 runner runner   650 Dec 27 02:19 20261225-155303-commit-task-21.sh
+-rw-r--r--  1 runner runner   917 Dec 27 02:19 20261225-155633-task-23-1-doc-md.sh
+-rw-r--r--  1 runner runner  9896 Dec 27 02:19 20261225-161109-task-24-rules-global.sh
+-rw-r--r--  1 runner runner   765 Dec 27 02:19 20261225-161233-task-24-commit.sh
+-rw-r--r--  1 runner runner  7078 Dec 27 02:19 20261225-161613-task-25.sh
+-rw-r--r--  1 runner runner   773 Dec 27 02:19 20261225-161814-task-25-commit.sh
+-rw-r--r--  1 runner runner  5571 Dec 27 02:19 20261225-162216-task-26-mitigacao.sh
+-rw-r--r--  1 runner runner   744 Dec 27 02:19 20261225-162418-task-26-commit.sh
+-rw-r--r--  1 runner runner  9814 Dec 27 02:19 20261225-162811-task-27a.sh
+-rw-r--r--  1 runner runner   743 Dec 27 02:19 20261225-163046-task-27a-commit.sh
+-rw-r--r--  1 runner runner  6646 Dec 27 02:19 20261225-163359-task-27b.sh
+-rw-r--r--  1 runner runner   769 Dec 27 02:19 20261225-163937-task-27b-commit.sh
+-rw-r--r--  1 runner runner 21000 Dec 27 02:19 20261225-164633-task-28-tests-motor.sh
+-rw-r--r--  1 runner runner   763 Dec 27 02:19 20261225-164933-commit-task-28.sh
+-rw-r--r--  1 runner runner 16156 Dec 27 02:19 20261225-170202-task-29.sh
+-rw-r--r--  1 runner runner   784 Dec 27 02:19 20261225-170430-task-29-commit.sh
+-rw-r--r--  1 runner runner  3080 Dec 27 02:19 20261225-170732-task-30.sh
+-rw-r--r--  1 runner runner   741 Dec 27 02:19 20261225-171114-task-30-commit.sh
+-rw-r--r--  1 runner runner  2932 Dec 27 02:19 20261225-172707-task-31.sh
+-rw-r--r--  1 runner runner   768 Dec 27 02:19 20261225-173026-task-31-commit.sh
+-rw-r--r--  1 runner runner  3241 Dec 27 02:19 20261225-173736-task-32.sh
+-rw-r--r--  1 runner runner   731 Dec 27 02:19 20261225-174108-task-32-commit.sh
+-rw-r--r--  1 runner runner  7402 Dec 27 02:19 20261225-180135-task-33.sh
+-rw-r--r--  1 runner runner   694 Dec 27 02:19 20261225-180415-task-33-commit.sh
+-rw-r--r--  1 runner runner 15190 Dec 27 02:19 20261225-181023-task-34.sh
+-rw-r--r--  1 runner runner   720 Dec 27 02:19 20261225-181558-task-34-commit.sh
+-rw-r--r--  1 runner runner 23929 Dec 27 02:19 20261225-182210-task-35.sh
+-rw-r--r--  1 runner runner   722 Dec 27 02:19 20261225-183132-task-35-commit.sh
+-rw-r--r--  1 runner runner  8188 Dec 27 02:19 20261225-183513-task-36.sh
+-rw-r--r--  1 runner runner   732 Dec 27 02:19 20261225-184437-task-36-commit.sh
+-rw-r--r--  1 runner runner 10441 Dec 27 02:19 20261225-185213-task-37.sh
+-rw-r--r--  1 runner runner   718 Dec 27 02:19 20261225-185512-task-37-commit.sh
+-rw-r--r--  1 runner runner  9498 Dec 27 02:19 20261225-191104-task-38.sh
+-rw-r--r--  1 runner runner   695 Dec 27 02:19 20261225-192607-task-38-commit.sh
+-rw-r--r--  1 runner runner  8292 Dec 27 02:19 20261225-193951-task-38-2.sh
+-rw-r--r--  1 runner runner  8552 Dec 27 02:19 20261225-195737-task-38-3.sh
+-rw-r--r--  1 runner runner   695 Dec 27 02:19 20261225-200028-commit-task-38.sh
+-rw-r--r--  1 runner runner   695 Dec 27 02:19 20261225-210054-commit-2-task-38.sh
+-rw-r--r--  1 runner runner 16377 Dec 27 02:19 20261225-211806-task-39.sh
+-rw-r--r--  1 runner runner   744 Dec 27 02:19 20261225-212118-task-39-commit.sh
+-rw-r--r--  1 runner runner 21266 Dec 27 02:19 20261225-220523-task-40.sh
+-rw-r--r--  1 runner runner   757 Dec 27 02:19 20261225-225011-task-40-commit.sh
+-rw-r--r--  1 runner runner 17201 Dec 27 02:19 20261226-155553-task-41.sh
+-rw-r--r--  1 runner runner   739 Dec 27 02:19 20261226-161716-task-41-commit.sh
+-rw-r--r--  1 runner runner 12576 Dec 27 02:19 20261226-162026-task-41-commit.sh
+-rw-r--r--  1 runner runner   772 Dec 27 02:19 20261226-162337-task-commit-42.sh
+-rw-r--r--  1 runner runner   772 Dec 27 02:19 20261226-162719-task-42-commit.sh
+-rw-r--r--  1 runner runner  5719 Dec 27 02:19 20261226-165055-task44.sh
+-rw-r--r--  1 runner runner   735 Dec 27 02:19 20261226-165441-task-43-commit.sh
+-rw-r--r--  1 runner runner   735 Dec 27 02:19 20261226-171526-task-44-commit.sh
+-rw-r--r--  1 runner runner   474 Dec 27 02:19 20261226-171952-task45cat.sh
+-rw-r--r--  1 runner runner  1056 Dec 27 02:19 20261226-172534-cat245.sh
+-rw-r--r--  1 runner runner   707 Dec 27 02:19 20261226-223702-task-46.sh
+-rw-r--r--  1 runner runner   481 Dec 27 02:19 20261226-224849-task-46-cat-2.sh
+-rw-r--r--  1 runner runner   345 Dec 27 02:19 20261226-225249-taskcat3.sh
+-rw-r--r--  1 runner runner 12170 Dec 27 02:19 20261226-225719-task46.sh
+-rw-r--r--  1 runner runner   458 Dec 27 02:19 20261226-230700-fila-1.sh
+-rw-r--r--  1 runner runner   181 Dec 27 02:19 20261226-231344-acesso.sh
+-rw-r--r--  1 runner runner   311 Dec 27 02:19 20261226-231830-fila.sh
+
+== ls /home/runner/work/jujutsu-cards/jujutsu-cards/sandbox/20261226-231830-fila/scripts ==
+(não existe)
+
+== fim: 2026-12-27T02:19:12+0000
+== codigo_saida: 0
+== duracao_ms: 27
