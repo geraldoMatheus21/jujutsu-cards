@@ -6,10 +6,13 @@
  * pra preservar estado interno (foguinho, selects).
  */
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { CSSProperties, ComponentProps } from 'react';
 import CardPersonagem from './components/CardPersonagem';
 import TabelaProbabilidade from './components/TabelaProbabilidade';
+import { ArenaCombateTatico } from './components/ArenaCombateTatico';
+import { inicializarPartida } from './engine/partida';
+import { resolverAcao } from './engine/acao';
 import { getTodasFichas, validarTudo } from './data/loader';
 import type { PersonagemBase } from './types/game';
 
@@ -133,6 +136,10 @@ export default function App() {
   const [fichaId, setFichaId] = useState<string>('');
   const [bootErros, setBootErros] = useState<string[]>([]);
   const [fichas, setFichas] = useState<PersonagemBase[]>([]);
+  const partidaInicial = useMemo(
+    () => (fichas.length >= 2 ? inicializarPartida({ id_partida: 'local', ficha_p1: fichas[0], ficha_p2: fichas[1] }) : null),
+    [fichas]
+  );
 
   useEffect(() => {
     const { ok, erros } = validarTudo();
@@ -241,20 +248,19 @@ export default function App() {
           <TabelaProbabilidade />
         </section>
 
-        <section style={{ display: abaAtiva === 'arena' ? 'block' : 'none' }}>
-          <div style={S.placeholder}>
-            <p style={S.placeholderTitulo}>Arena de Combate 1v1</p>
-            <p>
-              Em construção — chega com a <strong>task 39</strong> (Painel do
-              Jogador) e <strong>task 40</strong> (Arena de Combate).
-            </p>
-            <p style={{ fontSize: '0.85rem', marginTop: '1rem' }}>
-              O motor já está pronto: <code>engine/partida.ts</code> (
-              <code>inicializarPartida</code>,{' '}
-              <code>executarAcaoPartida</code>,{' '}
-              <code>avancarPartida</code>) — falta a camada visual.
-            </p>
-          </div>
+                <section style={{ display: abaAtiva === 'arena' ? 'block' : 'none' }}>
+          {partidaInicial ? (
+            <ArenaCombateTatico
+              partida_inicial={partidaInicial}
+              seeds={{}}
+              deps={{ resolverAcao }}
+            />
+          ) : (
+            <div style={S.placeholder}>
+              <p style={S.placeholderTitulo}>Arena de Combate 1v1</p>
+              <p>Carregue pelo menos 2 fichas para abrir a arena.</p>
+            </div>
+          )}
         </section>
       </main>
     </div>
