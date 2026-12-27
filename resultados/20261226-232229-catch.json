@@ -1,0 +1,9 @@
+{
+  "id": "20261226-232229-catch",
+  "codigo_saida": 0,
+  "duracao_ms": 281,
+  "inicio": "2026-12-27T02:24:34+0000",
+  "fim": "2026-12-27T02:24:34+0000",
+  "log": "logs/20261226-232229-catch.log",
+  "saida": "== maquinario: 20261226-232229-catch\n== inicio: 2026-12-27T02:24:34+0000\n== script: scripts/20261226-232229-catch.sh\n== sha256: 162f94fc809557421a209da3fa7e5d2c3b4ab5df433e29b5720368fb917062db\n\n===== file =====\n/home/runner/work/jujutsu-cards/jujutsu-cards/scripts/20261226-230700-fila-1.sh: Bourne-Again shell script, ASCII text executable, with CRLF line terminators\n\n===== primeiras 5 linhas (cat -A) =====\n#!/usr/bin/env bash^M$\nset -euo pipefail^M$\n^M$\nRAIZ=\"$(cd \"$(dirname \"$0\")/..\" && pwd)\"^M$\nFILE=\"$RAIZ/docs/queue-test/task-01.txt\"^M$\n\n===== contagem de CR =====\nCR=22  LF=22\nVEREDITO: arquivo tem CR — CRLF confirmado (fix deve ser no parser)\n\n== fim: 2026-12-27T02:24:34+0000\n== codigo_saida: 0\n== duracao_ms: 281"
+}
