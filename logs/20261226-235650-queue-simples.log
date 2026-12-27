@@ -1,0 +1,41 @@
+== maquinario: 20261226-235650-queue-simples
+== inicio: 2026-12-27T02:58:24+0000
+== script: scripts/20261226-235650-queue-simples.sh
+== sha256: b396678da079964b2a616f5dfb94bbeb38d274aa8994236173927e35ddff6528
+
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/docs/queue-test/task-01.txt
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/docs/queue-test/task-02.txt
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/docs/queue-test/task-03.txt
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/docs/queue-test/task-04.txt
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/docs/queue-test/task-05.txt
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/docs/queue-test/task-06.txt
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/docs/queue-test/task-07.txt
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/docs/queue-test/task-08.txt
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/docs/queue-test/task-09.txt
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/docs/queue-test/task-10.txt
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/docs/queue-test/task-11.txt
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/docs/queue-test/task-12.txt
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/docs/queue-test/task-13.txt
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/docs/queue-test/task-14.txt
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/docs/queue-test/task-15.txt
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/docs/queue-test/task-16.txt
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/docs/queue-test/task-17.txt
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/docs/queue-test/task-18.txt
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/docs/queue-test/task-19.txt
+Author identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: empty ident name (for <runner@runnervmee2he.32dtbjfywqqevk5bxk3ll2a4se.phxx.internal.cloudapp.net>) not allowed
+
+== fim: 2026-12-27T02:58:25+0000
+== codigo_saida: 128
+== duracao_ms: 279
