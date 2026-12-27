@@ -1,0 +1,9 @@
+{
+  "id": "20261227-124101-fila-11",
+  "descricao": "fila 11",
+  "script": "scripts/20261227-124101-fila-11.sh",
+  "sha256": "f05b16d35506b289295d72e48043d8ef71b9134e68f572d71c9d344ee7703d99",
+  "criado_em": "2026-12-27T15:41:02.336Z",
+  "autor": "web:fila",
+  "status": "pendente"
+}
