@@ -1,0 +1,9 @@
+{
+  "id": "20261227-000104-taskssss",
+  "codigo_saida": 0,
+  "duracao_ms": -664,
+  "inicio": "2026-12-27T03:02:36+0000",
+  "fim": "2026-12-27T03:02:36+0000",
+  "log": "logs/20261227-000104-taskssss.log",
+  "saida": "== maquinario: 20261227-000104-taskssss\n== inicio: 2026-12-27T03:02:36+0000\n== script: scripts/20261227-000104-taskssss.sh\n== sha256: b12e42dbd2237792c7528599ae4d5b60fe24262cca9ca9b13af5eec2367c5ac9\n\n==> fix-commit-queue-test\nSKIP: nada pra commitar\n\n== fim: 2026-12-27T03:02:36+0000\n== codigo_saida: 0\n== duracao_ms: -664"
+}
