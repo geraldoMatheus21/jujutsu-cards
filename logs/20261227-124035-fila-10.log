@@ -1,0 +1,10 @@
+== maquinario: 20261227-124035-fila-10
+== inicio: 2026-12-27T15:41:13+0000
+== script: scripts/20261227-124035-fila-10.sh
+== sha256: d8340bf005649ec672b8e488fb701b7fd3d6cbb3f3f6951cafb93a2adb510a16
+
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/components/PainelShikigami.tsx
+
+== fim: 2026-12-27T15:41:13+0000
+== codigo_saida: 0
+== duracao_ms: 32

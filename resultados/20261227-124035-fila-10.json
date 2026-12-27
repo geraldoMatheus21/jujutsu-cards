@@ -1,0 +1,9 @@
+{
+  "id": "20261227-124035-fila-10",
+  "codigo_saida": 0,
+  "duracao_ms": 32,
+  "inicio": "2026-12-27T15:41:13+0000",
+  "fim": "2026-12-27T15:41:13+0000",
+  "log": "logs/20261227-124035-fila-10.log",
+  "saida": "== maquinario: 20261227-124035-fila-10\n== inicio: 2026-12-27T15:41:13+0000\n== script: scripts/20261227-124035-fila-10.sh\n== sha256: d8340bf005649ec672b8e488fb701b7fd3d6cbb3f3f6951cafb93a2adb510a16\n\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/components/PainelShikigami.tsx\n\n== fim: 2026-12-27T15:41:13+0000\n== codigo_saida: 0\n== duracao_ms: 32"
+}
