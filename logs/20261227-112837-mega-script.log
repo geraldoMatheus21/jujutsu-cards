@@ -1,0 +1,19 @@
+== maquinario: 20261227-112837-mega-script
+== inicio: 2026-12-27T15:21:30+0000
+== script: scripts/20261227-112837-mega-script.sh
+== sha256: c14f4a7cea4dc7622ad6d960abda44dd0405d2947aa76ba7a80ff68708662582
+
+==> tatico-mega: 20 arquivos + commit
+OK: src/engine/reacao.ts
+OK: src/engine/condicao.ts
+OK: src/engine/skillsEspeciaisGojo.ts
+OK: src/engine/skillsEspeciaisNanami.ts
+OK: src/engine/skillsEspeciaisMegumiNobara.ts
+OK: src/engine/skillsEspeciais.ts
+OK: src/engine/integradorTatico.ts
+OK: src/components/ReguaDistancia.tsx
+==> parte 1/2 concluída (8 arquivos)
+
+== fim: 2026-12-27T15:21:30+0000
+== codigo_saida: 0
+== duracao_ms: 102

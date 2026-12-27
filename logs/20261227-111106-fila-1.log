@@ -1,0 +1,78 @@
+== maquinario: 20261227-111106-fila-1
+== inicio: 2026-12-27T15:21:30+0000
+== script: scripts/20261227-111106-fila-1.sh
+== sha256: 5e1e8e3efd93aeae89f6f1bb7b28ea3f1a322799d1046d5326b203222b97b9e9
+
+===== 1) data/ com reacao =====
+/home/runner/work/jujutsu-cards/jujutsu-cards/data/config/rules-global.json:375:      "reacao": {
+/home/runner/work/jujutsu-cards/jujutsu-cards/data/config/rules-global.json:386:          "reacao_imediata",
+
+===== 2) tipos de gatilho =====
+/home/runner/work/jujutsu-cards/jujutsu-cards/data/config/rules-global.json:381:          "ao_receber_ataque_corpo_a_corpo",
+/home/runner/work/jujutsu-cards/jujutsu-cards/data/config/rules-global.json:382:          "ao_sofrer_tecnica_ea",
+/home/runner/work/jujutsu-cards/jujutsu-cards/data/config/rules-global.json:383:          "ao_quebrar_barreira"
+/home/runner/work/jujutsu-cards/jujutsu-cards/data/config/rules-global.json:394:            "gatilho_ativacao": "ao_receber_ataque_corpo_a_corpo",
+/home/runner/work/jujutsu-cards/jujutsu-cards/data/config/rules-global.json:405:            "gatilho_ativacao": "ao_receber_ataque_corpo_a_corpo",
+/home/runner/work/jujutsu-cards/jujutsu-cards/data/config/rules-global.json:417:            "gatilho_ativacao": "ao_sofrer_tecnica_ea",
+/home/runner/work/jujutsu-cards/jujutsu-cards/data/config/rules-global.json:429:            "gatilho_ativacao": "ao_sofrer_tecnica_ea",
+/home/runner/work/jujutsu-cards/jujutsu-cards/data/config/rules-global.json:442:            "gatilho_ativacao": "ao_receber_ataque_corpo_a_corpo",
+/home/runner/work/jujutsu-cards/jujutsu-cards/data/config/rules-global.json:454:            "gatilho_ativacao": "ao_quebrar_barreira",
+
+===== 3) arquivos que citam reacao em src/ =====
+/home/runner/work/jujutsu-cards/jujutsu-cards/src/components/PainelJogador.tsx:83:  reacao: '#06b6d4',
+/home/runner/work/jujutsu-cards/jujutsu-cards/src/types/game.ts:240:  | 'usar_reacao'
+/home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/acao.ts:26: * usar_reacao — dependem de dados/spec que ainda não temos.
+/home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/acao.ts:860:    case 'usar_reacao':
+/home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/deck.ts:25:  | 'reacao'
+
+===== 4) acao.ts: assinatura do resolvedor + como chama helpers =====
+4: * `resolverAcao(partida, intencao, rng?)` processa uma intenção do jogador
+72:function getCurvaNivel(nivel: number): CurvaNivel {
+77:function multAcertoNivel(nivel: number): number {
+81:function multDanoNivel(nivel: number): number {
+85:function getNivelLuta(j: JogadorEstado): number {
+98:function getAtkEfetivo(j: JogadorEstado): number {
+107:function getDefEfetiva(j: JogadorEstado): number {
+116:function getDanoTecnica(
+139:function rolarAcerto(
+164:function buscarTecnica(id: string): TecnicaArteMarcial | null {
+179:function log(
+201:function aplicarDanoNoAlvo(
+262:function acaoAtaqueBasico(
+309:function acaoArteMarcial(
+404:function acaoAtirarPrego(
+454:function acaoGrampo(
+522:function acaoBonecoDePalha(
+597:function acaoUsarTorcer(
+670:function acaoUsarBarreira(
+727:function acaoAtivarPacto(
+785:function acaoPassar(
+812:export function resolverAcao(
+
+===== 5) prego.ts: EstadoAlvo =====
+32:export interface EstadoAlvo {
+33-  alvo_id: string;
+34-  pregos: Prego[];
+35-}
+36-
+37-export interface AtirarPregoInput {
+38-  com_ea: boolean;
+39-  /** Opcional: id determinístico (útil em testes). Ausente → gera sequencial. */
+40-  prego_id?: string;
+--
+72:export function criarEstadoAlvo(alvo_id: string): EstadoAlvo {
+73-  return { alvo_id, pregos: [] };
+74-}
+75-
+76-/**
+77- * Atira um prego no alvo. Cria o prego cravado e o adiciona ao estado.
+78- * Se `estado` for null, inicializa um novo para `alvo_id`.
+79- * Se `estado.alvo_id` divergir de `alvo_id`, lança erro.
+80- */
+--
+
+OK
+
+== fim: 2026-12-27T15:21:30+0000
+== codigo_saida: 0
+== duracao_ms: 28

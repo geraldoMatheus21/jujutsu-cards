@@ -1,0 +1,9 @@
+{
+  "id": "20261227-054412-passo-1-v2",
+  "codigo_saida": 1,
+  "duracao_ms": 25,
+  "inicio": "2026-12-27T15:21:29+0000",
+  "fim": "2026-12-27T15:21:29+0000",
+  "log": "logs/20261227-054412-passo-1-v2.log",
+  "saida": "== maquinario: 20261227-054412-passo-1-v2\n== inicio: 2026-12-27T15:21:29+0000\n== script: scripts/20261227-054412-passo-1-v2.sh\n== sha256: ce45dc4e47c83b68ff617488a25978694352b0538e666251682abc87a429b72f\n\n==> task-fix-wf-git-identity-write v2\nWorkflow: /home/runner/work/jujutsu-cards/jujutsu-cards/.github/workflows/maquinario.yml\n\n== git log (últimos 10) ==\nb017c0b ci: ajustes\ntotal commits: 1\n\n== workflow atual (step Executar) ==\nERRO: linha run executar não encontrada em /home/runner/work/jujutsu-cards/jujutsu-cards/.github/workflows/maquinario.yml\n\n== fim: 2026-12-27T15:21:29+0000\n== codigo_saida: 1\n== duracao_ms: 25"
+}

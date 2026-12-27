@@ -1,0 +1,20 @@
+== maquinario: 20261227-012007-az
+== inicio: 2026-12-27T15:21:29+0000
+== script: scripts/20261227-012007-az.sh
+== sha256: ce45dc4e47c83b68ff617488a25978694352b0538e666251682abc87a429b72f
+
+==> task-fix-wf-git-identity-write v2
+Workflow: /home/runner/work/jujutsu-cards/jujutsu-cards/.github/workflows/maquinario.yml
+
+== git log (últimos 10) ==
+b017c0b ci: ajustes
+total commits: 1
+
+== workflow atual (step Executar) ==
+
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/.github/workflows/maquinario.yml patcheado
+ERRO: post-check falhou — patch não ficou no arquivo
+
+== fim: 2026-12-27T15:21:29+0000
+== codigo_saida: 1
+== duracao_ms: 34

@@ -1,0 +1,9 @@
+{
+  "id": "20261227-112837-mega-script",
+  "codigo_saida": 0,
+  "duracao_ms": 102,
+  "inicio": "2026-12-27T15:21:30+0000",
+  "fim": "2026-12-27T15:21:30+0000",
+  "log": "logs/20261227-112837-mega-script.log",
+  "saida": "== maquinario: 20261227-112837-mega-script\n== inicio: 2026-12-27T15:21:30+0000\n== script: scripts/20261227-112837-mega-script.sh\n== sha256: c14f4a7cea4dc7622ad6d960abda44dd0405d2947aa76ba7a80ff68708662582\n\n==> tatico-mega: 20 arquivos + commit\nOK: src/engine/reacao.ts\nOK: src/engine/condicao.ts\nOK: src/engine/skillsEspeciaisGojo.ts\nOK: src/engine/skillsEspeciaisNanami.ts\nOK: src/engine/skillsEspeciaisMegumiNobara.ts\nOK: src/engine/skillsEspeciais.ts\nOK: src/engine/integradorTatico.ts\nOK: src/components/ReguaDistancia.tsx\n==> parte 1/2 concluída (8 arquivos)\n\n== fim: 2026-12-27T15:21:30+0000\n== codigo_saida: 0\n== duracao_ms: 102"
+}
