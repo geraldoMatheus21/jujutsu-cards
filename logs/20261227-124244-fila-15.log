@@ -1,0 +1,10 @@
+== maquinario: 20261227-124244-fila-15
+== inicio: 2026-12-27T15:43:28+0000
+== script: scripts/20261227-124244-fila-15.sh
+== sha256: 8f2991ba4729bb2f1cc62825321bce633be44cdcfe58294b1e3d050f3907c477
+
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/replayPlayer.ts
+
+== fim: 2026-12-27T15:43:28+0000
+== codigo_saida: 0
+== duracao_ms: 21
