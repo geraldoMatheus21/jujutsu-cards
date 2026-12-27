@@ -1,0 +1,9 @@
+{
+  "id": "20261227-094353-passo-1-v3",
+  "descricao": "passo 1 v3",
+  "script": "scripts/20261227-094353-passo-1-v3.sh",
+  "sha256": "ce45dc4e47c83b68ff617488a25978694352b0538e666251682abc87a429b72f",
+  "criado_em": "2026-12-27T12:43:54.791Z",
+  "autor": "web:celular",
+  "status": "pendente"
+}
