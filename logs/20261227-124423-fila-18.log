@@ -1,0 +1,10 @@
+== maquinario: 20261227-124423-fila-18
+== inicio: 2026-12-27T15:45:00+0000
+== script: scripts/20261227-124423-fila-18.sh
+== sha256: 9455181d7f75f95c691fa2c5f1065d7ed6bbe8c24125b95c1845d0fc96697ad9
+
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/tests/tatico-b.test.ts
+
+== fim: 2026-12-27T15:45:00+0000
+== codigo_saida: 0
+== duracao_ms: 44
