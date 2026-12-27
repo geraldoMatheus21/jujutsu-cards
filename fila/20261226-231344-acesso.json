@@ -1,0 +1,9 @@
+{
+  "id": "20261226-231344-acesso",
+  "descricao": "acesso",
+  "script": "scripts/20261226-231344-acesso.sh",
+  "sha256": "5b8225e3d98d2eceedc38e71601f919f7a868df52121c9eef89775bb5f5213cd",
+  "criado_em": "2026-12-27T02:13:46.131Z",
+  "autor": "web:celular",
+  "status": "pendente"
+}
