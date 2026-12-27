@@ -1,0 +1,10 @@
+== maquinario: 20261226-235112-queue
+== inicio: 2026-12-27T02:52:12+0000
+== script: scripts/20261226-235112-queue.sh
+== sha256: 751244703d13041a81fe2c0dfb24329ec6ca024a1494e674f9e74df0ee0fbd64
+
+OK: 0 slots executados
+
+== fim: 2026-12-27T02:52:12+0000
+== codigo_saida: 0
+== duracao_ms: 184

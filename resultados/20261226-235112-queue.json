@@ -1,0 +1,9 @@
+{
+  "id": "20261226-235112-queue",
+  "codigo_saida": 0,
+  "duracao_ms": 184,
+  "inicio": "2026-12-27T02:52:12+0000",
+  "fim": "2026-12-27T02:52:12+0000",
+  "log": "logs/20261226-235112-queue.log",
+  "saida": "== maquinario: 20261226-235112-queue\n== inicio: 2026-12-27T02:52:12+0000\n== script: scripts/20261226-235112-queue.sh\n== sha256: 751244703d13041a81fe2c0dfb24329ec6ca024a1494e674f9e74df0ee0fbd64\n\nOK: 0 slots executados\n\n== fim: 2026-12-27T02:52:12+0000\n== codigo_saida: 0\n== duracao_ms: 184"
+}
