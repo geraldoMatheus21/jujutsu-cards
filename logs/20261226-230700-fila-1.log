@@ -1,0 +1,10 @@
+== maquinario: 20261226-230700-fila-1
+== inicio: 2026-12-27T02:07:37+0000
+== script: scripts/20261226-230700-fila-1.sh
+== sha256: 96e4947d5fba961e9952a6b939b1851d6b999a6e2c77fed640f49fe2bfaa42b0
+
+/home/runner/work/jujutsu-cards/jujutsu-cards/scripts/20261226-230700-fila-1.sh: line 2: set: pipefail: invalid option name
+
+== fim: 2026-12-27T02:07:37+0000
+== codigo_saida: 2
+== duracao_ms: 15
