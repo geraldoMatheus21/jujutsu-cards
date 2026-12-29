@@ -1,0 +1,9 @@
+{
+  "id": "20261229-113637-cat-fase",
+  "descricao": "cat fase",
+  "script": "scripts/20261229-113637-cat-fase.sh",
+  "sha256": "7ff1df45b0050c8116592cd4441b362d787ce9fa51e7dac3808dd5288061c540",
+  "criado_em": "2026-12-29T14:36:38.657Z",
+  "autor": "web:celular",
+  "status": "pendente"
+}
