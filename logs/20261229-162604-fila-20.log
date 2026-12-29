@@ -1,0 +1,16 @@
+== maquinario: 20261229-162604-fila-20
+== inicio: 2026-12-29T19:26:43+0000
+== script: scripts/20261229-162604-fila-20.sh
+== sha256: 1869221e4783ddd75c1650a1fd345f768b73f597c059b8e560a226daf76fac8e
+
+OK: executarTurnoTatico(deps,partida,i,seeds,rng)
+OK: const[ultimo,setUltimo]
+OK: getShikigamisSeed().tokens
+OK: onAvancar=
+OK: vezCpu
+OK: toggleSwitch(
+CHECK OK
+
+== fim: 2026-12-29T19:26:43+0000
+== codigo_saida: 0
+== duracao_ms: 20

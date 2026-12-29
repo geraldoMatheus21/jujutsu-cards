@@ -1,0 +1,9 @@
+{
+  "id": "20261229-162604-fila-20",
+  "codigo_saida": 0,
+  "duracao_ms": 20,
+  "inicio": "2026-12-29T19:26:43+0000",
+  "fim": "2026-12-29T19:26:43+0000",
+  "log": "logs/20261229-162604-fila-20.log",
+  "saida": "== maquinario: 20261229-162604-fila-20\n== inicio: 2026-12-29T19:26:43+0000\n== script: scripts/20261229-162604-fila-20.sh\n== sha256: 1869221e4783ddd75c1650a1fd345f768b73f597c059b8e560a226daf76fac8e\n\nOK: executarTurnoTatico(deps,partida,i,seeds,rng)\nOK: const[ultimo,setUltimo]\nOK: getShikigamisSeed().tokens\nOK: onAvancar=\nOK: vezCpu\nOK: toggleSwitch(\nCHECK OK\n\n== fim: 2026-12-29T19:26:43+0000\n== codigo_saida: 0\n== duracao_ms: 20"
+}
