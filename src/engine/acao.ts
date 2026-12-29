@@ -35,6 +35,7 @@ import type {
   ResultadoAcao,
 } from '../types/game';
 import { mitigarComSwitch } from './mitigacao';
+import { modificadoresAgregados, estadoCondicaoVazio } from './condicao';
 import { criarBarreira, grauParaNivel } from './barreiraEncomendada';
 import { aplicarTorcer } from './torcer';
 import {
@@ -205,6 +206,10 @@ function aplicarDanoNoAlvo(
   logs: LogEntry[]
 ): PartidaEstado {
   const alvo = partida.jogadores[id_alvo];
+
+  const _cm = modificadoresAgregados(((partida as any).condicao ?? estadoCondicaoVazio()));
+  const _rd = typeof _cm.reducao_dano_recebido === 'number' ? _cm.reducao_dano_recebido : 0;
+  if (_rd > 0) dano_bruto = dano_bruto * (1 - _rd);
 
   const res = mitigarComSwitch({
     dano_bruto,
