@@ -1,0 +1,9 @@
+{
+  "id": "20261229-162212-fila-18",
+  "codigo_saida": 0,
+  "duracao_ms": 309,
+  "inicio": "2026-12-29T19:22:52+0000",
+  "fim": "2026-12-29T19:22:52+0000",
+  "log": "logs/20261229-162212-fila-18.log",
+  "saida": "== maquinario: 20261229-162212-fila-18\n== inicio: 2026-12-29T19:22:52+0000\n== script: scripts/20261229-162212-fila-18.sh\n== sha256: 6bbc39915b2893082ff6281b89bcd4398c75619df02ecd887df39b0133404277\n\n fila/20261229-162212-fila-18.json | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n\n== fim: 2026-12-29T19:22:52+0000\n== codigo_saida: 0\n== duracao_ms: 309"
+}
