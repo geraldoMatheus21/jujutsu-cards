@@ -29,7 +29,7 @@ const exec=(i:IntencaoAcao)=>{if(partida.encerrada)return;const r=executarTurnoT
 const ab=()=>exec({tipo:'ataque_basico',alvo_id:partida.oponente});
 const pa=()=>exec({tipo:'passar'});
 const uc=(cid:string)=>exec({tipo:'arte_marcial',alvo_id:partida.oponente,carta_id:cid});
-const prox=()=>{if(partida.encerrada)return;const fim=executarFimTurnoTatico(partida);let p=fim.partida;const na=opDe(p.jogador_ativo);p={...p,jogador_ativo:na,oponente:opDe(na),turno_atual:p.turno_atual+1,log_combate:[...p.log_combate,...fim.logs]};const ini=executarInicioTurnoTatico(p,seeds);p={...ini.partida,log_combate:[...ini.partida.log_combate,...ini.logs]};setPartida(p)};
+const prox=()=>{if(partida.encerrada)return;const na=opDe(partida.jogador_ativo);setPartida({...partida,jogador_ativo:na,oponente:opDe(na),turno_atual:partida.turno_atual+1});setUltimo(null)};
 const botJ=()=>{if(partida.encerrada||partida.jogador_ativo!=='p2')return;const r=executarTurnoBotComFallback(partida,'p2',seeds,botDeps,rng);setPartida(r.partida)};
 const rA=()=>{if(!cursor||!replay_payload)return;setCursor(avancarTurno(cursor,replay_payload))};
 const rV=()=>{if(!cursor||!replay_payload)return;setCursor(voltarTurno(cursor,replay_payload))};
