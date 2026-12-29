@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+cd "${GITHUB_WORKSPACE:-$(pwd)}" || exit 1 # x
+grep -qF 'executarTurnoTatico(deps,partida,i,seeds,rng)' src/components/ArenaCombateTatico.tsx || perl -0pi -e 's/\Qconst exec=(i:IntencaoAcao)=>{const r=executarAcaoTatico(deps,partida,i,seeds,rng);setPartida(r.partida)};\E/const exec=(i:IntencaoAcao)=>{if(partida.encerrada)return;const r=executarTurnoTatico(deps,partida,i,seeds,rng);setPartida({...r.partida,log_combate:[...r.partida.log_combate,...r.logs]});setUltimo(r.resultado_acao?{ok:r.resultado_acao.ok,motivo:r.resultado_acao.motivo}:null)};/' src/components/ArenaCombateTatico.tsx # x
+echo OK-da-3 # x
