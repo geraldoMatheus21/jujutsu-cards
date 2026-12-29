@@ -1,0 +1,9 @@
+{
+  "id": "20261229-172557-fila-6",
+  "codigo_saida": 0,
+  "duracao_ms": 30,
+  "inicio": "2026-12-29T20:26:40+0000",
+  "fim": "2026-12-29T20:26:40+0000",
+  "log": "logs/20261229-172557-fila-6.log",
+  "saida": "== maquinario: 20261229-172557-fila-6\n== inicio: 2026-12-29T20:26:40+0000\n== script: scripts/20261229-172557-fila-6.sh\n== sha256: a3f9235f0a9c7bc9b25772989ceaa7f5addb7e523cbf1b7d40f6b52a3d9657c4\n\nSKIP: ja aplicado\n\n== fim: 2026-12-29T20:26:40+0000\n== codigo_saida: 0\n== duracao_ms: 30"
+}
