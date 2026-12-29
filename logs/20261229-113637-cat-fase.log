@@ -1,0 +1,10 @@
+== maquinario: 20261229-113637-cat-fase
+== inicio: 2026-12-29T14:38:09+0000
+== script: scripts/20261229-113637-cat-fase.sh
+== sha256: 7ff1df45b0050c8116592cd4441b362d787ce9fa51e7dac3808dd5288061c540
+
+/home/runner/work/jujutsu-cards/jujutsu-cards/scripts/20261229-113637-cat-fase.sh: line 1: fase: command not found
+
+== fim: 2026-12-29T14:38:09+0000
+== codigo_saida: 127
+== duracao_ms: 17
