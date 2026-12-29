@@ -1,0 +1,9 @@
+{
+  "id": "20261229-162524-fila-19",
+  "codigo_saida": 0,
+  "duracao_ms": 9065,
+  "inicio": "2026-12-29T19:26:06+0000",
+  "fim": "2026-12-29T19:26:15+0000",
+  "log": "logs/20261229-162524-fila-19.log",
+  "saida": "== maquinario: 20261229-162524-fila-19\n== inicio: 2026-12-29T19:26:06+0000\n== script: scripts/20261229-162524-fila-19.sh\n== sha256: 821764ebd5ad41b1bfba90dbd3623967c6515eddd3d6e43e0d5b286b003df34a\n\n\nadded 211 packages in 4s\n\n> jujutsu-cards@0.0.0 build\n> tsc -b && vite build\n\n\u001b[36mvite v8.4.6 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.46 kB │ gzip:  0.30 kB\ndist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB\ndist/assets/index-CkUZxTDY.js   309.72 kB │ gzip: 95.16 kB\n\n\u001b[32m✓ built in 147ms\u001b[39m\n\n== fim: 2026-12-29T19:26:15+0000\n== codigo_saida: 0\n== duracao_ms: 9065"
+}
