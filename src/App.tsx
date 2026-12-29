@@ -259,7 +259,7 @@ export default function App() {
           {partidaInicial ? (
             <ArenaCombateTatico
               partida_inicial={partidaInicial}
-              seeds={{}}
+              seeds={seeds}
               deps={{ resolverAcao }}
             />
           ) : (
