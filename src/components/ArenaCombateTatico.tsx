@@ -3,7 +3,7 @@ import{ReguaDistancia}from'./ReguaDistancia';
 import{ModalReacao,temReacaoAtivavel}from'./ModalReacao';
 import{PainelShikigami}from'./PainelShikigami';
 import{FeedbackRecurso,bordaBarreira,type FeedbackDelta,type NivelBarreira}from'./FeedbackRecurso';
-import{executarAcaoTatico,executarInicioTurnoTatico,executarFimTurnoTatico,type PartidaTatica,type IntegradorDeps}from'../engine/integradorTatico';
+import{executarAcaoTatico,executarTurnoTatico,type PartidaTatica,type IntegradorDeps}from'../engine/integradorTatico';
 import{estadoShikigamiVazio,type ShikigamiSeed}from'../engine/shikigami';
 import{estadoCondicaoVazio}from'../engine/condicao';
 import{executarTurnoBotComFallback,type BotExecDeps}from'../engine/botIaFallbacks';
