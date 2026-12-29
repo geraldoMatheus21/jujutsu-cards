@@ -18,7 +18,7 @@ export interface ArenaCombateTaticoProps{partida_inicial:PartidaTatica;seeds:Rec
 const opDe=(id:IdJogador):IdJogador=>id==='p1'?'p2':'p1';
 function extrairD(logs:LogEntry[],lim=8):FeedbackDelta[]{const o:FeedbackDelta[]=[];for(let i=0;i<logs.length;i++){const l=logs[i];const p=l.payload??{};if(l.tipo==='dano'){const v=typeof p.dano_final==='number'?p.dano_final:0;if(v>0)o.push({id:`${l.turno}-${i}-d`,tipo:'pv_dano',valor:v})}else if(l.tipo==='cura'){const v=typeof p.cura==='number'?p.cura:typeof p.valor==='number'?p.valor:0;if(v>0)o.push({id:`${l.turno}-${i}-c`,tipo:'pv_cura',valor:v})}else if(l.tipo==='ea_gasto'){const v=typeof p.custo==='number'?p.custo:0;if(v>0)o.push({id:`${l.turno}-${i}-eg`,tipo:'ea_gasto',valor:v})}else if(l.tipo==='ea_ganho'){const v=typeof p.ganho==='number'?p.ganho:typeof p.valor==='number'?p.valor:0;if(v>0)o.push({id:`${l.turno}-${i}-ea`,tipo:'ea_ganho',valor:v})}}return o.slice(-lim)}
 const nb=(j:JogadorEstado):NivelBarreira=>{const n=j.barreira?.nivel??0;return n===0||n===1||n===2||n===3||n===4?n:0};
-const np=(p:PartidaTatica):PartidaTatica=>({...p,shikigami:p.shikigami??estadoShikigamiVazio(),condicao:p.condicao??estadoCondicaoVazio()});
+const np=(p:PartidaTatica):PartidaTatica=>({...p,shikigami:p.shikigami??estadoShikigamiVazio(),condicao:p.condicao??estadoCondicaoVazio(),distancia:p.distancia??1});
 export function ArenaCombateTatico({partida_inicial,seeds,deps,modo_inicial='1v1',replay_payload,reacao_pendente=null,cartas_reacao_defensor=[],onReacaoDecidida,rng=Math.random,titulo='Arena Tática'}:ArenaCombateTaticoProps):React.ReactElement{
 const[partida,setPartida]=useState<PartidaTatica>(()=>np(partida_inicial));
 const[modo,setModo]=useState<ModoJogo>(modo_inicial);
