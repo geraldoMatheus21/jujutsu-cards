@@ -1,0 +1,9 @@
+{
+  "id": "20261229-155600-fila-1",
+  "codigo_saida": 2,
+  "duracao_ms": 18,
+  "inicio": "2026-12-29T18:56:38+0000",
+  "fim": "2026-12-29T18:56:38+0000",
+  "log": "logs/20261229-155600-fila-1.log",
+  "saida": "== maquinario: 20261229-155600-fila-1\n== inicio: 2026-12-29T18:56:38+0000\n== script: scripts/20261229-155600-fila-1.sh\n== sha256: da2c3c8afff922a399d78144796599ef1f46146d617f8781e13cfb0554e89c2a\n\n/home/runner/work/jujutsu-cards/jujutsu-cards/scripts/20261229-155600-fila-1.sh: line 14: warning: here-document at line 4 delimited by end-of-file (wanted `PY\r')\n/home/runner/work/jujutsu-cards/jujutsu-cards/scripts/20261229-155600-fila-1.sh: line 15: syntax error: unexpected end of file from `{' command on line 3\n\n== fim: 2026-12-29T18:56:38+0000\n== codigo_saida: 2\n== duracao_ms: 18"
+}
