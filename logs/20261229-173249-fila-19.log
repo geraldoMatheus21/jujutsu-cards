@@ -1,0 +1,16 @@
+== maquinario: 20261229-173249-fila-19
+== inicio: 2026-12-29T20:33:29+0000
+== script: scripts/20261229-173249-fila-19.sh
+== sha256: d9d8163fb9afb49200a32ee4bb2484893833aaa159c7ff78a584d4fc5b92c20c
+
+
+added 211 packages in 3s
+
+> jujutsu-cards@0.0.0 build
+> tsc -b && vite build
+
+src/components/ArenaCombateTatico.tsx(105,1): error TS1005: '}' expected.
+
+== fim: 2026-12-29T20:33:33+0000
+== codigo_saida: 2
+== duracao_ms: 4371
