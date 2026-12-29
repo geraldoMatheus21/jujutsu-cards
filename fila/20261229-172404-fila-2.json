@@ -1,0 +1,9 @@
+{
+  "id": "20261229-172404-fila-2",
+  "descricao": "fila 2",
+  "script": "scripts/20261229-172404-fila-2.sh",
+  "sha256": "fee9e3ee87e4a13a60f35e7202359e990c81a06a76fa271d54d3dc7b6d87d28e",
+  "criado_em": "2026-12-29T20:24:06.219Z",
+  "autor": "web:fila",
+  "status": "pendente"
+}
