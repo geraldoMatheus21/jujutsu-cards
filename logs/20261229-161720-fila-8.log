@@ -1,0 +1,10 @@
+== maquinario: 20261229-161720-fila-8
+== inicio: 2026-12-29T19:18:05+0000
+== script: scripts/20261229-161720-fila-8.sh
+== sha256: ec21e886c7600b3426e9e4a49301bd7244d99981254130194d1091413a02cdba
+
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/App.tsx
+
+== fim: 2026-12-29T19:18:05+0000
+== codigo_saida: 0
+== duracao_ms: 29

@@ -142,6 +142,12 @@ export default function App() {
     [fichas]
   );
 
+  const seeds = useMemo(() => {
+    const out: Record<string, ShikigamiSeed> = {};
+    for (const t of getShikigamisSeed().tokens) out[t.id] = t;
+    return out;
+  }, []);
+
   useEffect(() => {
     const { ok, erros } = validarTudo();
     if (!ok) {
