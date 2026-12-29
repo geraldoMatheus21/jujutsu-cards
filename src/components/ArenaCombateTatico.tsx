@@ -81,7 +81,7 @@ return(<div className="arena-combate-tatica" style={{display:'flex',flexDirectio
 </div>
 {ultimo&&!ultimo.ok&&(<div style={{fontSize:11,color:'#f85149',marginBottom:6}}>⚠ {ultimo.motivo??'ação recusada'}</div>)}
 <div style={{fontSize:11,color:'#888',marginBottom:4}}>Cartas na mão ({ativo.cartas_mao.length}):</div>
-<div style={{display:'flex',flexWrap:'wrap',gap:6}}>{ativo.cartas_mao.map(c=><button key={c.id} type="button" style={act} onClick={()=>uc(c.id)}>{c.id}</button>)}</div>
+<div style={{display:'flex',flexWrap:'wrap',gap:6}}>{ativo.cartas_mao.map(c=><button key={c.id} type="button" style={act} onClick={()=>uc(c.id)} disabled={vezCpu}>{c.id}</button>)}</div>
 <div style={{marginTop:12,display:'flex',gap:6}}>
 <button type="button" style={act} onClick={prox}>Próximo Turno →</button>
 {modo==='cpu'&&partida.jogador_ativo==='p2'&&<button type="button" style={{...act,background:'#e65100',border:'1px solid #e65100'}} onClick={botJ}>CPU joga</button>}
