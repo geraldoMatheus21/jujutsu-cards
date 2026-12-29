@@ -13,7 +13,8 @@ import TabelaProbabilidade from './components/TabelaProbabilidade';
 import { ArenaCombateTatico } from './components/ArenaCombateTatico';
 import { inicializarPartida } from './engine/partida';
 import { resolverAcao } from './engine/acao';
-import { getTodasFichas, validarTudo } from './data/loader';
+import { getTodasFichas, validarTudo, getShikigamisSeed } from './data/loader';
+import type { ShikigamiSeed } from './engine/shikigami';
 import type { PersonagemBase } from './types/game';
 
 type Aba = 'ficha' | 'tabela' | 'arena';
