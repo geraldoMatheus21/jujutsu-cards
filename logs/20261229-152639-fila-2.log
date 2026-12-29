@@ -1,0 +1,11 @@
+== maquinario: 20261229-152639-fila-2
+== inicio: 2026-12-29T18:27:18+0000
+== script: scripts/20261229-152639-fila-2.sh
+== sha256: 98a5247567637fbfe63f1a941c0bb5e4e69f1f4b5daa5c03f6eaf16886f7b46b
+
+/home/runner/work/jujutsu-cards/jujutsu-cards/scripts/20261229-152639-fila-2.sh: line 2: set: -: invalid option
+set: usage: set [-abefhkmnptuvxBCEHPT] [-o option-name] [--] [-] [arg ...]
+
+== fim: 2026-12-29T18:27:18+0000
+== codigo_saida: 2
+== duracao_ms: 14
