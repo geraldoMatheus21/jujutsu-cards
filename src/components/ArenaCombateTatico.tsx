@@ -67,7 +67,7 @@ return(<div className="arena-combate-tatica" style={{display:'flex',flexDirectio
 <div style={{display:'flex',justifyContent:'space-between',marginBottom:6}}><strong style={{fontSize:13}}>{j.ficha.name}</strong><span style={{fontSize:10,color:ia?'#ffb300':'#666'}}>{ia?'ATIVO':jid==='p2'&&modo==='cpu'?'CPU':''}</span></div>
 <div style={{fontSize:12,color:'#bbb'}}>PV {j.pv_atual.toFixed(0)}/{j.pv_max.toFixed(0)}</div>
 <div style={{fontSize:12,color:'#bbb'}}>EA {j.ea_atual.toFixed(0)}/{j.ea_max.toFixed(0)}</div>
-<div style={{fontSize:10,color:'#888',marginTop:4}}>foguinho: <span style={{color:j.estado_foguinho==='ON'?'#ffb300':'#666'}}>{j.estado_foguinho}</span></div>
+<div style={{fontSize:10,color:'#888',marginTop:4}}>foguinho: <span style={{color:j.estado_foguinho==='ON'?'#ffb300':'#666'}}>{j.estado_foguinho}</span><button type="button" onClick={()=>sw(jid)} disabled={encerrada||!ia} style={{marginLeft:6,fontSize:9,padding:'2px 6px',cursor:'pointer'}}>trocar</button></div>
 </div>)})}</div>
 <FeedbackRecurso deltas={deltas} limite={8} nivel_barreira={nb(ativo)} titulo="Últimos deltas"/>
 <div style={{maxHeight:120,overflowY:'auto',border:'1px solid #333',padding:6,borderRadius:4,background:'#111',fontSize:10}}>{partida.log_combate.slice(-12).map((l,i)=><div key={`${l.turno}-${i}`} style={{marginBottom:2}}><span style={{color:'#666'}}>T{l.turno} [{l.fase}]</span> <span style={{color:'#888'}}>{l.tipo}</span> {l.mensagem}</div>)}</div>
