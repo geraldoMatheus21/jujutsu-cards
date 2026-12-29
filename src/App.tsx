@@ -167,6 +167,8 @@ export default function App() {
     }
   }, []);
 
+const deps = useMemo(() => ({ resolverAcao }), []);
+
   const fichaSelecionada =
     fichas.find((f) => f.id === fichaId) ?? fichas[0] ?? null;
 
@@ -260,7 +262,7 @@ export default function App() {
             <ArenaCombateTatico
               partida_inicial={partidaInicial}
               seeds={seeds}
-              deps={{ resolverAcao }}
+              deps={deps}
             />
           ) : (
             <div style={S.placeholder}>
