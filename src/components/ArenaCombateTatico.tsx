@@ -7,7 +7,8 @@ import{FeedbackRecurso,bordaBarreira,type FeedbackDelta,type NivelBarreira}from'
 import{toggleSwitch,type Personagem}from'../engine/switchEa';
 import{executarAcaoTatico,executarTurnoTatico,type PartidaTatica,type IntegradorDeps}from'../engine/integradorTatico';
 import{estadoShikigamiVazio,type ShikigamiSeed}from'../engine/shikigami';
-import{estadoCondicaoVazio}from'../engine/condicao';
+import{estadoCondicaoVazio,ativar as ativarCondicao,modificadoresAgregados}from'../engine/condicao';
+import{cartasCondicaoDoRules}from'../engine/condicaoRules';
 import{executarTurnoBotComFallback,type BotExecDeps}from'../engine/botIaFallbacks';
 import{listarReacoesValidas,aplicarReacao,type CartaReacao,type ContextoReacao,type GatilhoReacao}from'../engine/reacao';
 import{cartasReacaoDoRules}from'../engine/reacaoRules';
