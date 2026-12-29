@@ -25,7 +25,7 @@ const[cursor,setCursor]=useState<ReplayCursor|null>(()=>replay_payload?criarCurs
 const[ultimo,setUltimo]=useState<{ok:boolean;motivo?:string}|null>(null);
 const botDeps:BotExecDeps=useMemo(()=>({executar:(p,i,s,r)=>executarAcaoTatico(deps,p,i,s,r).resultado_acao}),[deps]);
 const deltas=useMemo(()=>extrairD(partida.log_combate,8),[partida]);
-const exec=(i:IntencaoAcao)=>{const r=executarAcaoTatico(deps,partida,i,seeds,rng);setPartida(r.partida)};
+const exec=(i:IntencaoAcao)=>{if(partida.encerrada)return;const r=executarTurnoTatico(deps,partida,i,seeds,rng);setPartida({...r.partida,log_combate:[...r.partida.log_combate,...r.logs]});setUltimo(r.resultado_acao?{ok:r.resultado_acao.ok,motivo:r.resultado_acao.motivo}:null)};
 const ab=()=>exec({tipo:'ataque_basico',alvo_id:partida.oponente});
 const pa=()=>exec({tipo:'passar'});
 const uc=(cid:string)=>exec({tipo:'arte_marcial',alvo_id:partida.oponente,carta_id:cid});
