@@ -42,6 +42,7 @@ const act:React.CSSProperties={padding:'6px 12px',border:'1px solid #1e88e5',bor
 const actD:React.CSSProperties={...act,border:'1px solid #555',background:'#333',cursor:'not-allowed',opacity:0.5};
 const mbt=(m:ModoJogo,dis=false):React.CSSProperties=>({padding:'4px 12px',border:`1px solid ${modo===m?'#1e88e5':'#555'}`,borderRadius:4,background:modo===m?'#1e88e5':'transparent',color:'#fff',cursor:dis?'not-allowed':'pointer',fontSize:12,fontWeight:modo===m?'bold':'normal',opacity:dis?0.4:1});
 const encerrada=partida.encerrada;const ativo=partida.jogadores[partida.jogador_ativo];const oponente=partida.jogadores[partida.oponente];
+const vezCpu=modo==='cpu'&&partida.jogador_ativo==='p2';
 return(<div className="arena-combate-tatica" style={{display:'flex',flexDirection:'column',gap:12,padding:12,background:'#0d0d0d',color:'#eee',fontFamily:'monospace',minHeight:'100vh'}}>
 <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',...box}}><strong style={{fontSize:14}}>{titulo}</strong><div style={{display:'flex',gap:6}}>
 <button type="button" style={mbt('1v1')} onClick={()=>setModo('1v1')} disabled={encerrada}>1v1 Local</button>
@@ -73,10 +74,10 @@ return(<div className="arena-combate-tatica" style={{display:'flex',flexDirectio
 {!encerrada&&(<div style={box}>
 <div style={{fontSize:12,color:'#888',marginBottom:8}}>Ações — {ativo.ficha.name} (turno {partida.turno_atual})</div>
 <div style={{display:'flex',flexWrap:'wrap',gap:6,marginBottom:8}}>
-<button type="button" style={act} onClick={ab}>Ataque Básico</button>
-<button type="button" style={act} onClick={pa}>Passar</button>
-<button type="button" style={act} onClick={()=>exec({tipo:'ativar_pacto',alvo_id:partida.oponente})}>Ativar Pacto</button>
-<button type="button" style={act} onClick={()=>exec({tipo:'usar_barreira'})}>Ativar Barreira</button>
+<button type="button" style={act} onClick={ab} disabled={vezCpu}>Ataque Básico</button>
+<button type="button" style={act} onClick={pa} disabled={vezCpu}>Passar</button>
+<button type="button" style={act} onClick={()=>exec({tipo:'ativar_pacto',alvo_id:partida.oponente})} disabled={vezCpu}>Ativar Pacto</button>
+<button type="button" style={act} onClick={()=>exec({tipo:'usar_barreira'})} disabled={vezCpu}>Ativar Barreira</button>
 </div>
 {ultimo&&!ultimo.ok&&(<div style={{fontSize:11,color:'#f85149',marginBottom:6}}>⚠ {ultimo.motivo??'ação recusada'}</div>)}
 <div style={{fontSize:11,color:'#888',marginBottom:4}}>Cartas na mão ({ativo.cartas_mao.length}):</div>
