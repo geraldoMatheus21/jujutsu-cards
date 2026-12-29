@@ -22,6 +22,7 @@ export function ArenaCombateTatico({partida_inicial,seeds,deps,modo_inicial='1v1
 const[partida,setPartida]=useState<PartidaTatica>(()=>np(partida_inicial));
 const[modo,setModo]=useState<ModoJogo>(modo_inicial);
 const[cursor,setCursor]=useState<ReplayCursor|null>(()=>replay_payload?criarCursor(replay_payload):null);
+const[ultimo,setUltimo]=useState<{ok:boolean;motivo?:string}|null>(null);
 const botDeps:BotExecDeps=useMemo(()=>({executar:(p,i,s,r)=>executarAcaoTatico(deps,p,i,s,r).resultado_acao}),[deps]);
 const deltas=useMemo(()=>extrairD(partida.log_combate,8),[partida]);
 const exec=(i:IntencaoAcao)=>{const r=executarAcaoTatico(deps,partida,i,seeds,rng);setPartida(r.partida)};
