@@ -1,5 +1,6 @@
 import React,{useMemo,useState}from'react';
 import{ReguaDistancia}from'./ReguaDistancia';
+import{avancar,recuar}from'../engine/posicionamento';
 import{ModalReacao,temReacaoAtivavel}from'./ModalReacao';
 import{PainelShikigami}from'./PainelShikigami';
 import{FeedbackRecurso,bordaBarreira,type FeedbackDelta,type NivelBarreira}from'./FeedbackRecurso';
@@ -58,7 +59,7 @@ return(<div className="arena-combate-tatica" style={{display:'flex',flexDirectio
 {logsDoTurnoAtual(replay_payload,cursor).map((l,i)=><div key={`${l.turno}-${i}`} style={{marginBottom:4,color:l.tipo==='dano'?'#f44336':l.tipo==='cura'?'#4caf50':'#bbb'}}><span style={{color:'#666'}}>T{l.turno} [{l.fase}]</span> <span style={{color:'#888'}}>{l.tipo}</span> {l.mensagem}</div>)}
 </div></div>)}
 {modo!=='replay'&&(<>
-<ReguaDistancia distancia={partida.distancia??1} disabled={encerrada} label_atacante={ativo.ficha.name} label_alvo={oponente.ficha.name}/>
+<ReguaDistancia distancia={partida.distancia??1} disabled={encerrada} label_atacante={ativo.ficha.name} label_alvo={oponente.ficha.name} onAvancar={()=>setPartida(p=>({...p,distancia:avancar(p.distancia??1,1)}))} onRecuar={()=>setPartida(p=>({...p,distancia:recuar(p.distancia??1,1)}))}/>
 <div style={{display:'flex',gap:12}}>{(['p1','p2']as IdJogador[]).map(jid=>{const j=partida.jogadores[jid];const nv=nb(j);const b=bordaBarreira(nv);const border=b==='none'?'1px solid #333':b;const ia=jid===partida.jogador_ativo;return(<div key={jid} style={{flex:1,...box,border,outline:ia?'2px solid #ffb300':'none',outlineOffset:-2}}>
 <div style={{display:'flex',justifyContent:'space-between',marginBottom:6}}><strong style={{fontSize:13}}>{j.ficha.name}</strong><span style={{fontSize:10,color:ia?'#ffb300':'#666'}}>{ia?'ATIVO':jid==='p2'&&modo==='cpu'?'CPU':''}</span></div>
 <div style={{fontSize:12,color:'#bbb'}}>PV {j.pv_atual.toFixed(0)}/{j.pv_max.toFixed(0)}</div>
