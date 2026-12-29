@@ -9,7 +9,8 @@ import{executarAcaoTatico,executarTurnoTatico,type PartidaTatica,type Integrador
 import{estadoShikigamiVazio,type ShikigamiSeed}from'../engine/shikigami';
 import{estadoCondicaoVazio}from'../engine/condicao';
 import{executarTurnoBotComFallback,type BotExecDeps}from'../engine/botIaFallbacks';
-import{listarReacoesValidas,type CartaReacao,type ContextoReacao,type GatilhoReacao}from'../engine/reacao';
+import{listarReacoesValidas,aplicarReacao,type CartaReacao,type ContextoReacao,type GatilhoReacao}from'../engine/reacao';
+import{cartasReacaoDoRules}from'../engine/reacaoRules';
 import{criarCursor,avancarTurno,voltarTurno,logsDoTurnoAtual,resumoCursor,type ReplayCursor}from'../engine/replayPlayer';
 import type{ReplayPayload}from'../engine/replayExport';
 import type{IdJogador,IntencaoAcao,JogadorEstado,LogEntry}from'../types/game';
