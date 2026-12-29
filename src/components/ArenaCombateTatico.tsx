@@ -40,7 +40,8 @@ const sw=(jid:IdJogador)=>{setPartida(p=>{const j=p.jogadores[jid];const r=toggl
 const rA=()=>{if(!cursor||!replay_payload)return;setCursor(avancarTurno(cursor,replay_payload))};
 const rV=()=>{if(!cursor||!replay_payload)return;setCursor(voltarTurno(cursor,replay_payload))};
 const defId:IdJogador=reacao_pendente?opDe(reacao_pendente.atacante_id):partida.jogador_ativo;
-const rcand=useMemo(()=>{if(!reacao_pendente)return[];const d=partida.jogadores[opDe(reacao_pendente.atacante_id)];const ctx:ContextoReacao={gatilho:reacao_pendente.gatilho,dano_bruto:reacao_pendente.dano_bruto,ea_defensor:d.ea_atual,ea_mult_defensor:d.custo_ea_mult};return listarReacoesValidas(cartas_reacao_defensor,ctx)},[reacao_pendente,cartas_reacao_defensor,partida]);
+const cartasDef=useMemo(()=>cartas_reacao_defensor.length?cartas_reacao_defensor:cartasReacaoDoRules(),[cartas_reacao_defensor]);
+const rcand=useMemo(()=>{if(!reacao_pendente)return[];const d=partida.jogadores[opDe(reacao_pendente.atacante_id)];const ctx:ContextoReacao={gatilho:reacao_pendente.gatilho,dano_bruto:reacao_pendente.dano_bruto,ea_defensor:d.ea_atual,ea_mult_defensor:d.custo_ea_mult};return listarReacoesValidas(cartasDef,ctx)},[reacao_pendente,cartasDef,partida]);
 const abre=reacao_pendente!==null&&temReacaoAtivavel(rcand);
 const box:React.CSSProperties={padding:10,borderRadius:6,background:'#1a1a1a',border:'1px solid #333'};
 const act:React.CSSProperties={padding:'6px 12px',border:'1px solid #1e88e5',borderRadius:4,background:'#1e88e5',color:'#fff',cursor:'pointer',fontSize:12,fontWeight:'bold'};
