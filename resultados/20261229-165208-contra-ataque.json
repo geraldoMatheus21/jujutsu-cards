@@ -1,0 +1,9 @@
+{
+  "id": "20261229-165208-contra-ataque",
+  "codigo_saida": 0,
+  "duracao_ms": 29,
+  "inicio": "2026-12-29T19:53:01+0000",
+  "fim": "2026-12-29T19:53:01+0000",
+  "log": "logs/20261229-165208-contra-ataque.log",
+  "saida": "== maquinario: 20261229-165208-contra-ataque\n== inicio: 2026-12-29T19:53:01+0000\n== script: scripts/20261229-165208-contra-ataque.sh\n== sha256: 9f2ce6485f08caf4419079def3eded6a799ca9a82822c366e9e0d24259e4d71c\n\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/reacao.ts\n\n== fim: 2026-12-29T19:53:01+0000\n== codigo_saida: 0\n== duracao_ms: 29"
+}
