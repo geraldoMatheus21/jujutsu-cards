@@ -45,6 +45,7 @@ const rV=()=>{if(!cursor||!replay_payload)return;setCursor(voltarTurno(cursor,re
 const defId:IdJogador=reacao_pendente?opDe(reacao_pendente.atacante_id):partida.jogador_ativo;
 const cartasDef=useMemo(()=>cartas_reacao_defensor.length?cartas_reacao_defensor:cartasReacaoDoRules(),[cartas_reacao_defensor]);
 const condCards=useMemo(()=>cartasCondicaoDoRules(),[]);
+const condMods=useMemo(()=>modificadoresAgregados(partida.condicao??estadoCondicaoVazio()),[partida.condicao]);
 const rcand=useMemo(()=>{if(!reacao_pendente)return[];const d=partida.jogadores[opDe(reacao_pendente.atacante_id)];const ctx:ContextoReacao={gatilho:reacao_pendente.gatilho,dano_bruto:reacao_pendente.dano_bruto,ea_defensor:d.ea_atual,ea_mult_defensor:d.custo_ea_mult};return listarReacoesValidas(cartasDef,ctx)},[reacao_pendente,cartasDef,partida]);
 const abre=reacao_pendente!==null&&temReacaoAtivavel(rcand);
 const box:React.CSSProperties={padding:10,borderRadius:6,background:'#1a1a1a',border:'1px solid #333'};
@@ -77,6 +78,7 @@ return(<div className="arena-combate-tatica" style={{display:'flex',flexDirectio
 <div style={{fontSize:12,color:'#bbb'}}>EA {j.ea_atual.toFixed(0)}/{j.ea_max.toFixed(0)}</div>
 <div style={{fontSize:10,color:'#888',marginTop:4}}>foguinho: <span style={{color:j.estado_foguinho==='ON'?'#ffb300':'#666'}}>{j.estado_foguinho}</span><button type="button" onClick={()=>sw(jid)} disabled={encerrada||!ia} style={{marginLeft:6,fontSize:9,padding:'2px 6px',cursor:'pointer'}}>trocar</button></div>
 </div>)})}</div>
+<div style={{fontSize:10,color:'#888',marginBottom:4}}>Condições ativas: {(partida.condicao?.ativas??[]).map(a=>`${a.nome} (${a.duracao_restante})`).join(', ')||'—'} · mods: {JSON.stringify(condMods)}</div>
 <FeedbackRecurso deltas={deltas} limite={8} nivel_barreira={nb(ativo)} titulo="Últimos deltas"/>
 <div style={{maxHeight:120,overflowY:'auto',border:'1px solid #333',padding:6,borderRadius:4,background:'#111',fontSize:10}}>{partida.log_combate.slice(-12).map((l,i)=><div key={`${l.turno}-${i}`} style={{marginBottom:2}}><span style={{color:'#666'}}>T{l.turno} [{l.fase}]</span> <span style={{color:'#888'}}>{l.tipo}</span> {l.mensagem}</div>)}</div>
 <div style={{display:'flex',gap:12}}>{(['p1','p2']as IdJogador[]).map(jid=>(<div key={`sh-${jid}`} style={{flex:1}}><PainelShikigami invocador={partida.jogadores[jid]} tokens={partida.shikigami?.tokens??[]} custo_ea_mult={partida.jogadores[jid].custo_ea_mult} disabled={encerrada||partida.jogador_ativo!==jid}/></div>))}</div>
