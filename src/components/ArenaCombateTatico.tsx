@@ -66,6 +66,7 @@ return(<div className="arena-combate-tatica" style={{display:'flex',flexDirectio
 <div style={{fontSize:10,color:'#888',marginTop:4}}>foguinho: <span style={{color:j.estado_foguinho==='ON'?'#ffb300':'#666'}}>{j.estado_foguinho}</span></div>
 </div>)})}</div>
 <FeedbackRecurso deltas={deltas} limite={8} nivel_barreira={nb(ativo)} titulo="Últimos deltas"/>
+<div style={{maxHeight:120,overflowY:'auto',border:'1px solid #333',padding:6,borderRadius:4,background:'#111',fontSize:10}}>{partida.log_combate.slice(-12).map((l,i)=><div key={`${l.turno}-${i}`} style={{marginBottom:2}}><span style={{color:'#666'}}>T{l.turno} [{l.fase}]</span> <span style={{color:'#888'}}>{l.tipo}</span> {l.mensagem}</div>)}</div>
 <div style={{display:'flex',gap:12}}>{(['p1','p2']as IdJogador[]).map(jid=>(<div key={`sh-${jid}`} style={{flex:1}}><PainelShikigami invocador={partida.jogadores[jid]} tokens={partida.shikigami?.tokens??[]} custo_ea_mult={partida.jogadores[jid].custo_ea_mult} disabled={encerrada||partida.jogador_ativo!==jid}/></div>))}</div>
 {encerrada&&(<div style={{...box,textAlign:'center',fontSize:14,color:'#4caf50',fontWeight:'bold'}}>Partida encerrada. Vencedor: {partida.vencedor?partida.jogadores[partida.vencedor].ficha.name:'—'}</div>)}
 {!encerrada&&(<div style={box}>
