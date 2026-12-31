@@ -3,6 +3,7 @@ import{ReguaDistancia}from'./ReguaDistancia';
 import{avancar,recuar}from'../engine/posicionamento';
 import{ModalReacao,temReacaoAtivavel}from'./ModalReacao';
 import{PainelShikigami}from'./PainelShikigami';
+import{ModalFimPartida}from'./ModalFimPartida';
 import{FeedbackRecurso,bordaBarreira,type FeedbackDelta,type NivelBarreira}from'./FeedbackRecurso';
 import{toggleSwitch,type Personagem}from'../engine/switchEa';
 import{executarAcaoTatico,executarTurnoTatico,type PartidaTatica,type IntegradorDeps}from'../engine/integradorTatico';
@@ -100,5 +101,6 @@ return(<div className="arena-combate-tatica" style={{display:'flex',flexDirectio
 {modo==='cpu'&&partida.jogador_ativo==='p2'&&<button type="button" style={{...act,background:'#e65100',border:'1px solid #e65100'}} onClick={botJ}>CPU joga</button>}
 </div></div>)}</>)}
 <ModalReacao aberto={abre} gatilho={reacao_pendente?.gatilho??'ao_receber_ataque_corpo_a_corpo'} dano_bruto={reacao_pendente?.dano_bruto??0} cartas={rcand} ea_defensor={partida.jogadores[defId].ea_atual} onAtivar={c=>decidir(c)} onDeixarPassar={()=>decidir(null)}/>
+<ModalFimPartida aberto={encerrada} partida={partida} config={{id_partida:partida.id_partida,ficha_p1:partida.jogadores.p1.ficha,ficha_p2:partida.jogadores.p2.ficha}}/>
 </div>)}
 export default ArenaCombateTatico;
