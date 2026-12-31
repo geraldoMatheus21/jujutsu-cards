@@ -1,0 +1,6 @@
+{
+  "raio": 5,
+  "orientacao": "pointy-top",
+  "hex_size": 28,
+  "legenda": "T123 \u2014 config do tabuleiro hexagonal"
+}
