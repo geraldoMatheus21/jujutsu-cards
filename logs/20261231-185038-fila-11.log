@@ -1,0 +1,10 @@
+== maquinario: 20261231-185038-fila-11
+== inicio: 2026-12-31T21:51:22+0000
+== script: scripts/20261231-185038-fila-11.sh
+== sha256: bb95e2092cec4b51a50791b70d714a5ad6423a4b3fa58945065cb05c9d5c13bd
+
+SKIP: slot 11 — sem tarefa (fila de 10 encerrou no 10)
+
+== fim: 2026-12-31T21:51:22+0000
+== codigo_saida: 0
+== duracao_ms: 13

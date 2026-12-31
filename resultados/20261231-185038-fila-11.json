@@ -1,0 +1,9 @@
+{
+  "id": "20261231-185038-fila-11",
+  "codigo_saida": 0,
+  "duracao_ms": 13,
+  "inicio": "2026-12-31T21:51:22+0000",
+  "fim": "2026-12-31T21:51:22+0000",
+  "log": "logs/20261231-185038-fila-11.log",
+  "saida": "== maquinario: 20261231-185038-fila-11\n== inicio: 2026-12-31T21:51:22+0000\n== script: scripts/20261231-185038-fila-11.sh\n== sha256: bb95e2092cec4b51a50791b70d714a5ad6423a4b3fa58945065cb05c9d5c13bd\n\nSKIP: slot 11 — sem tarefa (fila de 10 encerrou no 10)\n\n== fim: 2026-12-31T21:51:22+0000\n== codigo_saida: 0\n== duracao_ms: 13"
+}
