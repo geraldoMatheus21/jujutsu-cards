@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+R="${GITHUB_WORKSPACE:-$(pwd)}"
+[ -d "$R/src" ] || { echo "ERRO: raiz do repo nao encontrada ($R)" >&2; exit 1; }
+python3 - "$R/src/engine/hexGrid.ts" <<'PY'
+import sys,os
+p=sys.argv[1]
+if os.path.exists(p): print('SKIP: ja existe'); sys.exit(0)
+s=r'''export interface Hex { q: number; r: number }
+export const HEX_DIRS: readonly Hex[] = [
+  { q: 1, r: 0 }, { q: 1, r: -1 }, { q: 0, r: -1 },
+  { q: -1, r: 0 }, { q: -1, r: 1 }, { q: 0, r: 1 },
+];
+export const hexKey = (h: Hex): string => `${h.q},${h.r}`;
+export const hexToCube = (h: Hex): { x: number; y: number; z: number } => ({ x: h.q, y: -h.q - h.r, z: h.r });
+export function hexDistance(a: Hex, b: Hex): number {
+  const dq = a.q - b.q, dr = a.r - b.r;
+  return (Math.abs(dq) + Math.abs(dq + dr) + Math.abs(dr)) / 2;
+}
+export function hexNeighbors(h: Hex): Hex[] { return HEX_DIRS.map((d) => ({ q: h.q + d.q, r: h.r + d.r })); }
+export function hexRing(center: Hex, radius: number): Hex[] {
+  if (radius <= 0) return [{ ...center }];
+  const out: Hex[] = [];
+  let cur: Hex = { q: center.q + HEX_DIRS[4].q * radius, r: center.r + HEX_DIRS[4].r * radius };
+  for (let i = 0; i < 6; i++) for (let j = 0; j < radius; j++) { out.push(cur); cur = { q: cur.q + HEX_DIRS[i].q, r: cur.r + HEX_DIRS[i].r }; }
+  return out;
+}
+export function hexInRange(a: Hex, b: Hex, range: number): boolean { return hexDistance(a, b) <= range; }
+function cubeRound(x: number, y: number, z: number): Hex {
+  let rx = Math.round(x), ry = Math.round(y), rz = Math.round(z);
+  const dx = Math.abs(rx - x), dy = Math.abs(ry - y), dz = Math.abs(rz - z);
+  if (dx > dy && dx > dz) rx = -ry - rz; else if (dy > dz) ry = -rx - rz; else rz = -rx - ry;
+  return { q: rx, r: rz };
+}
+export function hexLine(a: Hex, b: Hex): Hex[] {
+  const n = hexDistance(a, b); const out: Hex[] = [];
+  for (let i = 0; i <= n; i++) { const t = n === 0 ? 0 : i / n;
+    out.push(cubeRound(a.q + (b.q - a.q) * t, (-a.q - a.r) + ((-b.q - b.r) - (-a.q - a.r)) * t, a.r + (b.r - a.r) * t)); }
+  return out;
+}
+export function hexToPixel(h: Hex, size: number): { x: number; y: number } { return { x: size * Math.sqrt(3) * (h.q + h.r / 2), y: size * 1.5 * h.r }; }
+export function hexClamp(h: Hex, radius: number): Hex {
+  if (hexDistance(h, { q: 0, r: 0 }) <= radius) return h;
+  const c = cubeRound(h.q, -h.q - h.r, h.r); let x = c.q, z = c.r, y = -x - z;
+  const m = Math.max(Math.abs(x), Math.abs(y), Math.abs(z));
+  if (m > radius) { x = Math.round((x * radius) / m); z = Math.round((z * radius) / m); }
+  return { q: x, r: z };
+}
+'''
+open(p,'w',encoding='utf-8').write(s); print('OK:',p)
+PY
