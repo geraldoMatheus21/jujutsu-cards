@@ -1,0 +1,9 @@
+{
+  "id": "20261231-105825-forma-da-agua",
+  "codigo_saida": 2,
+  "duracao_ms": 7453,
+  "inicio": "2026-12-31T14:00:04+0000",
+  "fim": "2026-12-31T14:00:11+0000",
+  "log": "logs/20261231-105825-forma-da-agua.log",
+  "saida": "== maquinario: 20261231-105825-forma-da-agua\n== inicio: 2026-12-31T14:00:04+0000\n== script: scripts/20261231-105825-forma-da-agua.sh\n== sha256: 2e84e16c46f2657f5f2d4057be65ba936e6b22148c657bdfdadd9e5c2b44d8f9\n\n\nadded 211 packages in 5s\n\n> jujutsu-cards@0.0.0 build\n> tsc -b && vite build\n\nsrc/components/ArenaCombateTatico.tsx(105,1): error TS1005: '}' expected.\n\n== fim: 2026-12-31T14:00:11+0000\n== codigo_saida: 2\n== duracao_ms: 7453"
+}
