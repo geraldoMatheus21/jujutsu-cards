@@ -1,0 +1,10 @@
+== maquinario: 20261231-120037-t18
+== inicio: 2026-12-31T15:01:28+0000
+== script: scripts/20261231-120037-t18.sh
+== sha256: a39c11591fa16649de412f613f609b09760624b28d5ffc0762ace5729232a209
+
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/App.tsx
+
+== fim: 2026-12-31T15:01:28+0000
+== codigo_saida: 0
+== duracao_ms: 25

@@ -14,6 +14,7 @@ import { ArenaCombateTatico } from './components/ArenaCombateTatico';
 import { inicializarPartida } from './engine/partida';
 import { resolverAcao } from './engine/acao';
 import { getTodasFichas, validarTudo, getShikigamisSeed } from './data/loader';
+import { buildArteMarcialDeck } from './engine/deckBuilder';
 import type { ShikigamiSeed } from './engine/shikigami';
 import type { PersonagemBase } from './types/game';
 
@@ -138,7 +139,7 @@ export default function App() {
   const [bootErros, setBootErros] = useState<string[]>([]);
   const [fichas, setFichas] = useState<PersonagemBase[]>([]);
   const partidaInicial = useMemo(
-    () => (fichas.length >= 2 ? inicializarPartida({ id_partida: 'local', ficha_p1: fichas[0], ficha_p2: fichas[1] }) : null),
+    () => (fichas.length >= 2 ? inicializarPartida({ id_partida: 'local', ficha_p1: fichas[0], ficha_p2: fichas[1], deck_p1: buildArteMarcialDeck(), deck_p2: buildArteMarcialDeck() }) : null),
     [fichas]
   );
 
