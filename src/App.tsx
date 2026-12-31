@@ -15,6 +15,7 @@ import { inicializarPartida } from './engine/partida';
 import { resolverAcao } from './engine/acao';
 import { getTodasFichas, validarTudo, getShikigamisSeed } from './data/loader';
 import { buildArteMarcialDeck } from './engine/deckBuilder';
+import { validarReplay, type ReplayPayload } from './engine/replayExport';
 import type { ShikigamiSeed } from './engine/shikigami';
 import type { PersonagemBase } from './types/game';
 
@@ -138,6 +139,8 @@ export default function App() {
   const [fichaId, setFichaId] = useState<string>('');
   const [bootErros, setBootErros] = useState<string[]>([]);
   const [fichas, setFichas] = useState<PersonagemBase[]>([]);
+  const [replayPayload, setReplayPayload] = useState<ReplayPayload | null>(null);
+  const lerReplay = (e: any) => { const f = e.target.files?.[0]; if (!f) return; f.text().then((t: string) => { try { const o = JSON.parse(t); const v: any = validarReplay(o); if (!v.ok) { setBootErros((p) => [...p, 'replay: ' + (v.erros || []).join(', ')]); return; } setReplayPayload(o as ReplayPayload); } catch { setBootErros((p) => [...p, 'replay: json invalido']); } }); };
   const partidaInicial = useMemo(
     () => (fichas.length >= 2 ? inicializarPartida({ id_partida: 'local', ficha_p1: fichas[0], ficha_p2: fichas[1], deck_p1: buildArteMarcialDeck(), deck_p2: buildArteMarcialDeck() }) : null),
     [fichas]
@@ -260,10 +263,12 @@ const deps = useMemo(() => ({ resolverAcao }), []);
 
                 <section style={{ display: abaAtiva === 'arena' ? 'block' : 'none' }}>
           {partidaInicial ? (
-            <ArenaCombateTatico
+            <input type="file" accept=".json" onChange={lerReplay} style={{ marginBottom: 8 }} />
+              <ArenaCombateTatico
               partida_inicial={partidaInicial}
               seeds={seeds}
               deps={deps}
+                replay_payload={replayPayload ?? undefined}
             />
           ) : (
             <div style={S.placeholder}>

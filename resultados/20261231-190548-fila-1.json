@@ -1,0 +1,9 @@
+{
+  "id": "20261231-190548-fila-1",
+  "codigo_saida": 0,
+  "duracao_ms": 109,
+  "inicio": "2026-12-31T22:06:27+0000",
+  "fim": "2026-12-31T22:06:27+0000",
+  "log": "logs/20261231-190548-fila-1.log",
+  "saida": "== maquinario: 20261231-190548-fila-1\n== inicio: 2026-12-31T22:06:27+0000\n== script: scripts/20261231-190548-fila-1.sh\n== sha256: a546258235dcaa9ee732f58c2fdbf47d41c1fe215e7a11c963337d09d69ba768\n\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/App.tsx\n\n== fim: 2026-12-31T22:06:27+0000\n== codigo_saida: 0\n== duracao_ms: 109"
+}
