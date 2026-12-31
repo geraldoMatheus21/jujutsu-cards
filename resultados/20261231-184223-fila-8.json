@@ -1,0 +1,9 @@
+{
+  "id": "20261231-184223-fila-8",
+  "codigo_saida": 0,
+  "duracao_ms": 140,
+  "inicio": "2026-12-31T21:43:24+0000",
+  "fim": "2026-12-31T21:43:24+0000",
+  "log": "logs/20261231-184223-fila-8.log",
+  "saida": "== maquinario: 20261231-184223-fila-8\n== inicio: 2026-12-31T21:43:24+0000\n== script: scripts/20261231-184223-fila-8.sh\n== sha256: 43a8458f2a9c9e34a51cf40f6836f70c9456a0bb52104a63759835e36f9a9d21\n\nOK: setAgiu\nOK: onReiniciar\nOK: _cme\nOK: Math.max(0, atacante.ea_atual - custo)\nOK: setCursor(replay_payload?criarCursor(replay_payload):null)}}\n\n== fim: 2026-12-31T21:43:24+0000\n== codigo_saida: 0\n== duracao_ms: 140"
+}

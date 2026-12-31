@@ -1,0 +1,14 @@
+== maquinario: 20261231-184223-fila-8
+== inicio: 2026-12-31T21:43:24+0000
+== script: scripts/20261231-184223-fila-8.sh
+== sha256: 43a8458f2a9c9e34a51cf40f6836f70c9456a0bb52104a63759835e36f9a9d21
+
+OK: setAgiu
+OK: onReiniciar
+OK: _cme
+OK: Math.max(0, atacante.ea_atual - custo)
+OK: setCursor(replay_payload?criarCursor(replay_payload):null)}}
+
+== fim: 2026-12-31T21:43:24+0000
+== codigo_saida: 0
+== duracao_ms: 140
