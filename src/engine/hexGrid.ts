@@ -38,3 +38,9 @@ export function hexClamp(h: Hex, radius: number): Hex {
   if (m > radius) { x = Math.round((x * radius) / m); z = Math.round((z * radius) / m); }
   return { q: x, r: z };
 }
+
+export function barreiraBloqueia(nivel: number): boolean { return nivel >= 3; }
+export function hexLoS(a: Hex, b: Hex, bloqueados: Set<string>): boolean {
+  return hexLine(a, b).every((h) => hexKey(h) === hexKey(a) || hexKey(h) === hexKey(b) || !bloqueados.has(hexKey(h)));
+}
+export function deslocarHex(h: Hex, dir: Hex, casas: number, radius = 5): Hex { return hexClamp({ q: h.q + dir.q * casas, r: h.r + dir.r * casas }, radius); }
