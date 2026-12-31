@@ -1,0 +1,9 @@
+{
+  "id": "20261231-190801-fila-7",
+  "descricao": "fila 7",
+  "script": "scripts/20261231-190801-fila-7.sh",
+  "sha256": "14d595dacae0bd908eef11580812e71e0b122426803491ce2fd326c29059df3f",
+  "criado_em": "2026-12-31T22:08:03.151Z",
+  "autor": "web:fila",
+  "status": "pendente"
+}
