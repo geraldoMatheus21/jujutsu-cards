@@ -283,7 +283,7 @@ function acaoAtaqueBasico(
   });
 
   const nivel = getNivelLuta(atacante);
-  const { acertou, chance, roll } = rolarAcerto(1.0, nivel, rng);
+  const { acertou, chance, roll } = rolarAcerto(1.0 + (modificadoresAgregados(((partida as any).condicao ?? estadoCondicaoVazio())).modificador_acerto_global ?? 0), nivel, rng);
   log(partida, logs, {
     tipo: 'acao',
     mensagem: `Acerto: roll=${roll.toFixed(2)} vs chance=${chance.toFixed(2)} → ${acertou ? 'ACERTOU' : 'ERROU'}`,
@@ -372,7 +372,7 @@ function acaoArteMarcial(
 
   const nivel = getNivelLuta(atacante);
   const { acertou, chance, roll } = rolarAcerto(
-    tecnica.modificador_acerto,
+    tecnica.modificador_acerto + (modificadoresAgregados(((partida as any).condicao ?? estadoCondicaoVazio())).modificador_acerto_global ?? 0),
     nivel,
     rng
   );
