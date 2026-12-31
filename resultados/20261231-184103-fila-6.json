@@ -1,0 +1,9 @@
+{
+  "id": "20261231-184103-fila-6",
+  "codigo_saida": 0,
+  "duracao_ms": 20,
+  "inicio": "2026-12-31T21:42:05+0000",
+  "fim": "2026-12-31T21:42:05+0000",
+  "log": "logs/20261231-184103-fila-6.log",
+  "saida": "== maquinario: 20261231-184103-fila-6\n== inicio: 2026-12-31T21:42:05+0000\n== script: scripts/20261231-184103-fila-6.sh\n== sha256: f255fa30454e9c00da12cee04386961cfe15277646e55f53ecc3d61068a1dd57\n\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/acao.ts\n\n== fim: 2026-12-31T21:42:05+0000\n== codigo_saida: 0\n== duracao_ms: 20"
+}

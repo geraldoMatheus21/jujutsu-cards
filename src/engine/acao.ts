@@ -339,7 +339,8 @@ function acaoArteMarcial(
     return { ok: false, motivo: `fora_de_alcance (${tecnica.alcance}, distância=${(partida as any).distancia ?? 1})`, partida, logs };
   }
 
-  const custo = tecnica.custo_ea * atacante.custo_ea_mult;
+  const _cme = modificadoresAgregados(((partida as any).condicao ?? estadoCondicaoVazio())).modificador_custo_ea_global ?? 0;
+  const custo = tecnica.custo_ea * atacante.custo_ea_mult * (1 + _cme);
   if (atacante.ea_atual < custo) {
     return {
       ok: false,
