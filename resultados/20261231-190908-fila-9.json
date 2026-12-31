@@ -1,0 +1,9 @@
+{
+  "id": "20261231-190908-fila-9",
+  "codigo_saida": 0,
+  "duracao_ms": 10,
+  "inicio": "2026-12-31T22:09:49+0000",
+  "fim": "2026-12-31T22:09:49+0000",
+  "log": "logs/20261231-190908-fila-9.log",
+  "saida": "== maquinario: 20261231-190908-fila-9\n== inicio: 2026-12-31T22:09:49+0000\n== script: scripts/20261231-190908-fila-9.sh\n== sha256: f8b37ec83f179d7e240ea35ff08ee7c6ba0612d0c974648bb2642163381cbd68\n\nSKIP: T45 dreno_ea_por_turno — pendente (proximo lote)\n\n== fim: 2026-12-31T22:09:49+0000\n== codigo_saida: 0\n== duracao_ms: 10"
+}
