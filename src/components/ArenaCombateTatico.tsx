@@ -14,7 +14,7 @@ import{executarTurnoBotComFallback,type BotExecDeps}from'../engine/botIaFallback
 import{listarReacoesValidas,aplicarReacao,type CartaReacao,type ContextoReacao,type GatilhoReacao}from'../engine/reacao';
 import{cartasReacaoDoRules}from'../engine/reacaoRules';
 import{criarCursor,avancarTurno,voltarTurno,logsDoTurnoAtual,resumoCursor,type ReplayCursor}from'../engine/replayPlayer';
-import type{ReplayPayload}from'../engine/replayExport';
+import type{ReplayPayload,AcaoRegistrada}from'../engine/replayExport';
 import type{IdJogador,IntencaoAcao,JogadorEstado,LogEntry}from'../types/game';
 export type ModoJogo='1v1'|'cpu'|'replay';
 export interface ReacaoPendente{gatilho:GatilhoReacao;dano_bruto:number;atacante_id:IdJogador}
@@ -26,13 +26,14 @@ const np=(p:PartidaTatica):PartidaTatica=>({...p,shikigami:p.shikigami??estadoSh
 export function ArenaCombateTatico({partida_inicial,seeds,deps,modo_inicial='1v1',replay_payload,reacao_pendente: reacao_pendente_prop = null,cartas_reacao_defensor=[],onReacaoDecidida,rng=Math.random,titulo='Arena Tática'}:ArenaCombateTaticoProps):React.ReactElement{
 const[partida,setPartida]=useState<PartidaTatica>(()=>np(partida_inicial));
 const[modo,setModo]=useState<ModoJogo>(modo_inicial);
+const[acoes,setAcoes]=useState<AcaoRegistrada[]>([]);
 const[cursor,setCursor]=useState<ReplayCursor|null>(()=>replay_payload?criarCursor(replay_payload):null);
 const[ultimo,setUltimo]=useState<{ok:boolean;motivo?:string}|null>(null);
 const[reacao_pendente,setReacaoPendente]=useState<ReacaoPendente|null>(reacao_pendente_prop);
 const[reacao_dano,setReacaoDano]=useState<{dano_bruto:number;dano_final:number}|null>(null);
 const botDeps:BotExecDeps=useMemo(()=>({executar:(p,i,s,r)=>executarAcaoTatico(deps,p,i,s,r).resultado_acao}),[deps]);
 const deltas=useMemo(()=>extrairD(partida.log_combate,8),[partida]);
-const exec=(i:IntencaoAcao)=>{if(partida.encerrada)return;if(modo==='cpu'&&partida.jogador_ativo==='p2')return;const r=executarTurnoTatico(deps,partida,i,seeds,rng);setPartida({...r.partida,log_combate:[...r.partida.log_combate,...r.logs]});setUltimo(r.resultado_acao?{ok:r.resultado_acao.ok,motivo:r.resultado_acao.motivo}:null);const dl=r.logs.find(l=>l.tipo==='dano'&&(l as any).alvo===partida.oponente);if(dl){const p0=(dl.payload??{}) as any;const db=typeof p0.dano_bruto==='number'?p0.dano_bruto:0;const df=typeof p0.dano_final==='number'?p0.dano_final:0;const gat=i.tipo==='ataque_basico'?'ao_receber_ataque_corpo_a_corpo':(i.tipo==='arte_marcial'||i.tipo==='tecnica')?'ao_sofrer_tecnica_ea':null;if(gat&&db>0){const d0=partida.jogadores[partida.oponente];const cc:ContextoReacao={gatilho:gat as GatilhoReacao,dano_bruto:db,ea_defensor:d0.ea_atual,ea_mult_defensor:d0.custo_ea_mult};if(listarReacoesValidas(cartasDef,cc).some(x=>x.pode_usar)){setReacaoPendente({gatilho:gat as GatilhoReacao,dano_bruto:db,atacante_id:partida.jogador_ativo});setReacaoDano({dano_bruto:db,dano_final:df})}}}};
+const exec=(i:IntencaoAcao)=>{if(partida.encerrada)return;if(modo==='cpu'&&partida.jogador_ativo==='p2')return;const r=executarTurnoTatico(deps,partida,i,seeds,rng);setAcoes(a=>[...a,{turno:partida.turno_atual,fase:partida.fase_atual,autor:partida.jogador_ativo,intencao:i,ok:!!(r.resultado_acao&&r.resultado_acao.ok),motivo:r.resultado_acao?.motivo}]);setPartida({...r.partida,log_combate:[...r.partida.log_combate,...r.logs]});setUltimo(r.resultado_acao?{ok:r.resultado_acao.ok,motivo:r.resultado_acao.motivo}:null);const dl=r.logs.find(l=>l.tipo==='dano'&&(l as any).alvo===partida.oponente);if(dl){const p0=(dl.payload??{}) as any;const db=typeof p0.dano_bruto==='number'?p0.dano_bruto:0;const df=typeof p0.dano_final==='number'?p0.dano_final:0;const gat=i.tipo==='ataque_basico'?'ao_receber_ataque_corpo_a_corpo':(i.tipo==='arte_marcial'||i.tipo==='tecnica')?'ao_sofrer_tecnica_ea':null;if(gat&&db>0){const d0=partida.jogadores[partida.oponente];const cc:ContextoReacao={gatilho:gat as GatilhoReacao,dano_bruto:db,ea_defensor:d0.ea_atual,ea_mult_defensor:d0.custo_ea_mult};if(listarReacoesValidas(cartasDef,cc).some(x=>x.pode_usar)){setReacaoPendente({gatilho:gat as GatilhoReacao,dano_bruto:db,atacante_id:partida.jogador_ativo});setReacaoDano({dano_bruto:db,dano_final:df})}}}};
 const ab=()=>exec({tipo:'ataque_basico',alvo_id:partida.oponente});
 const pa=()=>exec({tipo:'passar'});
 const uc=(cid:string)=>exec({tipo:'arte_marcial',alvo_id:partida.oponente,carta_id:cid});
@@ -101,6 +102,6 @@ return(<div className="arena-combate-tatica" style={{display:'flex',flexDirectio
 {modo==='cpu'&&partida.jogador_ativo==='p2'&&<button type="button" style={{...act,background:'#e65100',border:'1px solid #e65100'}} onClick={botJ}>CPU joga</button>}
 </div></div>)}</>)}
 <ModalReacao aberto={abre} gatilho={reacao_pendente?.gatilho??'ao_receber_ataque_corpo_a_corpo'} dano_bruto={reacao_pendente?.dano_bruto??0} cartas={rcand} ea_defensor={partida.jogadores[defId].ea_atual} onAtivar={c=>decidir(c)} onDeixarPassar={()=>decidir(null)}/>
-<ModalFimPartida aberto={encerrada} partida={partida} config={{id_partida:partida.id_partida,ficha_p1:partida.jogadores.p1.ficha,ficha_p2:partida.jogadores.p2.ficha}}/>
+<ModalFimPartida aberto={encerrada} partida={partida} acoes={acoes} config={{id_partida:partida.id_partida,ficha_p1:partida.jogadores.p1.ficha,ficha_p2:partida.jogadores.p2.ficha}}/>
 </div>)}
 export default ArenaCombateTatico;
