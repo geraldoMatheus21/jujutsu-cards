@@ -1,0 +1,9 @@
+{
+  "id": "20261231-205615-fila-9",
+  "codigo_saida": 1,
+  "duracao_ms": 4493,
+  "inicio": "2026-12-31T23:56:54+0000",
+  "fim": "2026-12-31T23:56:58+0000",
+  "log": "logs/20261231-205615-fila-9.log",
+  "saida": "== maquinario: 20261231-205615-fila-9\n== inicio: 2026-12-31T23:56:54+0000\n== script: scripts/20261231-205615-fila-9.sh\n== sha256: 25377581294e180ef41063720a3a91d98d07e09dc8b022025108b630e1983569\n\n    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)\n    at packageResolve (node:internal/modules/esm/resolve:784:25)\n    at moduleResolve (node:internal/modules/esm/resolve:873:18)\n    at defaultResolve (node:internal/modules/esm/resolve:1006:11)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)\n    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)\n    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)\n    at #resolve (node:internal/modules/esm/loader:687:17)\n    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)\n    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33) {\n  code: 'ERR_MODULE_NOT_FOUND'\n}\n\n\n\n\n== fim: 2026-12-31T23:56:58+0000\n== codigo_saida: 1\n== duracao_ms: 4493"
+}
