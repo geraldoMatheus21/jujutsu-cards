@@ -1,0 +1,9 @@
+{
+  "id": "20261231-195858-fila-8",
+  "descricao": "fila 8",
+  "script": "scripts/20261231-195858-fila-8.sh",
+  "sha256": "c1063084363af266053bf741b2b8dc983a5c222977d7fee3b66391a9af994967",
+  "criado_em": "2026-12-31T22:58:59.494Z",
+  "autor": "web:fila",
+  "status": "pendente"
+}
