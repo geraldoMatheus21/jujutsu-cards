@@ -1,0 +1,9 @@
+{
+  "id": "20261231-195858-fila-8",
+  "codigo_saida": 0,
+  "duracao_ms": 25,
+  "inicio": "2026-12-31T22:59:34+0000",
+  "fim": "2026-12-31T22:59:34+0000",
+  "log": "logs/20261231-195858-fila-8.log",
+  "saida": "== maquinario: 20261231-195858-fila-8\n== inicio: 2026-12-31T22:59:34+0000\n== script: scripts/20261231-195858-fila-8.sh\n== sha256: c1063084363af266053bf741b2b8dc983a5c222977d7fee3b66391a9af994967\n\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/docs/hex-grid.md\n\n== fim: 2026-12-31T22:59:34+0000\n== codigo_saida: 0\n== duracao_ms: 25"
+}
