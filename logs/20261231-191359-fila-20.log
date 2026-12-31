@@ -1,0 +1,10 @@
+== maquinario: 20261231-191359-fila-20
+== inicio: 2026-12-31T22:14:33+0000
+== script: scripts/20261231-191359-fila-20.sh
+== sha256: 797cb1e263edbc0c5a979a83d46588724218adcd45a9dc88fdbf3152ea670f77
+
+SKIP: T60 validacao — rodar npm run build no fim do lote
+
+== fim: 2026-12-31T22:14:33+0000
+== codigo_saida: 0
+== duracao_ms: 81
