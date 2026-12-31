@@ -1,0 +1,10 @@
+== maquinario: 20261231-190717-fila-5
+== inicio: 2026-12-31T22:07:56+0000
+== script: scripts/20261231-190717-fila-5.sh
+== sha256: 300bd456b625a7b33759bcaa18b682d3177d0740a5fa78f59f42840f01eaf75b
+
+OK: removido /home/runner/work/jujutsu-cards/jujutsu-cards/src/components/ArenaCombate.tsx
+
+== fim: 2026-12-31T22:07:56+0000
+== codigo_saida: 0
+== duracao_ms: 30
