@@ -156,6 +156,7 @@ export function inicializarPartida(
 
   const estado_inicial: PartidaEstado = {
     id_partida: config.id_partida,
+    distancia: 1,
     turno_atual: 1,
     fase_atual: 'inicio',
     jogador_ativo: vencedor_iniciativa,

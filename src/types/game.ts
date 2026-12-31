@@ -208,6 +208,7 @@ export interface PartidaEstado {
   log_combate: LogEntry[];
   vencedor: IdJogador | null;
   encerrada: boolean;
+  distancia?: number;
 }
 
 // ============================================================

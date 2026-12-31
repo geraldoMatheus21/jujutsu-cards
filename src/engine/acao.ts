@@ -335,8 +335,8 @@ function acaoArteMarcial(
     return { ok: false, motivo: `tecnica_nao_encontrada (${carta.id})`, partida, logs };
   }
 
-  if (!emAlcance(tecnica.alcance, (partida as any).distancia ?? 1)) {
-    return { ok: false, motivo: `fora_de_alcance (${tecnica.alcance}, distância=${(partida as any).distancia ?? 1})`, partida, logs };
+  if (!emAlcance(tecnica.alcance, partida.distancia ?? 1)) {
+    return { ok: false, motivo: `fora_de_alcance (${tecnica.alcance}, distância=${partida.distancia ?? 1})`, partida, logs };
   }
 
   const _cme = modificadoresAgregados(((partida as any).condicao ?? estadoCondicaoVazio())).modificador_custo_ea_global ?? 0;
@@ -846,8 +846,8 @@ export function resolverAcao(
   const id_atacante = partida.jogador_ativo;
   const id_alvo: IdJogador = intencao.alvo_id ?? partida.oponente;
 
-  if (intencao.tipo === 'ataque_basico' && !emAlcance('corpo-a-corpo', (partida as any).distancia ?? 1)) {
-    return { ok: false, motivo: `fora_de_alcance (distância=${(partida as any).distancia ?? 1})`, partida, logs: [] };
+  if (intencao.tipo === 'ataque_basico' && !emAlcance('corpo-a-corpo', partida.distancia ?? 1)) {
+    return { ok: false, motivo: `fora_de_alcance (distância=${partida.distancia ?? 1})`, partida, logs: [] };
   }
 
   switch (intencao.tipo) {
