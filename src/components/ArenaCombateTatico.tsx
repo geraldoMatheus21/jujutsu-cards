@@ -61,7 +61,7 @@ return(<div className="arena-combate-tatica" style={{display:'flex',flexDirectio
 <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',...box}}><strong style={{fontSize:14}}>{titulo}</strong><div style={{display:'flex',gap:6}}>
 <button type="button" style={mbt('1v1')} onClick={()=>setModo('1v1')} disabled={encerrada}>1v1 Local</button>
 <button type="button" style={mbt('cpu')} onClick={()=>setModo('cpu')} disabled={encerrada}>Contra CPU</button>
-<button type="button" style={mbt('replay',!replay_payload)} onClick={()=>setModo('replay')} disabled={!replay_payload}>Assistir Replay</button>
+<button type="button" style={mbt('replay',!replay_payload)} onClick={()=>{setModo('replay');setCursor(replay_payload?criarCursor(replay_payload):null)}} disabled={!replay_payload}>Assistir Replay</button>
 </div></div>
 {modo==='replay'&&replay_payload&&cursor&&(<div style={box}>
 <div style={{display:'flex',gap:8,alignItems:'center',marginBottom:12}}>
