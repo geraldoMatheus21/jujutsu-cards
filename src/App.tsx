@@ -263,13 +263,13 @@ const deps = useMemo(() => ({ resolverAcao }), []);
 
                 <section style={{ display: abaAtiva === 'arena' ? 'block' : 'none' }}>
           {partidaInicial ? (
-            <input type="file" accept=".json" onChange={lerReplay} style={{ marginBottom: 8 }} />
+            <><input type="file" accept=".json" onChange={lerReplay} style={{ marginBottom: 8 }} />
               <ArenaCombateTatico
               partida_inicial={partidaInicial}
               seeds={seeds}
               deps={deps}
                 replay_payload={replayPayload ?? undefined}
-            />
+            /></>
           ) : (
             <div style={S.placeholder}>
               <p style={S.placeholderTitulo}>Arena de Combate 1v1</p>
