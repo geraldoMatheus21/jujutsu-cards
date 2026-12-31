@@ -1,0 +1,9 @@
+{
+  "id": "20261231-191131-fila-14",
+  "codigo_saida": 0,
+  "duracao_ms": 13,
+  "inicio": "2026-12-31T22:12:06+0000",
+  "fim": "2026-12-31T22:12:06+0000",
+  "log": "logs/20261231-191131-fila-14.log",
+  "saida": "== maquinario: 20261231-191131-fila-14\n== inicio: 2026-12-31T22:12:06+0000\n== script: scripts/20261231-191131-fila-14.sh\n== sha256: 487b3e54c3646727cf3d53c8ec06c62824ad56b145c855d5247a9ef92eb15cc8\n\nSKIP: T50 regua alcance/casas_exatas — pendente (proximo lote)\n\n== fim: 2026-12-31T22:12:06+0000\n== codigo_saida: 0\n== duracao_ms: 13"
+}
