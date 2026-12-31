@@ -103,6 +103,6 @@ return(<div className="arena-combate-tatica" style={{display:'flex',flexDirectio
 {modo==='cpu'&&partida.jogador_ativo==='p2'&&<button type="button" style={{...act,background:'#e65100',border:'1px solid #e65100'}} onClick={botJ}>CPU joga</button>}
 </div></div>)}</>)}
 <ModalReacao aberto={abre} gatilho={reacao_pendente?.gatilho??'ao_receber_ataque_corpo_a_corpo'} dano_bruto={reacao_pendente?.dano_bruto??0} cartas={rcand} ea_defensor={partida.jogadores[defId].ea_atual} onAtivar={c=>decidir(c)} onDeixarPassar={()=>decidir(null)}/>
-<ModalFimPartida aberto={encerrada} partida={partida} acoes={acoes} config={{id_partida:partida.id_partida,ficha_p1:partida.jogadores.p1.ficha,ficha_p2:partida.jogadores.p2.ficha}}/>
+<ModalFimPartida aberto={encerrada} partida={partida} acoes={acoes} config={{id_partida:partida.id_partida,ficha_p1:partida.jogadores.p1.ficha,ficha_p2:partida.jogadores.p2.ficha}} onReiniciar={()=>{setPartida(np(partida_inicial));setAcoes([]);setUltimo(null)}}/>
 </div>)}
 export default ArenaCombateTatico;
