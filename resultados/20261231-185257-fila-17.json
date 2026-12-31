@@ -1,0 +1,9 @@
+{
+  "id": "20261231-185257-fila-17",
+  "codigo_saida": 0,
+  "duracao_ms": 15,
+  "inicio": "2026-12-31T21:53:36+0000",
+  "fim": "2026-12-31T21:53:36+0000",
+  "log": "logs/20261231-185257-fila-17.log",
+  "saida": "== maquinario: 20261231-185257-fila-17\n== inicio: 2026-12-31T21:53:36+0000\n== script: scripts/20261231-185257-fila-17.sh\n== sha256: 8eb952f69ac8d52b5656c182a2482e013c5056ce5455b3becc3eeb9a2640af2f\n\nSKIP: slot 17 — sem tarefa\n\n== fim: 2026-12-31T21:53:36+0000\n== codigo_saida: 0\n== duracao_ms: 15"
+}
