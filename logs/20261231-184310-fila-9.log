@@ -1,0 +1,14 @@
+== maquinario: 20261231-184310-fila-9
+== inicio: 2026-12-31T21:43:52+0000
+== script: scripts/20261231-184310-fila-9.sh
+== sha256: 33e12d5dc49f77d2f2727ca013bccc644a3fb0868ca00c888dbd46e8197dcce0
+
+
+> jujutsu-cards@0.0.0 build
+> tsc -b && vite build
+
+sh: 1: tsc: not found
+
+== fim: 2026-12-31T21:43:56+0000
+== codigo_saida: 127
+== duracao_ms: 3675
