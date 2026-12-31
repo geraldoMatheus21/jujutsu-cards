@@ -1,0 +1,9 @@
+{
+  "id": "20261231-190651-fila-4",
+  "codigo_saida": 0,
+  "duracao_ms": 29,
+  "inicio": "2026-12-31T22:07:32+0000",
+  "fim": "2026-12-31T22:07:32+0000",
+  "log": "logs/20261231-190651-fila-4.log",
+  "saida": "== maquinario: 20261231-190651-fila-4\n== inicio: 2026-12-31T22:07:32+0000\n== script: scripts/20261231-190651-fila-4.sh\n== sha256: c447873b8ef2f2a6a8aabfc2b1676ee522e7a5025b1b413fc6506251cc57675a\n\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/components/ArenaCombateTatico.tsx\n\n== fim: 2026-12-31T22:07:32+0000\n== codigo_saida: 0\n== duracao_ms: 29"
+}
