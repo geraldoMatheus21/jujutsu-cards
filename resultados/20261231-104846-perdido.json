@@ -1,0 +1,9 @@
+{
+  "id": "20261231-104846-perdido",
+  "codigo_saida": 0,
+  "duracao_ms": 30,
+  "inicio": "2026-12-31T13:49:44+0000",
+  "fim": "2026-12-31T13:49:44+0000",
+  "log": "logs/20261231-104846-perdido.log",
+  "saida": "== maquinario: 20261231-104846-perdido\n== inicio: 2026-12-31T13:49:44+0000\n== script: scripts/20261231-104846-perdido.sh\n== sha256: 2ee3548544fac54ea70671efcee20a6c4e76786db2d34364254081dd62e48789\n\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/acao.ts\n\n== fim: 2026-12-31T13:49:44+0000\n== codigo_saida: 0\n== duracao_ms: 30"
+}

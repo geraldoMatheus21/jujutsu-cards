@@ -1,0 +1,10 @@
+== maquinario: 20261231-104846-perdido
+== inicio: 2026-12-31T13:49:44+0000
+== script: scripts/20261231-104846-perdido.sh
+== sha256: 2ee3548544fac54ea70671efcee20a6c4e76786db2d34364254081dd62e48789
+
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/acao.ts
+
+== fim: 2026-12-31T13:49:44+0000
+== codigo_saida: 0
+== duracao_ms: 30

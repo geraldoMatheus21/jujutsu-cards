@@ -334,6 +334,10 @@ function acaoArteMarcial(
     return { ok: false, motivo: `tecnica_nao_encontrada (${carta.id})`, partida, logs };
   }
 
+  if (!emAlcance(tecnica.alcance, (partida as any).distancia ?? 1)) {
+    return { ok: false, motivo: `fora_de_alcance (${tecnica.alcance}, distância=${(partida as any).distancia ?? 1})`, partida, logs };
+  }
+
   const custo = tecnica.custo_ea * atacante.custo_ea_mult;
   if (atacante.ea_atual < custo) {
     return {
