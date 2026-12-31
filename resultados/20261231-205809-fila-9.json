@@ -1,0 +1,9 @@
+{
+  "id": "20261231-205809-fila-9",
+  "codigo_saida": 0,
+  "duracao_ms": 7530,
+  "inicio": "2026-12-31T23:58:52+0000",
+  "fim": "2026-12-31T23:59:00+0000",
+  "log": "logs/20261231-205809-fila-9.log",
+  "saida": "== maquinario: 20261231-205809-fila-9\n== inicio: 2026-12-31T23:58:52+0000\n== script: scripts/20261231-205809-fila-9.sh\n== sha256: 3a7eb68dfbddc6668ac21c90ce3f722094dc31db6f3de0970d837b3e68292468\n\n\nadded 211 packages in 4s\nnpm warn exec The following package was not found and will be installed: vitest@5.1.2\n\u001b[31mFailed to load Vite DevTools integration: Cannot find package '@vitejs/devtools' imported from /home/runner/.npm/_npx/69c381f8ad94b576/node_modules/vite/dist/node/chunks/node.js\u001b[39m\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.2 \u001b[39m\u001b[90m/home/runner/work/jujutsu-cards/jujutsu-cards\u001b[39m\n\n \u001b[32m✓\u001b[39m tests/hexGrid.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 5\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m   Start at \u001b[22m 23:59:00\n\u001b[2m   Duration \u001b[22m 174ms\u001b[2m (transform 72%, import 14%, tests 8%, worker 5%)\u001b[22m\n\n\n== fim: 2026-12-31T23:59:00+0000\n== codigo_saida: 0\n== duracao_ms: 7530"
+}

@@ -1,0 +1,23 @@
+== maquinario: 20261231-205809-fila-9
+== inicio: 2026-12-31T23:58:52+0000
+== script: scripts/20261231-205809-fila-9.sh
+== sha256: 3a7eb68dfbddc6668ac21c90ce3f722094dc31db6f3de0970d837b3e68292468
+
+
+added 211 packages in 4s
+npm warn exec The following package was not found and will be installed: vitest@5.1.2
+[31mFailed to load Vite DevTools integration: Cannot find package '@vitejs/devtools' imported from /home/runner/.npm/_npx/69c381f8ad94b576/node_modules/vite/dist/node/chunks/node.js[39m
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/jujutsu-cards/jujutsu-cards[39m
+
+ [32m✓[39m tests/hexGrid.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 23:59:00
+[2m   Duration [22m 174ms[2m (transform 72%, import 14%, tests 8%, worker 5%)[22m
+
+
+== fim: 2026-12-31T23:59:00+0000
+== codigo_saida: 0
+== duracao_ms: 7530
