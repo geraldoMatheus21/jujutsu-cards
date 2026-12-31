@@ -1,0 +1,9 @@
+{
+  "id": "20261231-191017-fila-11",
+  "codigo_saida": 0,
+  "duracao_ms": 11,
+  "inicio": "2026-12-31T22:10:58+0000",
+  "fim": "2026-12-31T22:10:58+0000",
+  "log": "logs/20261231-191017-fila-11.log",
+  "saida": "== maquinario: 20261231-191017-fila-11\n== inicio: 2026-12-31T22:10:58+0000\n== script: scripts/20261231-191017-fila-11.sh\n== sha256: 28dd631e4ffcd7d817c5d4ac4808b3eefa5d49d1e8e2454f7b39e70b01271900\n\nSKIP: T47 condicoes_encerramento -> condicao_quebra — pendente (proximo lote)\n\n== fim: 2026-12-31T22:10:58+0000\n== codigo_saida: 0\n== duracao_ms: 11"
+}

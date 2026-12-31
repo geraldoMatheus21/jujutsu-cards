@@ -1,0 +1,10 @@
+== maquinario: 20261231-191017-fila-11
+== inicio: 2026-12-31T22:10:58+0000
+== script: scripts/20261231-191017-fila-11.sh
+== sha256: 28dd631e4ffcd7d817c5d4ac4808b3eefa5d49d1e8e2454f7b39e70b01271900
+
+SKIP: T47 condicoes_encerramento -> condicao_quebra — pendente (proximo lote)
+
+== fim: 2026-12-31T22:10:58+0000
+== codigo_saida: 0
+== duracao_ms: 11
