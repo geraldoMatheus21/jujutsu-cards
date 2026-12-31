@@ -1,0 +1,9 @@
+{
+  "id": "20261231-190742-fila-6",
+  "codigo_saida": 0,
+  "duracao_ms": 25,
+  "inicio": "2026-12-31T22:08:18+0000",
+  "fim": "2026-12-31T22:08:18+0000",
+  "log": "logs/20261231-190742-fila-6.log",
+  "saida": "== maquinario: 20261231-190742-fila-6\n== inicio: 2026-12-31T22:08:18+0000\n== script: scripts/20261231-190742-fila-6.sh\n== sha256: c1f1f5c72774e4ca4b9391827298d79795e6a6001749be2feb8802cb9398b371\n\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/docs/teste-arena.md\n\n== fim: 2026-12-31T22:08:18+0000\n== codigo_saida: 0\n== duracao_ms: 25"
+}
