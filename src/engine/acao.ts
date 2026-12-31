@@ -36,6 +36,7 @@ import type {
 } from '../types/game';
 import { mitigarComSwitch } from './mitigacao';
 import { modificadoresAgregados, estadoCondicaoVazio } from './condicao';
+import { emAlcance } from './posicionamento';
 import { criarBarreira, grauParaNivel } from './barreiraEncomendada';
 import { aplicarTorcer } from './torcer';
 import {
@@ -843,6 +844,10 @@ export function resolverAcao(
 
   const id_atacante = partida.jogador_ativo;
   const id_alvo: IdJogador = intencao.alvo_id ?? partida.oponente;
+
+  if (intencao.tipo === 'ataque_basico' && !emAlcance('corpo-a-corpo', (partida as any).distancia ?? 1)) {
+    return { ok: false, motivo: `fora_de_alcance (distância=${(partida as any).distancia ?? 1})`, partida, logs: [] };
+  }
 
   switch (intencao.tipo) {
     case 'ataque_basico':
