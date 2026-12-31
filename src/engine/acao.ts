@@ -361,7 +361,7 @@ function acaoArteMarcial(
   // Debita EA
   const atacante_pos: JogadorEstado = {
     ...atacante,
-    ea_atual: atacante.ea_atual - custo,
+    ea_atual: Math.max(0, atacante.ea_atual - custo),
   };
   log(partida, logs, {
     tipo: 'ea_gasto',
@@ -648,7 +648,7 @@ function acaoUsarTorcer(
   };
   const atacante_pos: JogadorEstado = {
     ...atacante,
-    ea_atual: atacante.ea_atual - custo,
+    ea_atual: Math.max(0, atacante.ea_atual - custo),
   };
 
   log(partida, logs, {
@@ -709,7 +709,7 @@ function acaoUsarBarreira(
 
   const atacante_pos: JogadorEstado = {
     ...atacante,
-    ea_atual: atacante.ea_atual - custo,
+    ea_atual: Math.max(0, atacante.ea_atual - custo),
     barreira: nova_barreira,
   };
 
