@@ -1,0 +1,10 @@
+== maquinario: 20261231-195550-fila-2
+== inicio: 2026-12-31T22:56:26+0000
+== script: scripts/20261231-195550-fila-2.sh
+== sha256: 532d9cbff6aa6dfd4dfe48401bb6c455be8dc05e8c1076903812194ca73bfe3d
+
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/tests/hexGrid.test.ts
+
+== fim: 2026-12-31T22:56:26+0000
+== codigo_saida: 0
+== duracao_ms: 26

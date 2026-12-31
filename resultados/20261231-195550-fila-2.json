@@ -1,0 +1,9 @@
+{
+  "id": "20261231-195550-fila-2",
+  "codigo_saida": 0,
+  "duracao_ms": 26,
+  "inicio": "2026-12-31T22:56:26+0000",
+  "fim": "2026-12-31T22:56:26+0000",
+  "log": "logs/20261231-195550-fila-2.log",
+  "saida": "== maquinario: 20261231-195550-fila-2\n== inicio: 2026-12-31T22:56:26+0000\n== script: scripts/20261231-195550-fila-2.sh\n== sha256: 532d9cbff6aa6dfd4dfe48401bb6c455be8dc05e8c1076903812194ca73bfe3d\n\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/tests/hexGrid.test.ts\n\n== fim: 2026-12-31T22:56:26+0000\n== codigo_saida: 0\n== duracao_ms: 26"
+}
