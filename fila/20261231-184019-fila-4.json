@@ -1,0 +1,9 @@
+{
+  "id": "20261231-184019-fila-4",
+  "descricao": "fila 4",
+  "script": "scripts/20261231-184019-fila-4.sh",
+  "sha256": "c85f2cd6ba5d32e1e73d898aa290dd684a62fc07336a5f9cb9279a73a49f9898",
+  "criado_em": "2026-12-31T21:40:20.413Z",
+  "autor": "web:fila",
+  "status": "pendente"
+}
