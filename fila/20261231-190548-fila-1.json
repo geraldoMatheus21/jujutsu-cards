@@ -1,0 +1,9 @@
+{
+  "id": "20261231-190548-fila-1",
+  "descricao": "fila 1",
+  "script": "scripts/20261231-190548-fila-1.sh",
+  "sha256": "a546258235dcaa9ee732f58c2fdbf47d41c1fe215e7a11c963337d09d69ba768",
+  "criado_em": "2026-12-31T22:05:50.400Z",
+  "autor": "web:fila",
+  "status": "pendente"
+}
