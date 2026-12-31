@@ -1,0 +1,9 @@
+{
+  "id": "20261231-195832-fila-7",
+  "codigo_saida": 0,
+  "duracao_ms": 169,
+  "inicio": "2026-12-31T22:59:10+0000",
+  "fim": "2026-12-31T22:59:11+0000",
+  "log": "logs/20261231-195832-fila-7.log",
+  "saida": "== maquinario: 20261231-195832-fila-7\n== inicio: 2026-12-31T22:59:10+0000\n== script: scripts/20261231-195832-fila-7.sh\n== sha256: f670c2bff7a1296721f1c3c217c004f2664ade63fc84c22661fb84180237621d\n\nOK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/components/TabuleiroHex.tsx\n\n== fim: 2026-12-31T22:59:11+0000\n== codigo_saida: 0\n== duracao_ms: 169"
+}
