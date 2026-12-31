@@ -1,0 +1,25 @@
+== maquinario: 20261231-183934-fila-2
+== inicio: 2026-12-31T21:40:11+0000
+== script: scripts/20261231-183934-fila-2.sh
+== sha256: 821764ebd5ad41b1bfba90dbd3623967c6515eddd3d6e43e0d5b286b003df34a
+
+
+added 211 packages in 3s
+
+> jujutsu-cards@0.0.0 build
+> tsc -b && vite build
+
+[36mvite v8.4.6 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 60 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.46 kB │ gzip:  0.29 kB
+dist/assets/index-DGNrK5qb.css    1.78 kB │ gzip:  0.81 kB
+dist/assets/index-Cf6fsxey.js   318.41 kB │ gzip: 97.64 kB
+
+[32m✓ built in 163ms[39m
+
+== fim: 2026-12-31T21:40:17+0000
+== codigo_saida: 0
+== duracao_ms: 6192
