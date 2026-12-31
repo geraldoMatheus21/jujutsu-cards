@@ -1,0 +1,11 @@
+== maquinario: 20261231-182359-fila-1
+== inicio: 2026-12-31T21:24:48+0000
+== script: scripts/20261231-182359-fila-1.sh
+== sha256: fc5ae3b1b3e4dd0c3289dc0875be29d737a4329585aeeac730c8f7ec8f38aaa8
+
+/home/runner/work/jujutsu-cards/jujutsu-cards/scripts/20261231-182359-fila-1.sh: line 20: warning: here-document at line 4 delimited by end-of-file (wanted `PY')
+/home/runner/work/jujutsu-cards/jujutsu-cards/scripts/20261231-182359-fila-1.sh: line 21: syntax error: unexpected end of file from `{' command on line 3
+
+== fim: 2026-12-31T21:24:48+0000
+== codigo_saida: 2
+== duracao_ms: 11
