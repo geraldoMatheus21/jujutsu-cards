@@ -44,3 +44,12 @@ export function hexLoS(a: Hex, b: Hex, bloqueados: Set<string>): boolean {
   return hexLine(a, b).every((h) => hexKey(h) === hexKey(a) || hexKey(h) === hexKey(b) || !bloqueados.has(hexKey(h)));
 }
 export function deslocarHex(h: Hex, dir: Hex, casas: number, radius = 5): Hex { return hexClamp({ q: h.q + dir.q * casas, r: h.r + dir.r * casas }, radius); }
+
+export function emAlcanceHex(a: Hex, b: Hex, alcance: string): boolean {
+  const d = hexDistance(a, b);
+  if (alcance === 'corpo-a-corpo') return d <= 1;
+  if (alcance === 'curta') return d <= 2;
+  if (alcance === 'media') return d <= 5;
+  if (alcance === 'longa') return d <= 12;
+  return false;
+}
