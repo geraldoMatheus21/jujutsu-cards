@@ -1,0 +1,16 @@
+== maquinario: 20261231-120319-fila-19
+== inicio: 2026-12-31T15:03:59+0000
+== script: scripts/20261231-120319-fila-19.sh
+== sha256: d9d8163fb9afb49200a32ee4bb2484893833aaa159c7ff78a584d4fc5b92c20c
+
+
+added 211 packages in 6s
+
+> jujutsu-cards@0.0.0 build
+> tsc -b && vite build
+
+src/App.tsx(17,38): error TS2307: Cannot find module './engine/deckBuilder' or its corresponding type declarations.
+
+== fim: 2026-12-31T15:04:13+0000
+== codigo_saida: 2
+== duracao_ms: 14009
