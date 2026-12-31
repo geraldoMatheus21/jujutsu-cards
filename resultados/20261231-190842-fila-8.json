@@ -1,0 +1,9 @@
+{
+  "id": "20261231-190842-fila-8",
+  "codigo_saida": 0,
+  "duracao_ms": 16,
+  "inicio": "2026-12-31T22:09:21+0000",
+  "fim": "2026-12-31T22:09:21+0000",
+  "log": "logs/20261231-190842-fila-8.log",
+  "saida": "== maquinario: 20261231-190842-fila-8\n== inicio: 2026-12-31T22:09:21+0000\n== script: scripts/20261231-190842-fila-8.sh\n== sha256: 705ae3bc49d064c1b5e479967afc8dcc36e4dd3d66ea211fa798dcb6c965d877\n\nSKIP: T43 reacoes da mao — pendente (proximo lote)\n\n== fim: 2026-12-31T22:09:21+0000\n== codigo_saida: 0\n== duracao_ms: 16"
+}
