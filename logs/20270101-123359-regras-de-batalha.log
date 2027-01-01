@@ -1,0 +1,10 @@
+== maquinario: 20270101-123359-regras-de-batalha
+== inicio: 2027-01-01T15:36:45+0000
+== script: scripts/20270101-123359-regras-de-batalha.sh
+== sha256: 6a0336ccb4c1f95a96005be759c1c2a13cfd9cebd83ac74e046fd5804d462841
+
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/components/ArenaCombateTatico.tsx
+
+== fim: 2027-01-01T15:36:45+0000
+== codigo_saida: 0
+== duracao_ms: 26
