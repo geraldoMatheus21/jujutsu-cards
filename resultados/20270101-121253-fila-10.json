@@ -1,0 +1,9 @@
+{
+  "id": "20270101-121253-fila-10",
+  "codigo_saida": 0,
+  "duracao_ms": 14,
+  "inicio": "2027-01-01T15:13:29+0000",
+  "fim": "2027-01-01T15:13:29+0000",
+  "log": "logs/20270101-121253-fila-10.log",
+  "saida": "== maquinario: 20270101-121253-fila-10\n== inicio: 2027-01-01T15:13:29+0000\n== script: scripts/20270101-121253-fila-10.sh\n== sha256: d324c723fec7aebc23bd33a44660f0b8dc6861d178b55cecc269e8db1da75080\n\nSKIP: slot 10 — sem tarefa\n\n== fim: 2027-01-01T15:13:29+0000\n== codigo_saida: 0\n== duracao_ms: 14"
+}
