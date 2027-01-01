@@ -544,6 +544,10 @@ function acaoBonecoDePalha(
   const alcance =
     typeof alcance_raw === 'string' ? alcance_raw : 'media';
 
+  if (!emAlcance(alcance, (partida as any).distancia ?? 1)) {
+    return { ok: false, motivo: `fora_de_alcance (${alcance})`, partida, logs };
+  }
+
   log(partida, logs, {
     tipo: 'acao',
     mensagem: `${atacante.ficha.name} usa Boneco de Palha (alcance=${alcance})`,
