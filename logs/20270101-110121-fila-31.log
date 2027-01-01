@@ -1,0 +1,10 @@
+== maquinario: 20270101-110121-fila-31
+== inicio: 2027-01-01T14:02:00+0000
+== script: scripts/20270101-110121-fila-31.sh
+== sha256: 19311965cdf3a5751437a8dbc8d05e2d1cb0df3933372a593ab67430707fad78
+
+SKIP: T149 validacao boot — validarTudo ja roda no App
+
+== fim: 2027-01-01T14:02:00+0000
+== codigo_saida: 0
+== duracao_ms: 15
