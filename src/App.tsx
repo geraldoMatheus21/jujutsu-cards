@@ -146,8 +146,8 @@ export default function App() {
   const [modoJogo, setModoJogo] = useState<'1v1' | 'cpu'>('1v1');
   const lerReplay = (e: any) => { const f = e.target.files?.[0]; if (!f) return; f.text().then((t: string) => { try { const o = JSON.parse(t); const v: any = validarReplay(o); if (!v.ok) { setBootErros((p) => [...p, 'replay: ' + (v.erros || []).join(', ')]); return; } setReplayPayload(o as ReplayPayload); } catch { setBootErros((p) => [...p, 'replay: json invalido']); } }); };
   const partidaInicial = useMemo(
-    () => (fichas.length >= 2 ? inicializarPartida({ id_partida: 'local', ficha_p1: fichas[0], ficha_p2: fichas[1], deck_p1: buildArteMarcialDeck(), deck_p2: buildArteMarcialDeck() }) : null),
-    [fichas]
+    () => (fichas.length >= 2 ? (() => { const ds = decksDisponiveis(); const p1 = ds.find((d) => d.id === deckId) ?? sortearDeck(); const p2 = sortearDeck(deckId); return inicializarPartida({ id_partida: 'local', ficha_p1: fichas[0], ficha_p2: fichas[1], deck_p1: p1.cartas, deck_p2: p2.cartas }); })() : null),
+    [fichas, deckId]
   );
 
   const seeds = useMemo(() => {
