@@ -1,0 +1,9 @@
+{
+  "id": "20261231-234050-fila-15",
+  "codigo_saida": 0,
+  "duracao_ms": 10,
+  "inicio": "2027-01-01T02:42:02+0000",
+  "fim": "2027-01-01T02:42:02+0000",
+  "log": "logs/20261231-234050-fila-15.log",
+  "saida": "== maquinario: 20261231-234050-fila-15\n== inicio: 2027-01-01T02:42:02+0000\n== script: scripts/20261231-234050-fila-15.sh\n== sha256: 937c7b0df3d2534295fe35e4bd88e9c4d958e631b409bc81bf7cd2dab545136c\n\nSKIP: T137 reacao em 2 etapas — proximo\n\n== fim: 2027-01-01T02:42:02+0000\n== codigo_saida: 0\n== duracao_ms: 10"
+}
