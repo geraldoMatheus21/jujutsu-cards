@@ -1,0 +1,9 @@
+{
+  "id": "20270101-105436-fila-17",
+  "descricao": "fila 17",
+  "script": "scripts/20270101-105436-fila-17.sh",
+  "sha256": "a8cb4f464a88f260a5148ccd9889afea311f36ca176d16a6eded5c427f57931c",
+  "criado_em": "2027-01-01T13:54:37.905Z",
+  "autor": "web:fila",
+  "status": "pendente"
+}
