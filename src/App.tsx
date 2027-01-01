@@ -140,6 +140,8 @@ export default function App() {
   const [bootErros, setBootErros] = useState<string[]>([]);
   const [fichas, setFichas] = useState<PersonagemBase[]>([]);
   const [replayPayload, setReplayPayload] = useState<ReplayPayload | null>(null);
+  const [started, setStarted] = useState(false);
+  const [deckId, setDeckId] = useState('arte-marcial');
   const lerReplay = (e: any) => { const f = e.target.files?.[0]; if (!f) return; f.text().then((t: string) => { try { const o = JSON.parse(t); const v: any = validarReplay(o); if (!v.ok) { setBootErros((p) => [...p, 'replay: ' + (v.erros || []).join(', ')]); return; } setReplayPayload(o as ReplayPayload); } catch { setBootErros((p) => [...p, 'replay: json invalido']); } }); };
   const partidaInicial = useMemo(
     () => (fichas.length >= 2 ? inicializarPartida({ id_partida: 'local', ficha_p1: fichas[0], ficha_p2: fichas[1], deck_p1: buildArteMarcialDeck(), deck_p2: buildArteMarcialDeck() }) : null),
