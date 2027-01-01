@@ -1,0 +1,10 @@
+== maquinario: 20261231-225830-fila-8
+== inicio: 2027-01-01T01:59:06+0000
+== script: scripts/20261231-225830-fila-8.sh
+== sha256: 1e5e96a906b8710e222abc1427b78d8ae8c8cd4155e6336e3d45f76a1fe62b8e
+
+SKIP: T141 esquiva/mobilidade — precisa rolarAcerto/deslocamento
+
+== fim: 2027-01-01T01:59:06+0000
+== codigo_saida: 0
+== duracao_ms: 17
