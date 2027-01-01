@@ -251,7 +251,7 @@ const deps = useMemo(() => ({ resolverAcao }), []);
                 />
               )}
             </>
-          ) : (
+          )) : (
             <div style={S.placeholder}>
               <p style={S.placeholderTitulo}>Sem fichas carregadas</p>
               <p>Verifique os erros do loader acima ou o console.</p>
@@ -264,8 +264,8 @@ const deps = useMemo(() => ({ resolverAcao }), []);
         </section>
 
                 <section style={{ display: abaAtiva === 'arena' ? 'block' : 'none' }}>
-          {partidaInicial ? (
-            <><input type="file" accept=".json" onChange={lerReplay} style={{ marginBottom: 8 }} />
+          {partidaInicial ? (!started ? (<div style={{padding:16,border:'1px solid #333',borderRadius:8,marginBottom:8}}><h3>Escolha o deck</h3><select value={deckId} onChange={(e)=>setDeckId(e.target.value)}><option value="arte-marcial">Arte Marcial (16)</option></select> <button type="button" onClick={()=>setStarted(true)}>Começar Partida</button></div>) : (
+              <><input type="file" accept=".json" onChange={lerReplay} style={{ marginBottom: 8 }} />
               <ArenaCombateTatico
               partida_inicial={partidaInicial}
               seeds={seeds}
