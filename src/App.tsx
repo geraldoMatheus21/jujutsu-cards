@@ -266,7 +266,7 @@ const deps = useMemo(() => ({ resolverAcao }), []);
         </section>
 
                 <section style={{ display: abaAtiva === 'arena' ? 'block' : 'none' }}>
-          {partidaInicial ? (!started ? (<div style={{padding:16,border:'1px solid #333',borderRadius:8,marginBottom:8}}><h3>Escolha o deck</h3><select value={deckId} onChange={(e)=>setDeckId(e.target.value)}>{decksDisponiveis().map(d=><option key={d.id} value={d.id}>{d.nome}</option>)}</select> <select value={modoJogo} onChange={(e)=>setModoJogo(e.target.value as '1v1'|'cpu')}><option value="1v1">1v1 Local</option><option value="cpu">Contra CPU</option></select> <button type="button" onClick={()=>setStarted(true)}>Começar Partida</button></div>) : (
+          {partidaInicial ? (!started ? (<div style={{padding:16,border:'1px solid #333',borderRadius:8,marginBottom:8}}><h3>Escolha o deck</h3><select value={deckId} onChange={(e)=>setDeckId(e.target.value)}>{decksDisponiveis().map(d=><option key={d.id} value={d.id}>{d.nome}</option>)}</select> <select value={modoJogo} onChange={(e)=>setModoJogo(e.target.value as '1v1'|'cpu')}><option value="cpu">Contra CPU</option></select> <button type="button" onClick={()=>setStarted(true)}>Começar Partida</button></div>) : (
               <><input type="file" accept=".json" onChange={lerReplay} style={{ marginBottom: 8 }} />
               <ArenaCombateTatico
               partida_inicial={partidaInicial}
