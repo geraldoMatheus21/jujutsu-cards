@@ -275,7 +275,7 @@ const deps = useMemo(() => ({ resolverAcao }), []);
               deps={deps}
                 replay_payload={replayPayload ?? undefined}
             /></>
-          ) : (
+          )) : (
             <div style={S.placeholder}>
               <p style={S.placeholderTitulo}>Arena de Combate 1v1</p>
               <p>Carregue pelo menos 2 fichas para abrir a arena.</p>
