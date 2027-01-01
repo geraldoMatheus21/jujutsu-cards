@@ -1,0 +1,10 @@
+== maquinario: 20270101-090523-amor-bk
+== inicio: 2027-01-01T12:06:21+0000
+== script: scripts/20270101-090523-amor-bk.sh
+== sha256: a4ddfa6c9873e18a68e1ee3ee4af150a1ce51542af6364114f127c4244b6f671
+
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/App.tsx
+
+== fim: 2027-01-01T12:06:21+0000
+== codigo_saida: 0
+== duracao_ms: 26
