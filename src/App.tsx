@@ -253,7 +253,7 @@ const deps = useMemo(() => ({ resolverAcao }), []);
                 />
               )}
             </>
-          )) : (
+          ) : (
             <div style={S.placeholder}>
               <p style={S.placeholderTitulo}>Sem fichas carregadas</p>
               <p>Verifique os erros do loader acima ou o console.</p>
