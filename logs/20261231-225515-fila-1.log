@@ -1,0 +1,10 @@
+== maquinario: 20261231-225515-fila-1
+== inicio: 2027-01-01T01:55:52+0000
+== script: scripts/20261231-225515-fila-1.sh
+== sha256: 9f8515dd1177626b68c066aa641ab7d10bc69a18ecea235859e1898b38152c32
+
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/condicaoRules.ts
+
+== fim: 2027-01-01T01:55:52+0000
+== codigo_saida: 0
+== duracao_ms: 25
