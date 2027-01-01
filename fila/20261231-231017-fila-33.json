@@ -1,0 +1,9 @@
+{
+  "id": "20261231-231017-fila-33",
+  "descricao": "fila 33",
+  "script": "scripts/20261231-231017-fila-33.sh",
+  "sha256": "826a0ca3e7a8d4cf817267dc8faea31a8289feded141ed3723fc507fb6cd6e6c",
+  "criado_em": "2027-01-01T02:10:18.409Z",
+  "autor": "web:fila",
+  "status": "pendente"
+}
