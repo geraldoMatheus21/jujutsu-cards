@@ -1,0 +1,10 @@
+== maquinario: 20261231-210125-fila-12
+== inicio: 2027-01-01T00:02:18+0000
+== script: scripts/20261231-210125-fila-12.sh
+== sha256: fefa64db139f519e6a11704cb428698d3d6177a4c04adeeef58b5d70a85f7b19
+
+SKIP: T128 flanco — precisa ler mitigacao.ts (proximo)
+
+== fim: 2027-01-01T00:02:18+0000
+== codigo_saida: 0
+== duracao_ms: -854
