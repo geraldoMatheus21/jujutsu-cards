@@ -1,0 +1,10 @@
+== maquinario: 20261231-233445-fila-3
+== inicio: 2027-01-01T02:35:23+0000
+== script: scripts/20261231-233445-fila-3.sh
+== sha256: 09eb1a959ce117cd05c79aa219e360a84aa467daad5cf639c948113502d6960d
+
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/components/ArenaCombateTatico.tsx
+
+== fim: 2027-01-01T02:35:23+0000
+== codigo_saida: 0
+== duracao_ms: 29
