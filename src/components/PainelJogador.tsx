@@ -342,7 +342,7 @@ export function PainelJogador({
 
       {/* PV */}
       <div>
-        <div style={S.barraLabel}>PV</div>
+        <div style={S.barraLabel}>Alma</div>
         <div style={S.barraWrap}>
           <div
             style={{
@@ -371,6 +371,7 @@ export function PainelJogador({
         </div>
       </div>
 
+      <div style={{display:'flex',gap:4,marginTop:4}}>{[0,1,2,3].map((i)=>{const sg=Math.max(0,Math.min(1,pv_pct*4-i));return <div key={i} style={{flex:1,height:6,borderRadius:2,background:'#2a2a3a'}}><div style={{width:(sg*100)+'%',height:'100%',background:cor_pv,borderRadius:2}}/></div>;})}</div>
       {/* EA */}
       <div>
         <div style={S.barraLabel}>EA</div>
