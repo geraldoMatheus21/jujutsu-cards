@@ -14,7 +14,6 @@ import { ArenaCombateTatico } from './components/ArenaCombateTatico';
 import { inicializarPartida } from './engine/partida';
 import { resolverAcao } from './engine/acao';
 import { getTodasFichas, validarTudo, getShikigamisSeed } from './data/loader';
-import { buildArteMarcialDeck } from './engine/deckBuilder';
 import { decksDisponiveis, sortearDeck } from './engine/deckOptions';
 import { validarReplay, type ReplayPayload } from './engine/replayExport';
 import type { ShikigamiSeed } from './engine/shikigami';
@@ -142,22 +141,21 @@ export default function App() {
   const [fichas, setFichas] = useState<PersonagemBase[]>([]);
   const [replayPayload, setReplayPayload] = useState<ReplayPayload | null>(null);
   const [started, setStarted] = useState(false);
-  const [deckId, setDeckId] = useState('');
   const [modoJogo] = useState<'cpu'>('cpu');
-  const [nivelJogo, setNivelJogo] = useState(3);
+  const [nivelJogo, setNivelJogo] = useState('2º Grau');
   const [fichaP1Id, setFichaP1Id] = useState('');
   const [fichaP2Id, setFichaP2Id] = useState('');
+  const [ferramentaP1Id, setFerramentaP1Id] = useState('');
   const lerReplay = (e: any) => { const f = e.target.files?.[0]; if (!f) return; f.text().then((t: string) => { try { const o = JSON.parse(t); const v: any = validarReplay(o); if (!v.ok) { setBootErros((p) => [...p, 'replay: ' + (v.erros || []).join(', ')]); return; } setReplayPayload(o as ReplayPayload); } catch { setBootErros((p) => [...p, 'replay: json invalido']); } }); };
   const partidaInicial = useMemo(
     () => (fichas.length >= 2 ? (() => {
-      const ds = decksDisponiveis();
-      const p1 = ds.find((d) => d.id === deckId) ?? sortearDeck();
-      const p2 = sortearDeck(deckId);
+      const deckTodas = sortearDeck();
+      const ferramentaP1 = deckTodas.cartas.find((c) => c.id === ferramentaP1Id) ?? null;
       const jogadorP1 = fichas.find((f) => f.id === fichaP1Id) ?? fichas[0];
       const jogadorP2 = fichas.find((f) => f.id === fichaP2Id) ?? fichas.find((f) => f.id !== jogadorP1.id) ?? fichas[1];
-      return inicializarPartida({ id_partida: 'local', ficha_p1: jogadorP1, ficha_p2: jogadorP2, deck_p1: p1.cartas, deck_p2: p2.cartas });
+      return inicializarPartida({ id_partida: 'local', ficha_p1: jogadorP1, ficha_p2: jogadorP2, deck_p1: deckTodas.cartas, deck_p2: deckTodas.cartas, ferramenta_p1: ferramentaP1, ferramenta_p2: null });
     })() : null),
-    [fichas, deckId, fichaP1Id, fichaP2Id]
+    [fichas, fichaP1Id, fichaP2Id, ferramentaP1Id]
   );
 
   const seeds = useMemo(() => {
@@ -306,21 +304,49 @@ const deps = useMemo(() => ({ resolverAcao }), []);
                           ))}
                         </select>
                       </label>
+                      <div style={{ display: 'inline-block', marginRight: 12, color: '#ffb300', fontWeight: 'bold' }}>
+                        Deck: Todas as cartas não exclusivas
+                      </div>
                       <label style={{ display: 'inline-block', marginRight: 12 }}>
-                        Deck{' '}
-                        <select value={deckId} onChange={(e) => setDeckId(e.target.value)}>
-                          <option value="">Aleatório</option>
-                          {decksDisponiveis().map((d) => (
-                            <option key={d.id} value={d.id}>{d.nome}</option>
+                        Ferramenta do jogador{' '}
+                        <select value={ferramentaP1Id} onChange={(e) => setFerramentaP1Id(e.target.value)}>
+                          <option value="">Nenhuma</option>
+                          {decksDisponiveis()[0].cartas.filter((c) => c.tipo === 'ferramenta').map((c) => (
+                            <option key={c.id} value={c.id}>{c.nome}</option>
                           ))}
                         </select>
                       </label>
-                      <label style={{ display: 'inline-block', marginRight: 12 }}>
-                        Nível do jogo{' '}
-                        <select value={nivelJogo} onChange={(e) => setNivelJogo(Number(e.target.value))}>
-                          {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}
-                        </select>
-                      </label>
+                      <fieldset style={{ display: 'inline-flex', alignItems: 'center', gap: 6, margin: '0 12px 0 0', padding: 6, border: '1px solid #333', borderRadius: 8 }}>
+                        <legend style={{ color: '#bbb', fontSize: 11 }}>Nível do jogo</legend>
+                        {[
+                          { nome: '4º Grau', cor: '#9ca3af' },
+                          { nome: '3º Grau', cor: '#cd7f32' },
+                          { nome: '2º Grau', cor: '#c0c0c0' },
+                          { nome: 'Semi-1º Grau', cor: '#22c55e' },
+                          { nome: '1º Grau', cor: '#60a5fa' },
+                          { nome: 'Especial', cor: '#a78bfa' },
+                          { nome: 'Especial Calamidade', cor: '#ef4444' },
+                        ].map((nivel) => (
+                          <button
+                            key={nivel.nome}
+                            type="button"
+                            onClick={() => setNivelJogo(nivel.nome)}
+                            style={{
+                              padding: '5px 8px',
+                              border: `2px solid ${nivel.cor}`,
+                              borderRadius: 999,
+                              background: nivelJogo === nivel.nome ? nivel.cor : '#111',
+                              color: nivelJogo === nivel.nome ? '#111' : nivel.cor,
+                              cursor: 'pointer',
+                              fontSize: 10,
+                              fontWeight: 'bold',
+                              boxShadow: nivelJogo === nivel.nome ? `0 0 10px ${nivel.cor}` : 'none',
+                            }}
+                          >
+                            {nivel.nome}
+                          </button>
+                        ))}
+                      </fieldset>
                       <button type="button" onClick={() => setStarted(true)}>Começar Partida</button>
                     </div>
                   ) : (

@@ -46,6 +46,7 @@ function construirJogador(
   ficha: PartidaConfig['ficha_p1'],
   id: IdJogador,
   deck_cartas: Carta[],
+  ferramenta_equipada: Carta | null,
   rng: Rng
 ): JogadorEstado {
   const estado_foguinho =
@@ -86,6 +87,7 @@ function construirJogador(
     cartas_mao: [],
     pilha_compra: embaralhar(deck_cartas, rng),
     pilha_descarte: [],
+    ferramenta_equipada,
     pacto_usado: ficha.pacto_vinculativo_usado,
     pacto_ativo: ficha.pacto_vinculativo_ativo,
     pacto_permanente: ficha.pacto_vinculativo_permanente ?? false,
@@ -136,10 +138,10 @@ export function inicializarPartida(
   config: PartidaConfig,
   rng: Rng = Math.random
 ): PartidaEstado {
-  const { ficha_p1, ficha_p2, deck_p1 = [], deck_p2 = [] } = config;
+  const { ficha_p1, ficha_p2, deck_p1 = [], deck_p2 = [], ferramenta_p1 = null, ferramenta_p2 = null } = config;
 
-  const p1 = construirJogador(ficha_p1, 'p1', deck_p1, rng);
-  const p2 = construirJogador(ficha_p2, 'p2', deck_p2, rng);
+  const p1 = construirJogador(ficha_p1, 'p1', deck_p1, ferramenta_p1, rng);
+  const p2 = construirJogador(ficha_p2, 'p2', deck_p2, ferramenta_p2, rng);
 
   // Iniciativa: d20, empate → p1
   const d20_p1 = Math.floor(rng() * 20) + 1;
@@ -157,7 +159,7 @@ export function inicializarPartida(
   const estado_inicial: PartidaEstado = {
     id_partida: config.id_partida,
     distancia: 1,
-    posicao_hex: { p1: { q: Math.floor(Math.random()*3), r: 0 }, p2: { q: 3 + Math.floor(Math.random()*3), r: 0 } },
+    posicao_hex: { p1: { q: -2, r: 0 }, p2: { q: 2, r: 0 } },
     turno_atual: 1,
     fase_atual: 'inicio',
     jogador_ativo: vencedor_iniciativa,

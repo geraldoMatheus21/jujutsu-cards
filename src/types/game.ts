@@ -150,6 +150,7 @@ export interface JogadorEstado {
   cartas_mao: Carta[];
   pilha_compra: Carta[];
   pilha_descarte: Carta[];
+  ferramenta_equipada?: Carta | null;
 
   // Pacto vinculativo (estado por partida)
   pacto_usado: boolean;
@@ -222,6 +223,8 @@ export interface PartidaConfig {
   ficha_p2: PersonagemBase;
   deck_p1?: Carta[];
   deck_p2?: Carta[];
+  ferramenta_p1?: Carta | null;
+  ferramenta_p2?: Carta | null;
 }
 
 // ============================================================

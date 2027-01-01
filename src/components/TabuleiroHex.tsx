@@ -3,6 +3,7 @@ import { hexToPixel, hexKey, hexDistance, type Hex } from '../engine/hexGrid';
 
 export interface TabuleiroHexProps {
   raio?: number; size?: number; p1?: Hex; p2?: Hex; nomeP1?: string; nomeP2?: string;
+  p1Visivel?: boolean; p2Visivel?: boolean;
   destaque?: string[]; alcance?: number; onHex?: (h: Hex) => void;
 }
 
@@ -12,8 +13,11 @@ function pontos(size: number): string {
   return a.join(' ');
 }
 
-export function TabuleiroHex({ raio = 5, size = 30, p1, p2, nomeP1 = 'P1', nomeP2 = 'P2', destaque = [], alcance = 0, onHex }: TabuleiroHexProps): React.ReactElement {
+export function TabuleiroHex({ raio = 5, size = 30, p1, p2, nomeP1 = 'P1', nomeP2 = 'P2', p1Visivel = true, p2Visivel = true, destaque = [], alcance = 0, onHex }: TabuleiroHexProps): React.ReactElement {
   const cells: Hex[] = [];
+  const dentro = (h: Hex): boolean => hexDistance({ q: 0, r: 0 }, h) <= raio;
+  const posicaoP1 = p1 && dentro(p1) && p1Visivel ? p1 : undefined;
+  const posicaoP2 = p2 && dentro(p2) && p2Visivel ? p2 : undefined;
   for (let q = -raio; q <= raio; q++) {
     for (let r = -raio; r <= raio; r++) {
       if (hexDistance({ q: 0, r: 0 }, { q, r }) <= raio) cells.push({ q, r });
@@ -34,8 +38,8 @@ export function TabuleiroHex({ raio = 5, size = 30, p1, p2, nomeP1 = 'P1', nomeP
     <svg viewBox={`${-limite} ${-altura} ${limite * 2} ${altura * 2}`} preserveAspectRatio="xMidYMid meet" style={{ width: '100%', height: '100%', minHeight: 420, display: 'block' }}>
       {cells.map((h) => { const { x, y } = hexToPixel(h, size); const key = hexKey(h);
         return <polygon key={key} points={pts} transform={`translate(${x},${y})`} fill={destaque.includes(key) ? '#2e7d32' : (p1 && hexDistance(h, p1) <= alcance) || (p2 && hexDistance(h, p2) <= alcance) ? '#173a2a' : '#1b1b1b'} stroke="#566078" strokeWidth={1.5} onClick={() => onHex?.(h)} style={{ cursor: onHex ? 'pointer' : 'default' }} />; })}
-      {p1 && taso(p1, 'taso-p1', nomeP1, '#1e88e5')}
-      {p2 && taso(p2, 'taso-p2', nomeP2, '#e65100')}
+      {posicaoP1 && taso(posicaoP1, 'taso-p1', nomeP1, '#1e88e5')}
+      {posicaoP2 && taso(posicaoP2, 'taso-p2', nomeP2, '#e65100')}
     </svg>
   </div>);
 }
