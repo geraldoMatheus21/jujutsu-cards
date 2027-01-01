@@ -1,0 +1,15 @@
+== maquinario: 20261231-233608-fila-6
+== inicio: 2027-01-01T02:37:05+0000
+== script: scripts/20261231-233608-fila-6.sh
+== sha256: ffa43672c7c1a390e58dd72f839ec99ef045a36571adce8536462c78eb52cc34
+
+src/types/game.ts:212:  posicao_hex?: { p1: { q: number; r: number }; p2: { q: number; r: number } };
+src/engine/partida.ts:160:    posicao_hex: { p1: { q: 0, r: 0 }, p2: { q: 3, r: 0 } },
+src/components/ArenaCombateTatico.tsx:3:import{TabuleiroHex}from'./TabuleiroHex';
+src/components/ArenaCombateTatico.tsx:30:const[mapaHex,setMapaHex]=useState(false);
+src/components/ArenaCombateTatico.tsx:80:<button type="button" style={act} onClick={()=>setMapaHex(v=>!v)}>{mapaHex?'Régua':'Hex'}</button>
+src/components/ArenaCombateTatico.tsx:81:{mapaHex?(<TabuleiroHex raio={5} p1={partida.posicao_hex?.p1} p2={partida.posicao_hex?.p2}/>):(<ReguaDistancia distancia={partida.distancia??1} disabled={encerrada} label_atacante={ativo.ficha.name} label_alvo={oponente.ficha.name} onAvancar={()=>setPartida(p=>({...p,distancia:avancar(p.distancia??1,1)}))} onRecuar={()=>setPartida(p=>({...p,distancia:recuar(p.distancia??1,1)}))}/>)}
+
+== fim: 2027-01-01T02:37:05+0000
+== codigo_saida: 0
+== duracao_ms: 13
