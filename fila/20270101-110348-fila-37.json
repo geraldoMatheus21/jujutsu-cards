@@ -1,0 +1,9 @@
+{
+  "id": "20270101-110348-fila-37",
+  "descricao": "fila 37",
+  "script": "scripts/20270101-110348-fila-37.sh",
+  "sha256": "e3664a25e59ef912e37880779e9ffbfdd70f79e5858356b76dcd9297429fc6f2",
+  "criado_em": "2027-01-01T14:03:50.451Z",
+  "autor": "web:fila",
+  "status": "pendente"
+}
