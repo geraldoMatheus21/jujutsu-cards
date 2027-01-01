@@ -1,0 +1,18 @@
+== maquinario: 20270101-005843-fila-6
+== inicio: 2027-01-01T03:59:17+0000
+== script: scripts/20270101-005843-fila-6.sh
+== sha256: 821764ebd5ad41b1bfba90dbd3623967c6515eddd3d6e43e0d5b286b003df34a
+
+
+added 211 packages in 2s
+
+> jujutsu-cards@0.0.0 build
+> tsc -b && vite build
+
+src/App.tsx(254,12): error TS1005: ':' expected.
+src/App.tsx(259,12): error TS1381: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+src/App.tsx(275,13): error TS1005: ')' expected.
+
+== fim: 2027-01-01T03:59:21+0000
+== codigo_saida: 2
+== duracao_ms: 3438
