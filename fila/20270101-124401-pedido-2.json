@@ -1,0 +1,9 @@
+{
+  "id": "20270101-124401-pedido-2",
+  "descricao": "pedido 2",
+  "script": "scripts/20270101-124401-pedido-2.sh",
+  "sha256": "1bfbb25cbc4215709b80bb2c92a13b4dc4e8e9569a5c332c7f6f55f067dd35a2",
+  "criado_em": "2027-01-01T15:44:02.734Z",
+  "autor": "web:celular",
+  "status": "pendente"
+}
