@@ -1,0 +1,9 @@
+{
+  "id": "20261231-230859-fila-30",
+  "descricao": "fila 30",
+  "script": "scripts/20261231-230859-fila-30.sh",
+  "sha256": "da3d0eb9eeca047ef2b661578c71113d62c94515e1b5761687d735952b373f1c",
+  "criado_em": "2027-01-01T02:09:00.862Z",
+  "autor": "web:fila",
+  "status": "pendente"
+}
