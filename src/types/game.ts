@@ -209,6 +209,7 @@ export interface PartidaEstado {
   vencedor: IdJogador | null;
   encerrada: boolean;
   distancia?: number;
+  posicao_hex?: { p1: { q: number; r: number }; p2: { q: number; r: number } };
 }
 
 // ============================================================
