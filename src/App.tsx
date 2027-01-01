@@ -143,11 +143,20 @@ export default function App() {
   const [replayPayload, setReplayPayload] = useState<ReplayPayload | null>(null);
   const [started, setStarted] = useState(false);
   const [deckId, setDeckId] = useState('');
-  const [modoJogo, setModoJogo] = useState<'1v1' | 'cpu'>('1v1');
+  const [modoJogo] = useState<'cpu'>('cpu');
+  const [fichaP1Id, setFichaP1Id] = useState('');
+  const [fichaP2Id, setFichaP2Id] = useState('');
   const lerReplay = (e: any) => { const f = e.target.files?.[0]; if (!f) return; f.text().then((t: string) => { try { const o = JSON.parse(t); const v: any = validarReplay(o); if (!v.ok) { setBootErros((p) => [...p, 'replay: ' + (v.erros || []).join(', ')]); return; } setReplayPayload(o as ReplayPayload); } catch { setBootErros((p) => [...p, 'replay: json invalido']); } }); };
   const partidaInicial = useMemo(
-    () => (fichas.length >= 2 ? (() => { const ds = decksDisponiveis(); const p1 = ds.find((d) => d.id === deckId) ?? sortearDeck(); const p2 = sortearDeck(deckId); return inicializarPartida({ id_partida: 'local', ficha_p1: fichas[0], ficha_p2: fichas[1], deck_p1: p1.cartas, deck_p2: p2.cartas }); })() : null),
-    [fichas, deckId]
+    () => (fichas.length >= 2 ? (() => {
+      const ds = decksDisponiveis();
+      const p1 = ds.find((d) => d.id === deckId) ?? sortearDeck();
+      const p2 = sortearDeck(deckId);
+      const jogadorP1 = fichas.find((f) => f.id === fichaP1Id) ?? fichas[0];
+      const jogadorP2 = fichas.find((f) => f.id === fichaP2Id) ?? fichas.find((f) => f.id !== jogadorP1.id) ?? fichas[1];
+      return inicializarPartida({ id_partida: 'local', ficha_p1: jogadorP1, ficha_p2: jogadorP2, deck_p1: p1.cartas, deck_p2: p2.cartas });
+    })() : null),
+    [fichas, deckId, fichaP1Id, fichaP2Id]
   );
 
   const seeds = useMemo(() => {
@@ -167,6 +176,8 @@ export default function App() {
       setFichas(todas);
       if (todas.length > 0) {
         setFichaId((atual) => atual || todas[0].id);
+        setFichaP1Id((atual) => atual || todas[0].id);
+        setFichaP2Id((atual) => atual || todas.find((f) => f.id !== todas[0].id)?.id || todas[0].id);
       }
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
@@ -174,6 +185,12 @@ export default function App() {
       setBootErros((prev) => [...prev, msg]);
     }
   }, []);
+
+  useEffect(() => {
+    if (fichaP1Id && fichaP2Id === fichaP1Id) {
+      setFichaP2Id(fichas.find((f) => f.id !== fichaP1Id)?.id ?? fichaP1Id);
+    }
+  }, [fichaP1Id, fichaP2Id, fichas]);
 
 const deps = useMemo(() => ({ resolverAcao }), []);
 
@@ -266,7 +283,7 @@ const deps = useMemo(() => ({ resolverAcao }), []);
         </section>
 
                 <section style={{ display: abaAtiva === 'arena' ? 'block' : 'none' }}>
-          {partidaInicial ? (!started ? (<div style={{padding:16,border:'1px solid #333',borderRadius:8,marginBottom:8}}><h3>Escolha o deck</h3><select value={deckId} onChange={(e)=>setDeckId(e.target.value)}><option value="">-- escolha --</option>{decksDisponiveis().map(d=><option key={d.id} value={d.id}>{d.nome}</option>)}</select> <select value={modoJogo} onChange={(e)=>setModoJogo(e.target.value as '1v1'|'cpu')}><option value="cpu">Contra CPU</option></select> <button type="button" onClick={()=>setStarted(true)}>Começar Partida</button></div>) : (
+          {partidaInicial ? (!started ? (<div style={{padding:16,border:'1px solid #333',borderRadius:8,marginBottom:8}}><h3>Escolha os feiticeiros e o deck</h3><label style={{display:'inline-block',marginRight:12}}>Jogador 1 <select value={fichaP1Id} onChange={(e)=>setFichaP1Id(e.target.value)}>{fichas.map(f=><option key={f.id} value={f.id}>{f.name}</option>)}</select></label><label style={{display:'inline-block',marginRight:12}}>CPU <select value={fichaP2Id} onChange={(e)=>setFichaP2Id(e.target.value)}>{fichas.filter(f=>f.id!==fichaP1Id).map(f=><option key={f.id} value={f.id}>{f.name}</option>)}</select></label><label style={{display:'inline-block',marginRight:12}}>Deck <select value={deckId} onChange={(e)=>setDeckId(e.target.value)}><option value="">Aleatório</option>{decksDisponiveis().map(d=><option key={d.id} value={d.id}>{d.nome}</option>)}</select></label><button type="button" onClick={()=>setStarted(true)}>Começar Partida</button></div>) : (
               <><input type="file" accept=".json" onChange={lerReplay} style={{ marginBottom: 8 }} />
               <ArenaCombateTatico
               partida_inicial={partidaInicial}
