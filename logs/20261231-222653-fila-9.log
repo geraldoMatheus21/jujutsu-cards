@@ -1,0 +1,10 @@
+== maquinario: 20261231-222653-fila-9
+== inicio: 2027-01-01T01:27:39+0000
+== script: scripts/20261231-222653-fila-9.sh
+== sha256: 78e0969d6f623e8aaee52d0528aad7ef9e88d6de572cc4226f282caac0512027
+
+SKIP: T139 gatilho ao_quebrar_barreira — proximo
+
+== fim: 2027-01-01T01:27:39+0000
+== codigo_saida: 0
+== duracao_ms: 11
