@@ -1,0 +1,10 @@
+== maquinario: 20270101-095920-fila-15
+== inicio: 2027-01-01T12:59:59+0000
+== script: scripts/20270101-095920-fila-15.sh
+== sha256: ddefd955bad32b1b74bb94a6374054a4e35d2b9184926b2fb10a548dcec54cff
+
+SKIP: slot 15 — sem tarefa
+
+== fim: 2027-01-01T12:59:59+0000
+== codigo_saida: 0
+== duracao_ms: 13
