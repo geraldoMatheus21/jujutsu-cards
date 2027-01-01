@@ -284,23 +284,59 @@ const deps = useMemo(() => ({ resolverAcao }), []);
         </section>
 
                 <section style={{ display: abaAtiva === 'arena' ? 'block' : 'none' }}>
-          {partidaInicial ? (!started ? (<div style={{padding:16,border:'1px solid #333',borderRadius:8,marginBottom:8}}><h3>Escolha os feiticeiros e o deck</h3><label style={{display:'inline-block',marginRight:12}}>Jogador 1 <select value={fichaP1Id} onChange={(e)=>setFichaP1Id(e.target.value)}>{fichas.map(f=><option key={f.id} value={f.id}>{f.name}</option>)}</select></label><label style={{display:'inline-block',marginRight:12}}>CPU <select value={fichaP2Id} onChange={(e)=>setFichaP2Id(e.target.value)}>{fichas.filter(f=>f.id!==fichaP1Id).map(f=><option key={f.id} value={f.id}>{f.name}</option>)}</select></label><label style={{display:'inline-block',marginRight:12}}>Deck <select value={deckId} onChange={(e)=>setDeckId(e.target.value)}><option value="">Aleatório</option>{decksDisponiveis().map(d=><option key={d.id} value={d.id}>{d.nome}</option>)}</select></label><label style={{display:'inline-block',marginRight:12}}>Nível do jogo <select value={nivelJogo} onChange={(e)=>setNivelJogo(Number(e.target.value))}>{[1,2,3,4,5].map(n=><option key={n} value={n}>{n}</option>)}</select></label><button type="button" onClick={()=>setStarted(true)}>Começar Partida</button></div>) : (
-              <><input type="file" accept=".json" onChange={lerReplay} style={{ marginBottom: 8 }} />
-              <ArenaCombateTatico
-              partida_inicial={partidaInicial}
-              modo_inicial={modoJogo}
-              nivel_jogo={nivelJogo}
-              seeds={seeds}
-              deps={deps}
-                replay_payload={replayPayload ?? undefined}
-            /></>
-          )) : (
-            <div style={S.placeholder}>
-              <p style={S.placeholderTitulo}>Arena de Combate 1v1</p>
-              <p>Carregue pelo menos 2 fichas para abrir a arena.</p>
-            </div>
-          )}
-        </section>
+                  {!partidaInicial ? (
+                    <div style={S.placeholder}>
+                      <p style={S.placeholderTitulo}>Arena de Combate 1v1</p>
+                      <p>Carregue pelo menos 2 fichas para abrir a arena.</p>
+                    </div>
+                  ) : !started ? (
+                    <div style={{ padding: 16, border: '1px solid #333', borderRadius: 8, marginBottom: 8 }}>
+                      <h3>Escolha os feiticeiros e o deck</h3>
+                      <label style={{ display: 'inline-block', marginRight: 12 }}>
+                        Jogador 1{' '}
+                        <select value={fichaP1Id} onChange={(e) => setFichaP1Id(e.target.value)}>
+                          {fichas.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
+                        </select>
+                      </label>
+                      <label style={{ display: 'inline-block', marginRight: 12 }}>
+                        CPU{' '}
+                        <select value={fichaP2Id} onChange={(e) => setFichaP2Id(e.target.value)}>
+                          {fichas.filter((f) => f.id !== fichaP1Id).map((f) => (
+                            <option key={f.id} value={f.id}>{f.name}</option>
+                          ))}
+                        </select>
+                      </label>
+                      <label style={{ display: 'inline-block', marginRight: 12 }}>
+                        Deck{' '}
+                        <select value={deckId} onChange={(e) => setDeckId(e.target.value)}>
+                          <option value="">Aleatório</option>
+                          {decksDisponiveis().map((d) => (
+                            <option key={d.id} value={d.id}>{d.nome}</option>
+                          ))}
+                        </select>
+                      </label>
+                      <label style={{ display: 'inline-block', marginRight: 12 }}>
+                        Nível do jogo{' '}
+                        <select value={nivelJogo} onChange={(e) => setNivelJogo(Number(e.target.value))}>
+                          {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}
+                        </select>
+                      </label>
+                      <button type="button" onClick={() => setStarted(true)}>Começar Partida</button>
+                    </div>
+                  ) : (
+                    <>
+                      <input type="file" accept=".json" onChange={lerReplay} style={{ marginBottom: 8 }} />
+                      <ArenaCombateTatico
+                        partida_inicial={partidaInicial}
+                        modo_inicial={modoJogo}
+                        nivel_jogo={nivelJogo}
+                        seeds={seeds}
+                        deps={deps}
+                        replay_payload={replayPayload ?? undefined}
+                      />
+                    </>
+                  )}
+                </section>
       </main>
     </div>
   );
