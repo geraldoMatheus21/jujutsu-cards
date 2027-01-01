@@ -1,0 +1,10 @@
+== maquinario: 20261231-220056-fila-3
+== inicio: 2027-01-01T01:01:53+0000
+== script: scripts/20261231-220056-fila-3.sh
+== sha256: 028dda3286ff65f3d3ee9eb7691e7d464878c633c822f38dbd141eb36af636c0
+
+SKIP: T134 toggle Hex/Regua — para depois (precisa ver o JSX atual da Arena)
+
+== fim: 2027-01-01T01:01:53+0000
+== codigo_saida: 0
+== duracao_ms: 10
