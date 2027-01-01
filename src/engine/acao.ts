@@ -336,6 +336,8 @@ function acaoArteMarcial(
     return { ok: false, motivo: `tecnica_nao_encontrada (${carta.id})`, partida, logs };
   }
 
+  const sp = specSkill(tecnica.id);
+
   if (!emAlcance(tecnica.alcance, partida.distancia ?? 1)) {
     return { ok: false, motivo: `fora_de_alcance (${tecnica.alcance}, distância=${partida.distancia ?? 1})`, partida, logs };
   }
@@ -389,7 +391,7 @@ function acaoArteMarcial(
     jogadores: { ...partida.jogadores, [id_atacante]: atacante_pos },
   };
 
-  if (!acertou) {
+  if (!acertou && !sp?.critico_garantido) {
     return {
       ok: true,
       partida: {
@@ -400,7 +402,7 @@ function acaoArteMarcial(
     };
   }
 
-  const dano_bruto = getDanoTecnica(atacante_pos, tecnica.modificador_dano, nivel);
+  const dano_bruto = getDanoTecnica(atacante_pos, tecnica.modificador_dano, nivel) * (sp?.crit_mult ?? 1);
   partida_pos = aplicarDanoNoAlvo(partida_pos, id_alvo, dano_bruto, logs);
 
   return {
