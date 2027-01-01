@@ -53,3 +53,9 @@ export function emAlcanceHex(a: Hex, b: Hex, alcance: string): boolean {
   if (alcance === 'longa') return d <= 12;
   return false;
 }
+
+export function hexOcupavel(h: Hex, ocupados: Set<string>): boolean { return !ocupados.has(hexKey(h)); }
+export function primeiroLivre(livre: Hex[], ocupados: Set<string>): Hex | null { return livre.find((h) => hexOcupavel(h, ocupados)) ?? null; }
+export function bonusFlanco(alvo: Hex, atacantes: Hex[]): number { const adj = atacantes.filter((a) => hexDistance(a, alvo) === 1).length; return adj >= 2 ? 1 : 0; }
+export type TerrenoHex = 'normal' | 'cobertura' | 'risco';
+export function modificadorTerreno(t: TerrenoHex): number { return t === 'cobertura' ? -0.2 : t === 'risco' ? 0.2 : 0; }
