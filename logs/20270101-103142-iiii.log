@@ -1,0 +1,10 @@
+== maquinario: 20270101-103142-iiii
+== inicio: 2027-01-01T13:34:33+0000
+== script: scripts/20270101-103142-iiii.sh
+== sha256: 2f228f8495425591ec88e190ad68e4a57786f7c6d19f2dd987d52017b16fd93f
+
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/turno.ts
+
+== fim: 2027-01-01T13:34:33+0000
+== codigo_saida: 0
+== duracao_ms: 26

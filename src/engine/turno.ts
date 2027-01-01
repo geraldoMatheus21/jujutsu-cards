@@ -172,6 +172,13 @@ export function processarFaseInicio(partida: PartidaEstado): PartidaEstado {
     });
   }
 
+  // --- 4b. Regeneracao passiva de EA ---
+  const _regenEA = Math.max(1, Math.round(novo_jogador.ea_max * 0.05));
+  if (novo_jogador.ea_atual < novo_jogador.ea_max) {
+    novo_jogador = { ...novo_jogador, ea_atual: Math.min(novo_jogador.ea_max, novo_jogador.ea_atual + _regenEA) };
+    logs.push({ turno: partida.turno_atual, fase: 'inicio', tipo: 'ea_ganho', mensagem: `Regeneração de EA: +${_regenEA}`, autor: jogador_id, payload: { ganho: _regenEA } });
+  }
+
   // --- 5. Montar estado final ---
   let nova_partida: PartidaEstado = {
     ...partida,
