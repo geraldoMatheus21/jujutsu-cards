@@ -1,0 +1,10 @@
+== maquinario: 20261231-210434-fila-19
+== inicio: 2027-01-01T00:05:43+0000
+== script: scripts/20261231-210434-fila-19.sh
+== sha256: 5ca0781a32d8735256824fd6acbe0a4c195bc5607d67773095aaa10c4e93485c
+
+SKIP: T136 guard de CPU no hex — proximo
+
+== fim: 2027-01-01T00:05:43+0000
+== codigo_saida: 0
+== duracao_ms: 15
