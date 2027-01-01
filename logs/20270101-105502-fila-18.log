@@ -1,0 +1,10 @@
+== maquinario: 20270101-105502-fila-18
+== inicio: 2027-01-01T13:55:47+0000
+== script: scripts/20270101-105502-fila-18.sh
+== sha256: ad85935d454e45b57663e6356125473b4f61ee9b3355b813f72c34fc641eec5c
+
+SKIP: T132 destaque de alcance — destaque ja existe, falta ligar
+
+== fim: 2027-01-01T13:55:47+0000
+== codigo_saida: 0
+== duracao_ms: 17
