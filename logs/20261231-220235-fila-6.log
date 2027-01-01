@@ -1,0 +1,21 @@
+== maquinario: 20261231-220235-fila-6
+== inicio: 2027-01-01T01:03:12+0000
+== script: scripts/20261231-220235-fila-6.sh
+== sha256: b6a55bca317d3fe1c8f11202ecf36bb76f0f0bd84ba21dc1260a5b4167050fea
+
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at #resolve (node:internal/modules/esm/loader:687:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+
+
+
+== fim: 2027-01-01T01:03:16+0000
+== codigo_saida: 1
+== duracao_ms: 4175
