@@ -1,0 +1,10 @@
+== maquinario: 20261231-223059-fila-18
+== inicio: 2027-01-01T01:31:57+0000
+== script: scripts/20261231-223059-fila-18.sh
+== sha256: 4525d6d33e3593461f0fdfa876393af42a3fc295d7f1b5d5adc274044d5f5b41
+
+SKIP: T130 TabuleiroHex (versao base ja criada) — ok
+
+== fim: 2027-01-01T01:31:57+0000
+== codigo_saida: 0
+== duracao_ms: 922
