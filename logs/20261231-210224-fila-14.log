@@ -1,0 +1,10 @@
+== maquinario: 20261231-210224-fila-14
+== inicio: 2027-01-01T00:03:03+0000
+== script: scripts/20261231-210224-fila-14.sh
+== sha256: 4772cada9081967a1f34528a9ce1a2b7678d27230423a8b7ad96b5d89ae8a18a
+
+SKIP: T131 pan/zoom do TabuleiroHex — proximo
+
+== fim: 2027-01-01T00:03:03+0000
+== codigo_saida: 0
+== duracao_ms: 10
