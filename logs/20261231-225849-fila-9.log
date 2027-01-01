@@ -1,0 +1,10 @@
+== maquinario: 20261231-225849-fila-9
+== inicio: 2027-01-01T01:59:27+0000
+== script: scripts/20261231-225849-fila-9.sh
+== sha256: 92192dee1205e6f1ae7d5ef7e8f3e5778b70770d564ced7e0130fcf26340dc7b
+
+SKIP: T143 custo de condicao — precisa turno.ts
+
+== fim: 2027-01-01T01:59:27+0000
+== codigo_saida: 0
+== duracao_ms: 13
