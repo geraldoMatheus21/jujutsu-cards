@@ -36,6 +36,7 @@ import type {
 } from '../types/game';
 import { mitigarComSwitch } from './mitigacao';
 import { modificadoresAgregados, estadoCondicaoVazio } from './condicao';
+import { specSkill } from './skillsEspeciais';
 import { emAlcance } from './posicionamento';
 import { criarBarreira, grauParaNivel } from './barreiraEncomendada';
 import { aplicarTorcer } from './torcer';

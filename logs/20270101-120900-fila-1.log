@@ -1,0 +1,10 @@
+== maquinario: 20270101-120900-fila-1
+== inicio: 2027-01-01T15:09:40+0000
+== script: scripts/20270101-120900-fila-1.sh
+== sha256: d0c0b72b4178ec5cae6676818f457fa9cdfa6bb47ec21ef3b28ae2c8243c1634
+
+OK: /home/runner/work/jujutsu-cards/jujutsu-cards/src/engine/acao.ts
+
+== fim: 2027-01-01T15:09:40+0000
+== codigo_saida: 0
+== duracao_ms: 26
