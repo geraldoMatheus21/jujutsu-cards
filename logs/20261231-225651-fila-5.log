@@ -1,0 +1,12 @@
+== maquinario: 20261231-225651-fila-5
+== inicio: 2027-01-01T01:57:48+0000
+== script: scripts/20261231-225651-fila-5.sh
+== sha256: f27e6c374eea5e9ffa122b58315a45292fe925f213401ab0160f2e805a0909ce
+
+src/App.tsx:16:import { getTodasFichas, validarTudo, getShikigamisSeed } from './data/loader';
+src/App.tsx:156:    const { ok, erros } = validarTudo();
+src/data/loader.ts:301:export function validarTudo(): { ok: boolean; erros: string[] } {
+
+== fim: 2027-01-01T01:57:48+0000
+== codigo_saida: 0
+== duracao_ms: 12
