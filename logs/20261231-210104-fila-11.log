@@ -1,0 +1,10 @@
+== maquinario: 20261231-210104-fila-11
+== inicio: 2027-01-01T00:01:39+0000
+== script: scripts/20261231-210104-fila-11.sh
+== sha256: fbce9b9228b448d669cf2b5706ea4554c1cd6dbb93869bbcbd8983f432ef46a2
+
+SKIP: T127 ocupacao shikigami em hex — precisa ler shikigami.ts (proximo)
+
+== fim: 2027-01-01T00:01:39+0000
+== codigo_saida: 0
+== duracao_ms: 13
