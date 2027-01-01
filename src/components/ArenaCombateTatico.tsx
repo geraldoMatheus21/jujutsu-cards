@@ -27,7 +27,7 @@ const np=(p:PartidaTatica):PartidaTatica=>({...p,shikigami:p.shikigami??estadoSh
 export function ArenaCombateTatico({partida_inicial,seeds,deps,modo_inicial='1v1',replay_payload,reacao_pendente: reacao_pendente_prop = null,cartas_reacao_defensor=[],onReacaoDecidida,rng=Math.random,titulo='Arena Tática'}:ArenaCombateTaticoProps):React.ReactElement{
 const[partida,setPartida]=useState<PartidaTatica>(()=>np(partida_inicial));
 const[modo,setModo]=useState<ModoJogo>(modo_inicial);
-const[mapaHex,setMapaHex]=useState(false);
+const[mapaHex,setMapaHex]=useState(true);
 const[acoes,setAcoes]=useState<AcaoRegistrada[]>([]);
 const[agiu,setAgiu]=useState(false);
 const[fimFechado,setFimFechado]=useState(false);
