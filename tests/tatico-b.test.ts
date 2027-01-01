@@ -1,14 +1,14 @@
 import{describe,it,expect}from'vitest';
-import{SKILLS_GOJO,specGojo,idsSkillsGojo}from'../skillsEspeciaisGojo';
-import{SKILLS_NANAMI,specNanami}from'../skillsEspeciaisNanami';
-import{SKILLS_MEGUMI,SKILLS_NOBARA,specMegumi,specNobara}from'../skillsEspeciaisMegumiNobara';
-import{specSkill,dispatcherInfo,personagemDeSkill,ehSkillEspecial,idsSkillsEspeciais}from'../skillsEspeciais';
-import{estadoCondicaoVazio,ativar,aplicarInicioTurno,aplicarFimTurno,modificadoresAgregados,normalizarCartaCondicao,type CartaCondicao,type ContextoCondicao}from'../condicao';
-import{decidirAcaoBot,SWITCH_LIMIAR_EA_PCT}from'../botIa';
-import{executarTurnoBotComFallback,falhaRecuperavel,proximaTentativaFallback,MAX_TENTATIVAS,type BotExecDeps}from'../botIaFallbacks';
-import type{PartidaEstado,JogadorEstado,ResultadoAcao,LogEntry}from'../../types/game';
-import type{PartidaTatica}from'../integradorTatico';
-import type{ShikigamiSeed}from'../shikigami';
+import{SKILLS_GOJO,specGojo,idsSkillsGojo}from'../src/engine/skillsEspeciaisGojo';
+import{SKILLS_NANAMI,specNanami}from'../src/engine/skillsEspeciaisNanami';
+import{SKILLS_MEGUMI,SKILLS_NOBARA,specMegumi,specNobara}from'../src/engine/skillsEspeciaisMegumiNobara';
+import{specSkill,dispatcherInfo,personagemDeSkill,ehSkillEspecial,idsSkillsEspeciais}from'../src/engine/skillsEspeciais';
+import{estadoCondicaoVazio,ativar,aplicarInicioTurno,aplicarFimTurno,modificadoresAgregados,normalizarCartaCondicao,type CartaCondicao,type ContextoCondicao}from'../src/engine/condicao';
+import{decidirAcaoBot,SWITCH_LIMIAR_EA_PCT}from'../src/engine/botIa';
+import{executarTurnoBotComFallback,falhaRecuperavel,proximaTentativaFallback,MAX_TENTATIVAS,type BotExecDeps}from'../src/engine/botIaFallbacks';
+import type{PartidaEstado,JogadorEstado,ResultadoAcao,LogEntry}from'../src/types/game';
+import type{PartidaTatica}from'../src/engine/integradorTatico';
+import type{ShikigamiSeed}from'../src/engine/shikigami';
 function mJ(o:Partial<JogadorEstado>={}):JogadorEstado{return{id_jogador:'p1',ficha:{id:'yuji-t',name:'Y',schema_slots:{'1_grau':'1º Grau'as any,'2_categoria_taxonomica':['feiticeiro'],'3_pv_base':30,'4_ea_base':15,'5_def_base':3,'6_atk_base':5,'7_manipulacao_ea':'media','8_vocacao':['Artes Marciais'],'9_inventario':{weapon_slots:1,equipped_weapon:null,deck_capacity:'media',pending_tasks:[]},'10_removido':null,'11_estado_ea_switch':{ui_control:'toggle',default_state:'off'as any,targets:[]},'12_nivel_luta':'1º Grau'},nivel_barreira:2,skills:[],pacto_vinculativo_usado:false,pacto_vinculativo_ativo:false},pv_atual:30,pv_max:30,ea_atual:15,ea_max:15,estado_foguinho:'off'as any,stats_efetivos:{pv_base:30,ea_base:15,def_base:3,atk_base:5},mugen_ativo:false,custo_ea_mult:1,pregos_cravados:[],status_torcer:null,barreira:null,status_ativos:[],cartas_mao:[],pilha_compra:[],pilha_descarte:[],pacto_usado:false,pacto_ativo:false,pacto_permanente:false,...o}}
 function mP(o1:Partial<JogadorEstado>={},o2:Partial<JogadorEstado>={},d=1):PartidaTatica{return{id_partida:'t1',turno_atual:1,fase_atual:'acao',jogador_ativo:'p1',oponente:'p2',jogadores:{p1:mJ({id_jogador:'p1',...o1}),p2:mJ({id_jogador:'p2',...o2})},status_globais:[],log_combate:[],vencedor:null,encerrada:false,distancia:d}as PartidaTatica}
 const S:ShikigamiSeed={id:'sh-sapo',nome:'Sapo',subtipo:'dez_sombras',descricao:'S',pv_token:18,def_token:3,dano_base:3,custo_invocacao_ea:2,custo_manutencao_ea_turno:1,penalidade_destruicao:{tipo:'perda_ea',perda_ea:5,trava_turnos:0}};

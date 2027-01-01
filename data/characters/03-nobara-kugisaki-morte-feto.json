@@ -5,10 +5,10 @@
   "schema_slots": {
     "1_grau": "2º Grau",
     "2_categoria_taxonomica": ["Feiticeiro"],
-    "3_pv_base": 28,
-    "4_ea_base": 55,
-    "5_def_base": 4,
-    "6_atk_base": 6,
+    "3_pv_base": 34,
+    "4_ea_base": 72,
+    "5_def_base": 5,
+    "6_atk_base": 8,
     "7_manipulacao_ea": "2º Grau",
     "8_vocacao": ["Feitiço"],
     "9_inventario": {
@@ -31,19 +31,19 @@
       "id": "atirar-prego",
       "nome": "Atirar Prego",
       "descricao": "Disparo com ou sem EA; pregos sem EA não podem ativar o Grampo.",
-      "efeito": { "marca_prego": true, "permite_ea": true, "com_ea_hab_grampo": true }
+      "efeito": { "marca_prego": true, "permite_ea": true, "com_ea_hab_grampo": true, "dano_extra_ea": 3, "alcance": "curta" }
     },
     {
       "id": "grampo",
       "nome": "Grampo (Hairpin)",
       "descricao": "Detona os pregos marcados com EA cravados no alvo. Bloqueado se o prego não tem EA.",
-      "efeito": { "requer_prego_com_ea": true, "detona_marcas": true }
+      "efeito": { "requer_prego_com_ea": true, "detona_marcas": true, "dano_multiplicador": 2 }
     },
     {
       "id": "boneco-de-palha",
       "nome": "Boneco de Palha (Ressonância)",
       "descricao": "Dano remoto ao acertar/marcar um prego no inimigo; curta, média e longa distância.",
-      "efeito": { "alcances": ["curta", "media", "longa"], "requer_marca_prego": true }
+      "efeito": { "alcances": ["curta", "media", "longa"], "requer_marca_prego": true, "dano_multiplicador": 1.5 }
     }
   ],
   "pacto_vinculativo_usado": false,

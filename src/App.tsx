@@ -7,9 +7,10 @@
  */
 
 import { useEffect, useMemo, useState } from 'react';
-import type { CSSProperties, ComponentProps } from 'react';
+import type { CSSProperties, ComponentProps, ChangeEvent } from 'react';
 import CardPersonagem from './components/CardPersonagem';
 import TabelaProbabilidade from './components/TabelaProbabilidade';
+import CatalogoCompleto from './components/CatalogoCompleto';
 import { ArenaCombateTatico } from './components/ArenaCombateTatico';
 import { inicializarPartida } from './engine/partida';
 import { resolverAcao } from './engine/acao';
@@ -19,11 +20,12 @@ import { validarReplay, type ReplayPayload } from './engine/replayExport';
 import type { ShikigamiSeed } from './engine/shikigami';
 import type { PersonagemBase } from './types/game';
 
-type Aba = 'ficha' | 'tabela' | 'arena';
+type Aba = 'ficha' | 'tabela' | 'catalogo' | 'arena';
 
 const ABAS: ReadonlyArray<{ id: Aba; label: string }> = [
   { id: 'ficha', label: 'Ficha & Card' },
   { id: 'tabela', label: 'Tabela & Probabilidade' },
+  { id: 'catalogo', label: 'Catálogo Completo' },
   { id: 'arena', label: 'Arena / Mesa de Teste' },
 ];
 
@@ -136,17 +138,49 @@ const S: Record<string, CSSProperties> = {
 
 export default function App() {
   const [abaAtiva, setAbaAtiva] = useState<Aba>('ficha');
-  const [fichaId, setFichaId] = useState<string>('');
+  const [cargaInicial] = useState(() => {
+    const erros: string[] = [];
+    const validacao = validarTudo();
+    if (!validacao.ok) erros.push(...validacao.erros);
+    try {
+      const todas = getTodasFichas();
+      return { fichas: todas, erros };
+    } catch (error) {
+      erros.push(error instanceof Error ? error.message : String(error));
+      return { fichas: [] as PersonagemBase[], erros };
+    }
+  });
+  const fichas = cargaInicial.fichas;
+  const bootErrosCarregamento = cargaInicial.erros;
+  const [fichaId, setFichaId] = useState<string>(() => cargaInicial.fichas[0]?.id ?? '');
   const [bootErros, setBootErros] = useState<string[]>([]);
-  const [fichas, setFichas] = useState<PersonagemBase[]>([]);
   const [replayPayload, setReplayPayload] = useState<ReplayPayload | null>(null);
   const [started, setStarted] = useState(false);
   const [modoJogo] = useState<'cpu'>('cpu');
   const [nivelJogo, setNivelJogo] = useState('2º Grau');
-  const [fichaP1Id, setFichaP1Id] = useState('');
-  const [fichaP2Id, setFichaP2Id] = useState('');
+  const [fichaP1Id, setFichaP1Id] = useState(() => cargaInicial.fichas[0]?.id ?? '');
+  const [fichaP2Id, setFichaP2Id] = useState(
+    () => cargaInicial.fichas.find((f) => f.id !== cargaInicial.fichas[0]?.id)?.id ?? cargaInicial.fichas[0]?.id ?? ''
+  );
   const [ferramentaP1Id, setFerramentaP1Id] = useState('');
-  const lerReplay = (e: any) => { const f = e.target.files?.[0]; if (!f) return; f.text().then((t: string) => { try { const o = JSON.parse(t); const v: any = validarReplay(o); if (!v.ok) { setBootErros((p) => [...p, 'replay: ' + (v.erros || []).join(', ')]); return; } setReplayPayload(o as ReplayPayload); } catch { setBootErros((p) => [...p, 'replay: json invalido']); } }); };
+  const errosExibidos = [...bootErrosCarregamento, ...bootErros];
+  const lerReplay = (e: ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    f.text().then((t: string) => {
+      try {
+        const o: unknown = JSON.parse(t);
+        const v = validarReplay(o);
+        if (!v.ok) {
+          setBootErros((p) => [...p, 'replay: ' + v.erros.join(', ')]);
+          return;
+        }
+        setReplayPayload(o as ReplayPayload);
+      } catch {
+        setBootErros((p) => [...p, 'replay: json invalido']);
+      }
+    });
+  };
   const partidaInicial = useMemo(
     () => (fichas.length >= 2 ? (() => {
       const deckTodas = sortearDeck();
@@ -165,31 +199,10 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const { ok, erros } = validarTudo();
-    if (!ok) {
-      console.warn('[loader] erros de integridade:', erros);
-      setBootErros(erros);
+    if (bootErrosCarregamento.length > 0) {
+      console.warn('[loader] erros de integridade:', bootErrosCarregamento);
     }
-    try {
-      const todas = getTodasFichas();
-      setFichas(todas);
-      if (todas.length > 0) {
-        setFichaId((atual) => atual || todas[0].id);
-        setFichaP1Id((atual) => atual || todas[0].id);
-        setFichaP2Id((atual) => atual || todas.find((f) => f.id !== todas[0].id)?.id || todas[0].id);
-      }
-    } catch (e) {
-      const msg = e instanceof Error ? e.message : String(e);
-      console.warn('[loader] falha ao carregar fichas:', msg);
-      setBootErros((prev) => [...prev, msg]);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (fichaP1Id && fichaP2Id === fichaP1Id) {
-      setFichaP2Id(fichas.find((f) => f.id !== fichaP1Id)?.id ?? fichaP1Id);
-    }
-  }, [fichaP1Id, fichaP2Id, fichas]);
+  }, [bootErrosCarregamento]);
 
 const deps = useMemo(() => ({ resolverAcao }), []);
 
@@ -205,13 +218,13 @@ const deps = useMemo(() => ({ resolverAcao }), []);
         </span>
       </header>
 
-      {bootErros.length > 0 && (
+      {errosExibidos.length > 0 && (
         <div style={S.bannerErro}>
-          ⚠ {bootErros.length} erro(s) de integridade no loader — ver console.{' '}
+          ⚠ {errosExibidos.length} erro(s) de integridade no loader — ver console.{' '}
           <details style={{ display: 'inline' }}>
             <summary style={{ cursor: 'pointer', display: 'inline' }}>ver</summary>
             <ul style={{ margin: '0.5rem 0 0 1.5rem', padding: 0 }}>
-              {bootErros.map((e, i) => (
+              {errosExibidos.map((e, i) => (
                 <li key={i} style={{ fontSize: '0.8rem' }}>
                   {e}
                 </li>
@@ -281,6 +294,10 @@ const deps = useMemo(() => ({ resolverAcao }), []);
           <TabelaProbabilidade />
         </section>
 
+        <section style={{ display: abaAtiva === 'catalogo' ? 'block' : 'none' }}>
+          <CatalogoCompleto />
+        </section>
+
                 <section style={{ display: abaAtiva === 'arena' ? 'block' : 'none' }}>
                   {!partidaInicial ? (
                     <div style={S.placeholder}>
@@ -292,7 +309,16 @@ const deps = useMemo(() => ({ resolverAcao }), []);
                       <h3>Escolha os feiticeiros e o deck</h3>
                       <label style={{ display: 'inline-block', marginRight: 12 }}>
                         Jogador 1{' '}
-                        <select value={fichaP1Id} onChange={(e) => setFichaP1Id(e.target.value)}>
+                        <select
+                          value={fichaP1Id}
+                          onChange={(e) => {
+                            const id = e.target.value;
+                            setFichaP1Id(id);
+                            if (id === fichaP2Id) {
+                              setFichaP2Id(fichas.find((f) => f.id !== id)?.id ?? id);
+                            }
+                          }}
+                        >
                           {fichas.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
                         </select>
                       </label>

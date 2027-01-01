@@ -17,12 +17,12 @@ import {
   mitigarComSwitch,
   multiplicadorSwitch,
   defAtual,
-} from '../mitigacao';
+} from '../src/engine/mitigacao';
 import {
   aplicarSwitch,
   toggleSwitch,
   type Personagem as PersonagemSwitch,
-} from '../switchEa';
+} from '../src/engine/switchEa';
 import {
   aplicarTorcer,
   avancarRodada,
@@ -31,7 +31,7 @@ import {
   podeCurarComReversao,
   alvoPodeAtacar,
   alvoEstaMorto,
-} from '../torcer';
+} from '../src/engine/torcer';
 import {
   criarEstadoAlvo,
   atirarPrego,
@@ -39,14 +39,14 @@ import {
   bonecoDePalha,
   podeUsarGrampo,
   podeUsarBoneco,
-} from '../prego';
+} from '../src/engine/prego';
 import {
   embaralhar,
   criarDeck,
   sacarTopo,
   distribuirTurno,
   type Carta,
-} from '../deck';
+} from '../src/engine/deck';
 import {
   elegivel,
   podeAtivar,
@@ -55,7 +55,7 @@ import {
   podeDesativar,
   buffsPacto,
   type PersonagemPacto,
-} from '../pactoVinculativo';
+} from '../src/engine/pactoVinculativo';
 import {
   criarBarreira,
   aplicarDano,
@@ -64,7 +64,7 @@ import {
   grauParaNivel,
   eficaciaMult,
   type PersonagemBarreira,
-} from '../barreiraEncomendada';
+} from '../src/engine/barreiraEncomendada';
 
 // ============================================================
 // Fixtures

@@ -2,8 +2,8 @@ import React from'react';
 export const CORES_PV={dano:'#d32f2f',cura:'#388e3c'}as const;
 export const CORES_EA={gasto:'#4527a0',ganho:'#00bcd4'}as const;
 export type NivelBarreira=0|1|2|3|4;
-export const CORES_BARREIRA:Record<NivelBarreira,string>={0:'transparent',1:'#4fc3f7',2:'#10b981',3:'#ffb300',4:'#ad1457'};
-export const NOMES_BARREIRA:Record<NivelBarreira,string>={0:'Sem barreira',1:'Azul-claro',2:'Esmeralda',3:'Âmbar',4:'Carmesim'};
+export const CORES_BARREIRA:Record<NivelBarreira,string>={0:'transparent',1:'#9ca3af',2:'#9ca3af',3:'#9ca3af',4:'#9ca3af'};
+export const NOMES_BARREIRA:Record<NivelBarreira,string>={0:'Sem barreira',1:'Cinza',2:'Cinza',3:'Cinza',4:'Cinza'};
 export type TipoDelta='pv_dano'|'pv_cura'|'ea_gasto'|'ea_ganho';
 export interface FeedbackDelta{id:string;tipo:TipoDelta;valor:number}
 export interface BadgeDeltaProps{tipo:TipoDelta;valor:number;rotulo?:string;destaque?:boolean}

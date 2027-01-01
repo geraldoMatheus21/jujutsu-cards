@@ -85,11 +85,28 @@ function cartaAtacavel(jogador: JogadorEstado, oponente: IdJogador, distancia: n
 
 function dMeg(p: PartidaTatica, b: JogadorEstado, oi: IdJogador, dist: number, seeds: Record<string, ShikigamiSeed>): BotDecisao {
   const tokens = p.shikigami?.tokens ?? [];
-  if (tokens.some((t) => t.invocador === b.id_jogador)) return basico(b, oi, dist);
+  const meus = tokens.filter((t) => t.invocador === b.id_jogador);
+  if (meus.length > 0) {
+    const token = meus[0];
+    if ((token.comando_disponivel_em_turno ?? 0) > p.turno_atual) {
+      return basico(b, oi, dist);
+    }
+    const comando = token.id === 'sh-cao-divino'
+      ? 'atacar'
+      : token.id === 'sh-nue'
+        ? 'choque'
+        : token.id === 'sh-orochi'
+          ? 'morder'
+          : 'atacar';
+    return {
+      intencao: { tipo: 'tecnica', alvo_id: oi, parametros: { shikigami_id: token.id, comando } },
+      motivo: `${token.nome}: ${comando}`,
+    };
+  }
   const seedsOrdenadas = Object.values(seeds).sort((a, c) => a.custo_invocacao_ea - c.custo_invocacao_ea);
   for (const seed of seedsOrdenadas) {
     const custo = seed.custo_invocacao_ea * b.custo_ea_mult;
-    if (b.ea_atual >= custo) {
+    if (b.ea_atual >= custo && b.estado_foguinho === 'ON') {
       return { intencao: { tipo: 'tecnica', alvo_id: oi, parametros: { shikigami_id: seed.id } }, motivo: `invocar ${seed.nome}` };
     }
   }

@@ -24,7 +24,6 @@ import type {
 } from '../types/game';
 import rulesGlobal from '../../data/config/rules-global.json';
 import { avancarRodada } from './torcer';
-import { distribuirTurno } from './deck';
 
 // ============================================================
 // Constantes e helpers
@@ -209,56 +208,7 @@ export function processarFaseInicio(partida: PartidaEstado): PartidaEstado {
  * volta pra `pilha_compra` (não descarta aqui; descarte é em `fim`).
  */
 export function processarFaseCompra(partida: PartidaEstado): PartidaEstado {
-  if (partida.encerrada) return partida;
-
-  const jogador_id = partida.jogador_ativo;
-  const jogador = partida.jogadores[jogador_id];
-  const limite = getLimiteMao();
-  const espaco = Math.max(0, limite - jogador.cartas_mao.length);
-
-  if (espaco === 0) {
-    return logAdicionar(
-      { ...partida, fase_atual: 'compra' },
-      {
-        turno: partida.turno_atual,
-        fase: 'compra',
-        tipo: 'compra',
-        mensagem: `Mão cheia (${limite}) — nenhuma carta comprada`,
-        autor: jogador_id,
-      }
-    );
-  }
-
-  const { golpes, outros, pool_restante } = distribuirTurno(jogador.pilha_compra);
-  const todas_compradas = [...golpes, ...outros];
-  const compradas_ok = todas_compradas.slice(0, espaco);
-  const sobra = todas_compradas.slice(espaco);
-
-  const novo_jogador: JogadorEstado = {
-    ...jogador,
-    cartas_mao: [...jogador.cartas_mao, ...compradas_ok],
-    pilha_compra: [...pool_restante, ...sobra],
-  };
-
-  return logAdicionar(
-    {
-      ...partida,
-      jogadores: { ...partida.jogadores, [jogador_id]: novo_jogador },
-      fase_atual: 'compra',
-    },
-    {
-      turno: partida.turno_atual,
-      fase: 'compra',
-      tipo: 'compra',
-      mensagem: `Comprou ${compradas_ok.length} cartas (${golpes.length} golpes, ${outros.length} outros)`,
-      autor: jogador_id,
-      payload: {
-        compradas: compradas_ok.length,
-        golpes: golpes.length,
-        outros: outros.length,
-      },
-    }
-  );
+  return { ...partida, fase_atual: 'compra' };
 }
 
 // ============================================================
@@ -347,26 +297,9 @@ export function processarFaseFim(partida: PartidaEstado): PartidaEstado {
 
   const jogador_id = partida.jogador_ativo;
   const jogador = partida.jogadores[jogador_id];
-  const limite = getLimiteMao();
   const logs: LogEntry[] = [];
 
   let novo_jogador = jogador;
-  if (jogador.cartas_mao.length > limite) {
-    const excesso = jogador.cartas_mao.slice(limite);
-    novo_jogador = {
-      ...jogador,
-      cartas_mao: jogador.cartas_mao.slice(0, limite),
-      pilha_descarte: [...jogador.pilha_descarte, ...excesso],
-    };
-    logs.push({
-      turno: partida.turno_atual,
-      fase: 'fim',
-      tipo: 'fim_turno',
-      mensagem: `Descartou ${excesso.length} cartas em excesso`,
-      autor: jogador_id,
-      payload: { descartadas: excesso.length },
-    });
-  }
 
   let nova_partida: PartidaEstado = {
     ...partida,

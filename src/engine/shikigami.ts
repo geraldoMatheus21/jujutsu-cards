@@ -69,6 +69,8 @@ export interface ShikigamiToken {
   custo_manutencao_ea_turno: number;
   /** turnos já vividos em campo (informativo) */
   turnos_em_campo: number;
+  posicao_hex?: { q: number; r: number };
+  comando_disponivel_em_turno?: number;
 }
 
 /**

@@ -3,8 +3,8 @@ import type{JogadorEstado,IdJogador}from'../types/game';
 import type{ShikigamiToken}from'../engine/shikigami';
 const temM=(j:JogadorEstado)=>(j.ficha.schema_slots['8_vocacao']??[]).includes('Mestre de Shikigami');
 export const deveRenderizarPainel=(inv:JogadorEstado,ts:ShikigamiToken[]):boolean=>{if(!temM(inv))return false;return ts.some(t=>t.invocador===inv.id_jogador)};
-export interface PainelShikigamiProps{invocador:JogadorEstado;tokens:ShikigamiToken[];custo_ea_mult?:number;onAtacar?:(t:ShikigamiToken)=>void;onRecolher?:(t:ShikigamiToken)=>void;disabled?:boolean}
-export function PainelShikigami({invocador,tokens,custo_ea_mult=1,onAtacar,onRecolher,disabled=false}:PainelShikigamiProps):React.ReactElement|null{
+export interface PainelShikigamiProps{invocador:JogadorEstado;tokens:ShikigamiToken[];custo_ea_mult?:number;onAtacar?:(t:ShikigamiToken)=>void;onFarejar?:(t:ShikigamiToken)=>void;onChoque?:(t:ShikigamiToken)=>void;onMorder?:(t:ShikigamiToken)=>void;onRecolher?:(t:ShikigamiToken)=>void;disabled?:boolean}
+export function PainelShikigami({invocador,tokens,custo_ea_mult=1,onAtacar,onFarejar,onChoque,onMorder,onRecolher,disabled=false}:PainelShikigamiProps):React.ReactElement|null{
 const meus=tokens.filter(t=>t.invocador===(invocador.id_jogador as IdJogador));
 if(!temM(invocador)||meus.length===0)return null;
 const box:React.CSSProperties={padding:8,border:'1px solid #555',borderRadius:6,background:'#1a1a1a',color:'#eee',fontFamily:'monospace'};
@@ -19,6 +19,9 @@ return(<div key={t.id} style={tok}>
 <div style={{fontSize:11,color:'#bbb',marginTop:4}}>Manutenção: <strong style={{color:'#ffb300'}}>{ce.toFixed(2)} EA/turno</strong>{cm&&<span style={{color:'#888',marginLeft:4}}>(base {t.custo_manutencao_ea_turno}, Mugen -{((1-custo_ea_mult)*100).toFixed(0)}%)</span>}</div>
 <div style={{marginTop:6}}>
 <button type="button" onClick={()=>onAtacar?.(t)} disabled={!pa} style={{...bb,background:pa?'#1e88e5':'#555',color:'#fff',cursor:pa?'pointer':'not-allowed',opacity:pa?1:0.5}}>Atacar</button>
+{t.id==='sh-cao-divino'&&<button type="button" onClick={()=>onFarejar?.(t)} disabled={!pa} style={{...bb,background:'#388e3c',color:'#fff',marginLeft:6}}>Farejar</button>}
+{t.id==='sh-nue'&&<button type="button" onClick={()=>onChoque?.(t)} disabled={!pa} style={{...bb,background:'#4527a0',color:'#fff',marginLeft:6}}>Choque</button>}
+{t.id==='sh-orochi'&&<button type="button" onClick={()=>onMorder?.(t)} disabled={!pa} style={{...bb,background:'#388e3c',color:'#fff',marginLeft:6}}>Morder</button>}
 <button type="button" onClick={()=>onRecolher?.(t)} disabled={!pr} style={{...bb,background:'#666',color:'#fff',marginLeft:6,opacity:pr?1:0.5,cursor:pr?'pointer':'not-allowed'}}>Recolher</button>
 </div></div>)})}
 </div>)}

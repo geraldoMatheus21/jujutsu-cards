@@ -38,8 +38,10 @@ import { mitigarComSwitch } from './mitigacao';
 import { modificadoresAgregados, estadoCondicaoVazio } from './condicao';
 import { specSkill } from './skillsEspeciais';
 import { emAlcance } from './posicionamento';
+import { hexDistance } from './hexGrid';
 import { criarBarreira, grauParaNivel } from './barreiraEncomendada';
 import { aplicarTorcer } from './torcer';
+import type { ShikigamiEstado } from './shikigami';
 import {
   atirarPrego,
   grampo,
@@ -52,6 +54,8 @@ import {
   buffsPacto,
   type PersonagemPacto,
 } from './pactoVinculativo';
+
+type PartidaComShikigami = PartidaEstado & { shikigami?: ShikigamiEstado };
 import rulesGlobal from '../../data/config/rules-global.json';
 
 // ============================================================
@@ -300,7 +304,10 @@ function acaoAtaqueBasico(
     };
   }
 
-  const dano_bruto = getAtkEfetivo(atacante) * multDanoNivel(nivel);
+  const dano_bruto =
+    atacante.ficha.id.toLowerCase().includes('megumi')
+      ? getAtkEfetivo(atacante) * multDanoNivel(nivel) * 0.7
+      : getAtkEfetivo(atacante) * multDanoNivel(nivel);
   const partida_pos = aplicarDanoNoAlvo(partida, id_alvo, dano_bruto, logs);
 
   return {
@@ -402,7 +409,10 @@ function acaoArteMarcial(
     };
   }
 
-  const dano_bruto = getDanoTecnica(atacante_pos, tecnica.modificador_dano, nivel) * (sp?.crit_mult ?? 1);
+  const dano_bruto =
+    getDanoTecnica(atacante_pos, tecnica.modificador_dano, nivel)
+      * (sp?.crit_mult ?? 1)
+      * (atacante.ficha.id.toLowerCase().includes('megumi') && tecnica.alcance === 'corpo-a-corpo' ? 0.7 : 1);
   partida_pos = aplicarDanoNoAlvo(partida_pos, id_alvo, dano_bruto, logs);
 
   return {
@@ -419,13 +429,52 @@ function acaoAtirarPrego(
   partida: PartidaEstado,
   id_atacante: IdJogador,
   id_alvo: IdJogador,
-  intencao: IntencaoAcao
+  intencao: IntencaoAcao,
+  rng: () => number = Math.random
 ): ResultadoAcao {
   const atacante = partida.jogadores[id_atacante];
   const alvo = partida.jogadores[id_alvo];
   const logs: LogEntry[] = [];
 
   const com_ea = Boolean(intencao.parametros?.com_ea);
+  if (com_ea && atacante.estado_foguinho !== 'ON') {
+    return { ok: false, motivo: 'energia_amaldicoada_desligada', partida, logs };
+  }
+  const alcance = intencao.parametros?.alcance ?? 'casas';
+  const shikigamiId = typeof intencao.parametros?.shikigami_id === 'string' ? intencao.parametros.shikigami_id : null;
+  const distanciaReal = shikigamiId
+    ? hexDistance((partida as any).posicao_hex?.[id_atacante] ?? { q: 0, r: 0 }, (partida as any).shikigami?.tokens?.find((t: { id: string }) => t.id === shikigamiId)?.posicao_hex ?? { q: 0, r: 0 })
+    : (partida as any).distancia ?? 1;
+  if (alcance !== 'casas' || distanciaReal > 3) {
+    return { ok: false, motivo: 'pregos_apenas_a_3_casas_ou_menos', partida, logs };
+  }
+  const acerto = Math.floor(rng() * 20) + 1;
+  if (acerto < 10) {
+    log(partida, logs, { tipo: 'prego', mensagem: `Prego errou (dado=${acerto}).`, autor: id_atacante, alvo: id_alvo });
+    return { ok: false, motivo: 'prego_errou', partida: { ...partida, log_combate: [...partida.log_combate, ...logs] }, logs };
+  }
+  if (shikigamiId) {
+    const token = (partida as any).shikigami?.tokens?.find((t: { id: string }) => t.id === shikigamiId);
+    if (!token) return { ok: false, motivo: 'shikigami_nao_encontrado', partida, logs };
+    const dano = atacante.stats_efetivos.atk_base;
+    const mestreId = token.invocador as IdJogador;
+    const mestre = partida.jogadores[mestreId];
+    const mestrePos = { ...mestre, pv_atual: Math.max(0, mestre.pv_atual - dano) };
+    const tokenPos = { ...token, pv_atual: Math.max(0, token.pv_atual - dano) };
+    const partidaAtual = partida as PartidaComShikigami;
+    const tokens = (partidaAtual.shikigami?.tokens ?? []).map((t) => t.id === shikigamiId ? tokenPos : t);
+    log(partida, logs, { tipo: 'prego', mensagem: `Prego atingiu ${token.nome}; ${mestre.ficha.name} recebeu ${dano} de dano indireto.`, autor: id_atacante, alvo: mestreId, payload: { shikigami_id: shikigamiId, dano } });
+    return {
+      ok: true,
+      partida: {
+        ...partida,
+        jogadores: { ...partida.jogadores, [mestreId]: mestrePos },
+        log_combate: [...partida.log_combate, ...logs],
+        ...(partidaAtual.shikigami ? { shikigami: { ...partidaAtual.shikigami, tokens } } : {}),
+      } as PartidaEstado,
+      logs,
+    };
+  }
 
   log(partida, logs, {
     tipo: 'acao',
@@ -512,7 +561,7 @@ function acaoGrampo(
   });
 
   const dano_bruto =
-    atacante.stats_efetivos.atk_base * res.pregos_detonados;
+    atacante.stats_efetivos.atk_base * res.pregos_detonados * 2;
 
   let partida_pos: PartidaEstado = {
     ...partida,
@@ -537,7 +586,8 @@ function acaoBonecoDePalha(
   partida: PartidaEstado,
   id_atacante: IdJogador,
   id_alvo: IdJogador,
-  intencao: IntencaoAcao
+  intencao: IntencaoAcao,
+  rng: () => number = Math.random
 ): ResultadoAcao {
   const atacante = partida.jogadores[id_atacante];
   const alvo = partida.jogadores[id_alvo];
@@ -599,8 +649,55 @@ function acaoBonecoDePalha(
     payload: { pregos_marcados: res.pregos_marcados, alcance: res.alcance },
   });
 
-  const dano_bruto = atacante.stats_efetivos.atk_base * DANO_BONECO_PCT;
-  const partida_pos = aplicarDanoNoAlvo(partida, id_alvo, dano_bruto, logs);
+  const acertou = Math.floor(rng() * 20) + 1 >= 10;
+  if (!acertou) {
+    log(partida, logs, { tipo: 'prego', mensagem: 'Ressonância falhou no dado.', autor: id_atacante, alvo: id_alvo });
+    return { ok: false, motivo: 'ressonancia_falhou', partida: { ...partida, log_combate: [...partida.log_combate, ...logs] }, logs };
+  }
+
+  const dano_bruto = atacante.stats_efetivos.atk_base * DANO_BONECO_PCT * 1.5 + 3;
+  const shikigamiAlvo = (partida as any).shikigami?.tokens?.find((t: { invocador: IdJogador }) => t.invocador === id_alvo);
+  let partida_pos = shikigamiAlvo
+    ? {
+        ...partida,
+        shikigami: {
+          ...(partida as any).shikigami,
+          tokens: (partida as any).shikigami.tokens.map((t: { id: string; pv_atual: number }) =>
+            t.id === shikigamiAlvo.id ? { ...t, pv_atual: Math.max(0, t.pv_atual - dano_bruto) } : t
+          ),
+        },
+        jogadores: {
+          ...partida.jogadores,
+          [id_alvo]: {
+            ...alvo,
+            pv_atual: Math.max(0, alvo.pv_atual - dano_bruto),
+          },
+        },
+      }
+    : aplicarDanoNoAlvo(partida, id_alvo, dano_bruto, logs);
+  const alvo_pos = partida_pos.jogadores[id_alvo];
+  log(partida_pos, logs, {
+    tipo: 'dano',
+    mensagem: shikigamiAlvo
+      ? `Ressonância atingiu ${shikigamiAlvo.nome} e causou ${dano_bruto} de dano direto na alma de ${alvo.ficha.name}.`
+      : `Ressonância causou ${dano_bruto} de dano direto na alma de ${alvo.ficha.name}.`,
+    autor: id_atacante,
+    alvo: id_alvo,
+    payload: { dano: dano_bruto, shikigami_id: shikigamiAlvo?.id ?? null },
+  });
+  partida_pos = {
+    ...partida_pos,
+    jogadores: {
+      ...partida_pos.jogadores,
+      [id_alvo]: {
+        ...alvo_pos,
+        status_ativos: [
+          ...alvo_pos.status_ativos,
+          { id_carta: 'ressonancia-paralisia', nome: 'Paralisado por Ressonância', conjurador: id_atacante, duracao_restante: 1, modificadores: {} },
+        ],
+      },
+    },
+  };
 
   return {
     ok: true,
@@ -693,6 +790,14 @@ function acaoUsarBarreira(
   const logs: LogEntry[] = [];
 
   const custo = CUSTO_BARREIRA_PADRAO * atacante.custo_ea_mult;
+  if (atacante.estado_foguinho !== 'ON') {
+    return {
+      ok: false,
+      motivo: 'energia_amaldicoada_desligada',
+      partida,
+      logs,
+    };
+  }
   if (atacante.ea_atual < custo) {
     return {
       ok: false,
@@ -722,7 +827,7 @@ function acaoUsarBarreira(
 
   log(partida, logs, {
     tipo: 'barreira',
-    mensagem: `${atacante.ficha.name} ergue Barreira Encomendada (HP=${nova_barreira.hp_max.toFixed(2)}, resistência=${nova_barreira.resistencia})`,
+    mensagem: `${atacante.ficha.name}: “Emerja das trevas, ilumine a escuridão, purifique aquilo que é impuro.” — Barreira Encomendada (HP=${nova_barreira.hp_max.toFixed(2)}, resistência=${nova_barreira.resistencia})`,
     autor: id_atacante,
     payload: {
       hp_max: nova_barreira.hp_max,
@@ -863,11 +968,11 @@ export function resolverAcao(
     case 'arte_marcial':
       return acaoArteMarcial(partida, id_atacante, id_alvo, intencao, rng);
     case 'atirar_prego':
-      return acaoAtirarPrego(partida, id_atacante, id_alvo, intencao);
+      return acaoAtirarPrego(partida, id_atacante, id_alvo, intencao, rng);
     case 'grampo':
       return acaoGrampo(partida, id_atacante, id_alvo);
     case 'boneco_de_palha':
-      return acaoBonecoDePalha(partida, id_atacante, id_alvo, intencao);
+      return acaoBonecoDePalha(partida, id_atacante, id_alvo, intencao, rng);
     case 'usar_torcer':
       return acaoUsarTorcer(partida, id_atacante, id_alvo);
     case 'usar_barreira':

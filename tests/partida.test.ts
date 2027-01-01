@@ -24,11 +24,11 @@ import {
   verificarTermino,
   partidaEncerrada,
   getVencedor,
-} from '../partida';
+} from '../src/engine/partida';
 import type {
   PersonagemBase,
   PartidaEstado,
-} from '../../types/game';
+} from '../src/types/game';
 
 // ============================================================
 // Fixtures
