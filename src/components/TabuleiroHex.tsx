@@ -1,5 +1,5 @@
 import React from 'react';
-import { hexToPixel, hexRing, hexKey, hexDistance, type Hex } from '../engine/hexGrid';
+import { hexToPixel, hexKey, hexDistance, type Hex } from '../engine/hexGrid';
 
 export interface TabuleiroHexProps {
   raio?: number; size?: number; p1?: Hex; p2?: Hex; nomeP1?: string; nomeP2?: string;
@@ -13,8 +13,15 @@ function pontos(size: number): string {
 }
 
 export function TabuleiroHex({ raio = 5, size = 30, p1, p2, nomeP1 = 'P1', nomeP2 = 'P2', destaque = [], alcance = 0, onHex }: TabuleiroHexProps): React.ReactElement {
-  const cells = hexRing({ q: 0, r: 0 }, raio);
+  const cells: Hex[] = [];
+  for (let q = -raio; q <= raio; q++) {
+    for (let r = -raio; r <= raio; r++) {
+      if (hexDistance({ q: 0, r: 0 }, { q, r }) <= raio) cells.push({ q, r });
+    }
+  }
   const pts = pontos(size - 1);
+  const limite = size * Math.sqrt(3) * (raio + 0.5);
+  const altura = size * 1.5 * (raio + 0.5);
   const taso = (h: Hex, key: string, nome: string, cor: string) => {
     const { x, y } = hexToPixel(h, size);
     return (<g key={key}>
@@ -23,10 +30,10 @@ export function TabuleiroHex({ raio = 5, size = 30, p1, p2, nomeP1 = 'P1', nomeP
       <text x={x} y={y + 32} textAnchor="middle" fontSize={10} fill="#eee">{nome}</text>
     </g>);
   };
-  return (<div style={{ overflow: 'auto', background: '#0d0d0d', borderRadius: 8 }}>
-    <svg viewBox="-420 -320 840 660" style={{ width: '100%', display: 'block' }}>
+  return (<div style={{ width: '100%', minHeight: 420, overflow: 'hidden', background: '#111827', borderRadius: 8, display: 'flex', alignItems: 'stretch', justifyContent: 'center' }}>
+    <svg viewBox={`${-limite} ${-altura} ${limite * 2} ${altura * 2}`} preserveAspectRatio="xMidYMid meet" style={{ width: '100%', height: '100%', minHeight: 420, display: 'block' }}>
       {cells.map((h) => { const { x, y } = hexToPixel(h, size); const key = hexKey(h);
-        return <polygon key={key} points={pts} transform={`translate(${x},${y})`} fill={destaque.includes(key) ? '#2e7d32' : (p1 && hexDistance(h, p1) <= alcance) || (p2 && hexDistance(h, p2) <= alcance) ? '#173a2a' : '#1b1b1b'} stroke="#3a3a3a" onClick={() => onHex?.(h)} style={{ cursor: onHex ? 'pointer' : 'default' }} />; })}
+        return <polygon key={key} points={pts} transform={`translate(${x},${y})`} fill={destaque.includes(key) ? '#2e7d32' : (p1 && hexDistance(h, p1) <= alcance) || (p2 && hexDistance(h, p2) <= alcance) ? '#173a2a' : '#1b1b1b'} stroke="#566078" strokeWidth={1.5} onClick={() => onHex?.(h)} style={{ cursor: onHex ? 'pointer' : 'default' }} />; })}
       {p1 && taso(p1, 'taso-p1', nomeP1, '#1e88e5')}
       {p2 && taso(p2, 'taso-p2', nomeP2, '#e65100')}
     </svg>
