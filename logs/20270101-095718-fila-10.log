@@ -1,0 +1,10 @@
+== maquinario: 20270101-095718-fila-10
+== inicio: 2027-01-01T12:57:58+0000
+== script: scripts/20270101-095718-fila-10.sh
+== sha256: d324c723fec7aebc23bd33a44660f0b8dc6861d178b55cecc269e8db1da75080
+
+SKIP: slot 10 — sem tarefa
+
+== fim: 2027-01-01T12:57:58+0000
+== codigo_saida: 0
+== duracao_ms: 14
