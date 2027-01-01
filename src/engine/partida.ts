@@ -159,7 +159,7 @@ export function inicializarPartida(
   const estado_inicial: PartidaEstado = {
     id_partida: config.id_partida,
     distancia: 1,
-    posicao_hex: { p1: { q: -2, r: 0 }, p2: { q: 2, r: 0 } },
+    posicao_hex: { p1: { q: -3, r: 0 }, p2: { q: 3, r: 0 } },
     turno_atual: 1,
     fase_atual: 'inicio',
     jogador_ativo: vencedor_iniciativa,

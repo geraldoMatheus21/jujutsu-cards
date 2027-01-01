@@ -1,4 +1,4 @@
-import React,{useEffect,useMemo,useState}from'react';
+import React,{useEffect,useMemo,useRef,useState}from'react';
 import{ReguaDistancia}from'./ReguaDistancia';
 import{TabuleiroHex}from'./TabuleiroHex';
 import{avancar,recuar}from'../engine/posicionamento';
@@ -39,6 +39,8 @@ const[cursor,setCursor]=useState<ReplayCursor|null>(()=>replay_payload?criarCurs
 const[ultimo,setUltimo]=useState<{ok:boolean;motivo?:string}|null>(null);
 const[reacao_pendente,setReacaoPendente]=useState<ReacaoPendente|null>(reacao_pendente_prop);
 const[reacao_dano,setReacaoDano]=useState<{dano_bruto:number;dano_final:number}|null>(null);
+const[zoomArena,setZoomArena]=useState(1);
+const[mensagemPresenca,setMensagemPresenca]=useState('');
 const botDeps:BotExecDeps=useMemo(()=>({executar:(p,i,s,r)=>executarAcaoTatico(deps,p,i,s,r).resultado_acao}),[deps]);
 const nivelBot=typeof nivel_jogo==='number'?nivel_jogo:['4º Grau','3º Grau','2º Grau','Semi-1º Grau','1º Grau','Especial','Especial Calamidade'].indexOf(nivel_jogo)+1;
 const deltas=useMemo(()=>extrairD(partida.log_combate,8),[partida]);
@@ -65,15 +67,26 @@ const box:React.CSSProperties={padding:10,borderRadius:6,background:'#1a1a1a',bo
 const act:React.CSSProperties={padding:'6px 12px',border:'1px solid #1e88e5',borderRadius:4,background:'#1e88e5',color:'#fff',cursor:'pointer',fontSize:12,fontWeight:'bold'};
 const actD:React.CSSProperties={...act,border:'1px solid #555',background:'#333',cursor:'not-allowed',opacity:0.5};
 const mbt=(m:ModoJogo,dis=false):React.CSSProperties=>({padding:'4px 12px',border:`1px solid ${modo===m?'#1e88e5':'#555'}`,borderRadius:4,background:modo===m?'#1e88e5':'transparent',color:'#fff',cursor:dis?'not-allowed':'pointer',fontSize:12,fontWeight:modo===m?'bold':'normal',opacity:dis?0.4:1});
-const encerrada=partida.encerrada;const _totalMaos=(partida.jogadores.p1.cartas_mao.length+partida.jogadores.p2.cartas_mao.length);const raioHex=Math.max(2,Math.min(10,Math.ceil(_totalMaos/2)+2));const ativo=partida.jogadores[partida.jogador_ativo];const oponente=partida.jogadores[partida.oponente];
+const encerrada=partida.encerrada;const _totalMaos=(partida.jogadores.p1.cartas_mao.length+partida.jogadores.p2.cartas_mao.length);const raioHex=Math.max(3,Math.min(10,Math.ceil(_totalMaos/2)+2));const ativo=partida.jogadores[partida.jogador_ativo];const oponente=partida.jogadores[partida.oponente];
 const vezCpu=modo==='cpu'&&partida.jogador_ativo==='p2';
 const rangeVisao=(j:JogadorEstado):number=>j.estado_foguinho==='ON'?2+Math.ceil(j.ea_atual/j.ea_max*4):1;
-const posP1=partida.posicao_hex?.p1??{q:-2,r:0};
-const posP2=partida.posicao_hex?.p2??{q:2,r:0};
-const p1Visivel=hexDistance(posP1,posP2)<=rangeVisao(partida.jogadores.p2);
+const posP1=partida.posicao_hex?.p1??{q:-3,r:0};
+const posP2=partida.posicao_hex?.p2??{q:3,r:0};
 const p2Visivel=hexDistance(posP1,posP2)<=rangeVisao(partida.jogadores.p1);
+const presencaAnterior=useRef<{p1:boolean;p2:boolean}|null>(null);
+useEffect(()=>{
+ const d=hexDistance(posP1,posP2);
+ const p1Sentiu=d<=rangeVisao(partida.jogadores.p1);
+ const p2Sentiu=d<=rangeVisao(partida.jogadores.p2);
+ const anterior=presencaAnterior.current;
+ if(anterior){
+  if(p1Sentiu&&!anterior.p1)setMensagemPresenca(`${partida.jogadores.p1.ficha.name} sentiu a presença de ${partida.jogadores.p2.ficha.name}.`);
+  else if(p2Sentiu&&!anterior.p2)setMensagemPresenca(`${partida.jogadores.p2.ficha.name} sentiu a presença de ${partida.jogadores.p1.ficha.name}.`);
+ }
+ presencaAnterior.current={p1:p1Sentiu,p2:p2Sentiu};
+},[posP1.q,posP1.r,posP2.q,posP2.r,partida.jogadores.p1.estado_foguinho,partida.jogadores.p1.ea_atual,partida.jogadores.p2.estado_foguinho,partida.jogadores.p2.ea_atual]);
 useEffect(()=>{if(modo==='cpu'&&vezCpu&&!partida.encerrada&&!botJogando)botJ()},[modo,vezCpu,partida.encerrada,botJogando]);
-const moverHex=(h:Hex)=>{if(vezCpu||encerrada||movimentos>=3)return;const atual=partida.posicao_hex?.[partida.jogador_ativo]??(partida.jogador_ativo==='p1'?{q:-1,r:0}:{q:1,r:0});if(hexDistance(atual,h)!==1)return;setPartida(p=>({...p,posicao_hex:{...(p.posicao_hex??{p1:{q:-1,r:0},p2:{q:1,r:0}}),[p.jogador_ativo]:h}}));consumirMovimento()};
+const moverHex=(h:Hex)=>{if(vezCpu||encerrada||movimentos>=3)return;const atual=partida.posicao_hex?.[partida.jogador_ativo]??(partida.jogador_ativo==='p1'?{q:-3,r:0}:{q:3,r:0});if(hexDistance(atual,h)!==1)return;setPartida(p=>({...p,posicao_hex:{...(p.posicao_hex??{p1:{q:-3,r:0},p2:{q:3,r:0}}),[p.jogador_ativo]:h}}));consumirMovimento()};
 return(<div className="arena-combate-tatica" style={{display:'flex',flexDirection:'column',gap:12,padding:12,background:'#0d0d0d',color:'#eee',fontFamily:'monospace',minHeight:'100vh'}}>
 <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',...box}}><strong style={{fontSize:14}}>{titulo} · Nível {nivel_jogo}</strong><div style={{display:'flex',gap:6}}>
 <button type="button" style={mbt('1v1',true)} onClick={()=>setModo('1v1')} disabled>1v1 desativado</button>
@@ -92,7 +105,7 @@ return(<div className="arena-combate-tatica" style={{display:'flex',flexDirectio
 </div></div>)}
 {modo!=='replay'&&(<>
 <button type="button" style={act} onClick={()=>setMapaHex(v=>!v)}>{mapaHex?'Régua':'Hex'}</button>
-{mapaHex?(<TabuleiroHex raio={raioHex} p1={partida.posicao_hex?.p1} p2={partida.posicao_hex?.p2} nomeP1={partida.jogadores.p1.ficha.name} nomeP2={partida.jogadores.p2.ficha.name} p1Visivel={p1Visivel} p2Visivel={p2Visivel} alcance={2} onHex={moverHex}/>):(<ReguaDistancia distancia={partida.distancia??1} disabled={encerrada} label_atacante={ativo.ficha.name} label_alvo={oponente.ficha.name} onAvancar={()=>setPartida(p=>({...p,distancia:avancar(p.distancia??1,1)}))} onRecuar={()=>setPartida(p=>({...p,distancia:recuar(p.distancia??1,1)}))}/>)}
+{mapaHex?(<><div style={{display:'flex',gap:6,alignItems:'center',marginBottom:6}}><strong style={{fontSize:11,color:'#888'}}>Zoom da arena</strong><button type="button" onClick={()=>setZoomArena(z=>Math.max(.75,z-.25))} style={act}>−</button><span style={{fontSize:11}}>{Math.round(zoomArena*100)}%</span><button type="button" onClick={()=>setZoomArena(z=>Math.min(2,z+.25))} style={act}>+</button></div>{mensagemPresenca&&<div style={{marginBottom:6,padding:'6px 8px',border:'1px solid #ffb300',borderRadius:4,color:'#ffb300',fontSize:11}}>⚠ {mensagemPresenca}</div>}<TabuleiroHex raio={raioHex} p1={partida.posicao_hex?.p1} p2={partida.posicao_hex?.p2} nomeP1={partida.jogadores.p1.ficha.name} nomeP2={partida.jogadores.p2.ficha.name} p1Visivel={true} p2Visivel={p2Visivel} zoom={zoomArena} alcance={2} onHex={moverHex}/></>):(<ReguaDistancia distancia={partida.distancia??1} disabled={encerrada} label_atacante={ativo.ficha.name} label_alvo={oponente.ficha.name} onAvancar={()=>setPartida(p=>({...p,distancia:avancar(p.distancia??1,1)}))} onRecuar={()=>setPartida(p=>({...p,distancia:recuar(p.distancia??1,1)}))}/>)}
 <div style={{display:'flex',gap:12}}>{(['p1','p2']as IdJogador[]).map(jid=>{const j=partida.jogadores[jid];const nv=nb(j);const b=bordaBarreira(nv);const border=b==='none'?'1px solid #333':b;const ia=jid===partida.jogador_ativo;return(<div key={jid} style={{flex:1,...box,border,outline:ia?'2px solid #ffb300':'none',outlineOffset:-2}}>
 <div style={{display:'flex',justifyContent:'space-between',marginBottom:6}}><strong style={{fontSize:13}}>{j.ficha.name}</strong><span style={{fontSize:10,color:ia?'#ffb300':'#666'}}>{ia?'ATIVO':jid==='p2'&&modo==='cpu'?'CPU':''}</span></div>
 <div style={{fontSize:11,color:'#bbb',marginBottom:3}}>Alma/PV {j.pv_atual.toFixed(0)}/{j.pv_max.toFixed(0)}<div style={{height:7,background:'#333',borderRadius:4,overflow:'hidden',marginTop:2}}><div style={{height:'100%',width:`${Math.max(0,Math.min(100,j.pv_atual/j.pv_max*100))}%`,background:'#d32f2f'}}/></div></div>
