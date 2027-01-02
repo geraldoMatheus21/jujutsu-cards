@@ -660,6 +660,9 @@ function acaoBonecoDePalha(
   const alvo = partida.jogadores[id_alvo];
   const logs: LogEntry[] = [];
 
+  if (!atacante.ficha.id.toLowerCase().includes('nobara')) {
+    return { ok: false, motivo: 'boneco_exclusivo_nobara', partida, logs };
+  }
   const alcance_raw = intencao.parametros?.alcance;
   const alcance =
     typeof alcance_raw === 'string' ? alcance_raw : 'media';
