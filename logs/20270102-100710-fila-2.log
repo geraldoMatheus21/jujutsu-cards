@@ -3,3 +3,13 @@
 == script: scripts/20270102-100710-fila-2.sh
 == sha256: 991433c5985c7d8e1d7c4304a9a9787e671973794a87e5110df52b8f34ba5971
 
+[main 1a34075] wireframe: TopoArena alvo/foco + 5x5 (slots 30-31)
+ 3 files changed, 45 insertions(+), 1 deletion(-)
+ create mode 100644 logs/20270102-100710-fila-2.log
+ create mode 100644 src/components/TopoArena.tsx
+From https://github.com/geraldoMatheus21/jujutsu-cards
+ * branch            main       -> FETCH_HEAD
+
+== fim: 2027-01-02T13:07:53+0000
+== codigo_saida: 0
+== duracao_ms: 2266
