@@ -12,3 +12,26 @@ export function podeExpandirDominio(alma_segmentos: number, ea_atual: number, ea
   if (ea_atual < custoEaDominio(ea_max)) return { ok: false, motivo: 'ea_insuficiente' };
   return { ok: true };
 }
+
+export interface DominioEstado { arquetipo: ArquetipoDominio; ativo: boolean; turnos: number; alvos: string[]; custo_ea: number }
+
+export function criarDominio(arquetipo: ArquetipoDominio, alvos: string[], ea_max: number): DominioEstado {
+  return { arquetipo, ativo: true, turnos: 0, alvos, custo_ea: custoEaDominio(ea_max) };
+}
+
+export function efeitoAcertoGarantido(d: DominioEstado, alvoId: string): boolean {
+  return d.ativo && d.arquetipo === 1 && d.alvos.includes(alvoId);
+}
+
+export function multBuffTerritorial(d: DominioEstado): number {
+  return d.ativo && d.arquetipo === 2 ? 1.5 : 1;
+}
+
+export function danoContinuoAberto(d: DominioEstado, danoBase: number): number {
+  return d.ativo && d.arquetipo === 3 ? danoBase : 0;
+}
+
+export function resolverDueloDominio(eaA: number, atributoA: number, eaB: number, atributoB: number): 'a' | 'b' | 'empate' {
+  const fa = eaA * atributoA; const fb = eaB * atributoB;
+  return fa === fb ? 'empate' : fa > fb ? 'a' : 'b';
+}
