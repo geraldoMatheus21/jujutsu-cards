@@ -19,3 +19,11 @@
 4. ZoomControles: + / - / reset
 5. Docks: Ataque, Condicoes, FilaMovimento 3-3-3-5, CartaoFeiticeiro, Skills, Artes Marciais
 6. PainelAtributos: 10 linhas + nucleo cor
+
+## Panorama do que falta testar (2027-01-02)
+- [ ] vitest full (contar suites novas)
+- [ ] Arena: layout 3 zonas, topo, coluna, docks, zoom, destaque, clique
+- [ ] POV: visao/presenca
+- [ ] 22 fichas no select
+- [ ] ligacoes pendentes (botIa/App/replayExport)
+- [ ] 9 falhas pre-existentes
