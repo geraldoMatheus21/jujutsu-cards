@@ -4,3 +4,12 @@
 == sha256: 111a5c7e925476762c75b4e7d0676e3faed20f9d00a372edb953cbf989bc6b6f
 
 ok turno regen ON
+[main b5f9673] turno: regen EA so com switch ON + delta (slot 14)
+ 3 files changed, 13 insertions(+), 5 deletions(-)
+ create mode 100644 logs/20270101-225842-fila-4.log
+From https://github.com/geraldoMatheus21/jujutsu-cards
+ * branch            main       -> FETCH_HEAD
+
+== fim: 2027-01-02T01:59:21+0000
+== codigo_saida: 0
+== duracao_ms: 1779
