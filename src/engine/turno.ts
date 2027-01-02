@@ -384,3 +384,18 @@ export function avancarAteAcao(partida: PartidaEstado): PartidaEstado {
   }
   return p;
 }
+
+// ============================================================
+// Cadência de movimento 3-3-3-5 (Slot 09)
+// ============================================================
+export const CICLO_MOVIMENTO: readonly number[] = [3, 3, 3, 5];
+
+export function pontosMovimentoDoTurno(turno: number): number {
+  const t = Math.max(1, Math.floor(turno));
+  return CICLO_MOVIMENTO[(t - 1) % 4];
+}
+
+export function consumirPontosMovimento(partida: PartidaEstado, custo = 1): PartidaEstado {
+  const atual = partida.pontos_movimento ?? pontosMovimentoDoTurno(partida.turno_atual);
+  return { ...partida, pontos_movimento: Math.max(0, atual - Math.max(0, custo)) };
+}
