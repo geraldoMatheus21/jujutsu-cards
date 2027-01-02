@@ -1,0 +1,1 @@
+echo "SKIP: slot sem uso"; exit 0
