@@ -171,11 +171,13 @@ export function processarFaseInicio(partida: PartidaEstado): PartidaEstado {
     });
   }
 
-  // --- 4b. Regeneracao passiva de EA ---
-  const _regenEA = Math.max(1, Math.round(novo_jogador.ea_max * 0.05));
-  if (novo_jogador.ea_atual < novo_jogador.ea_max) {
+  // --- 4b. Regeneracao passiva de EA (Slot 14: so com switch ON) ---
+  if (novo_jogador.estado_foguinho === 'ON' && novo_jogador.ea_atual < novo_jogador.ea_max) {
+    const _regenEA = Math.max(1, Math.round(novo_jogador.ea_max * 0.05));
+    const _eaAntes = novo_jogador.ea_atual;
     novo_jogador = { ...novo_jogador, ea_atual: Math.min(novo_jogador.ea_max, novo_jogador.ea_atual + _regenEA) };
-    logs.push({ turno: partida.turno_atual, fase: 'inicio', tipo: 'ea_ganho', mensagem: `Regeneração de EA: +${_regenEA}`, autor: jogador_id, payload: { ganho: _regenEA } });
+    const _deltaEA = novo_jogador.ea_atual - _eaAntes;
+    logs.push({ turno: partida.turno_atual, fase: 'inicio', tipo: 'ea_ganho', mensagem: `Regeneração de EA: +${_deltaEA}`, autor: jogador_id, payload: { ganho: _deltaEA, ea_antes: _eaAntes, ea_depois: novo_jogador.ea_atual } });
   }
 
   // --- 5. Montar estado final ---
