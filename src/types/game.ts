@@ -129,6 +129,8 @@ export interface JogadorEstado {
   pv_max: number;
   ea_atual: number;
   ea_max: number;
+  /** Alma em 4 segmentos (Slot 12) — derivado de pv_atual/pv_max. */
+  alma_segmentos?: number;
 
   // Switch EA (foguinho) e stats derivados (cacheados)
   estado_foguinho: SwitchEstado;
@@ -210,6 +212,8 @@ export interface PartidaEstado {
   vencedor: IdJogador | null;
   encerrada: boolean;
   distancia?: number;
+  /** Cadencia de movimento 3-3-3-5 (Slot 09). */
+  pontos_movimento?: number;
   posicao_hex?: { p1: { q: number; r: number }; p2: { q: number; r: number } };
 }
 
@@ -269,4 +273,19 @@ export interface ResultadoAcao {
 export interface Deslocamento {
   tipo: 'empurrar' | 'puxar' | 'avancar' | 'recuar';
   casas: number;
+}
+
+
+// ============================================================
+// Alma em 4 segmentos (Slot 12)
+// ============================================================
+
+export function segmentosAlma(pv_atual: number, pv_max: number): number {
+  if (pv_max <= 0 || pv_atual <= 0) return 0;
+  return Math.min(4, Math.max(1, Math.ceil((pv_atual / pv_max) * 4)));
+}
+
+export function almaPct(pv_atual: number, pv_max: number): number {
+  if (pv_max <= 0) return 0;
+  return Math.max(0, Math.min(1, pv_atual / pv_max));
 }
