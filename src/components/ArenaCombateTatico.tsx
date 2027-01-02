@@ -210,6 +210,7 @@ return(<div className="arena-combate-tatica" style={{display:'flex',flexDirectio
 {ultimo&&!ultimo.ok&&(<div style={{fontSize:11,color:'#f85149',marginBottom:6}}>⚠ {ultimo.motivo??'ação recusada'}</div>)}
 <div style={{fontSize:11,color:'#888',marginBottom:4}}>Condições:</div><div style={{display:'flex',flexWrap:'wrap',gap:6,marginBottom:8}}>{condCards.map(c=><button key={c.id} type="button" style={act} onClick={()=>ativarC(c.id)}>{c.nome}</button>)}</div>
 <div style={{fontSize:11,color:'#ffb300',marginBottom:8}}>Movimentos neste turno: {movimentos}/3</div>
+<FilaMovimento total={3} usados={movimentos} />
 <div style={{fontSize:11,color:'#888',marginBottom:4}}>Cartas e skills ({ativo.cartas_mao.length + ativo.ficha.skills.length}):</div>
 <div style={{position:'fixed',right:12,top:80,width:360,maxHeight:'70vh',overflowY:'auto',zIndex:5,padding:10,border:'1px solid #00a8ff',borderRadius:8,background:'linear-gradient(145deg,#050507,#101014)',boxShadow:'0 0 18px rgba(0,168,255,.45)',display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(150px,1fr))',gap:8}}>
 {(['ataque_basico','arte_marcial','esquiva','jujutsu','tecnica_inata','reversao','invocacao','dominio','ferramenta','condicao','reacao'] as const).map(tipo=>{
