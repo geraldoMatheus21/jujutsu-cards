@@ -1,0 +1,10 @@
+== maquinario: 20270101-225431-fila-1
+== inicio: 2027-01-02T01:55:10+0000
+== script: scripts/20270101-225431-fila-1.sh
+== sha256: 37688281af8fb582d14158a8fe0aefffd0628fa7ccc9b0951443f42706c495bb
+
+/home/runner/work/jujutsu-cards/jujutsu-cards/scripts/20270101-225431-fila-1.sh: line 18: syntax error: unexpected end of file from `{' command on line 1
+
+== fim: 2027-01-02T01:55:10+0000
+== codigo_saida: 2
+== duracao_ms: 17
