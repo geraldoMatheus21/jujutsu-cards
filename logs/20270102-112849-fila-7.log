@@ -1,0 +1,23 @@
+== maquinario: 20270102-112849-fila-7
+== inicio: 2027-01-02T14:29:32+0000
+== script: scripts/20270102-112849-fila-7.sh
+== sha256: 9b80aaacea4a3f4e162f8199e3e48650eab519f883ebdfc0dfaec1310db209a7
+
+BUILD FALHOU
+
+> jujutsu-cards@0.0.0 build
+> tsc -b && vite build
+
+src/components/ArenaCombateTatico.tsx(196,2): error TS2304: Cannot find name 'InventarioArmas'.
+src/components/ArenaCombateTatico.tsx(197,2): error TS2304: Cannot find name 'DockArtesMarciais'.
+src/components/ArenaCombateTatico.tsx(197,167): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/components/ArenaCombateTatico.tsx(198,2): error TS2304: Cannot find name 'DockAtaque'.
+src/components/ArenaCombateTatico.tsx(199,2): error TS2304: Cannot find name 'DockSkills'.
+src/components/ArenaCombateTatico.tsx(199,92): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/components/ArenaCombateTatico.tsx(218,2): error TS2304: Cannot find name 'DockCondicoes'.
+src/components/ArenaCombateTatico.tsx(218,106): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/components/ArenaCombateTatico.tsx(220,2): error TS2552: Cannot find name 'FilaMovimento'. Did you mean 'movimentos'?
+
+== fim: 2027-01-02T14:29:40+0000
+== codigo_saida: 0
+== duracao_ms: 7822
