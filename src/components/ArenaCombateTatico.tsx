@@ -193,6 +193,8 @@ return(<div className="arena-combate-tatica" style={{display:'flex',flexDirectio
 {encerrada&&(<div style={{...box,textAlign:'center',fontSize:14,color:'#4caf50',fontWeight:'bold'}}>Partida encerrada. Vencedor: {partida.vencedor?partida.jogadores[partida.vencedor].ficha.name:'—'}</div>)}
 {!encerrada&&(<div style={box}>
 <div style={{fontSize:12,color:'#888',marginBottom:8}}>Ações — {ativo.ficha.name} (turno {partida.turno_atual})</div>
+<DockAtaque variantes={[{id:"ataque_basico",nome:"Ataque básico",danoMedio:danoMedioBasico(ativo)}]} onUsar={()=>ab()} />
+<DockSkills skills={ativo.ficha.skills.map(s=>({id:s.id,nome:s.nome,custoEa:0}))} onUsar={(id)=>usarSkill(id)} />
 <CartaoFeiticeiro nome={ativo.ficha.name} pv={ativo.pv_atual} pvMax={ativo.pv_max} almaSegmentos={ativo.alma_segmentos} ea={ativo.ea_atual} eaMax={ativo.ea_max} eaOn={ativo.estado_foguinho==="ON"} />
 <PainelAtributos atributos={(ativo as any).atributos_10 ?? {}} nucleo={(ativo as any).nucleo_switch_cor} />
 <div style={{display:'flex',flexWrap:'wrap',gap:6,marginBottom:8}}>
