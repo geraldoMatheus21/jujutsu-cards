@@ -74,6 +74,7 @@ function construirJogador(
     ficha,
     pv_atual: switch_res.stats_efetivos.pv_base,
     pv_max: switch_res.stats_efetivos.pv_base,
+    alma_segmentos: 4,
     ea_atual: switch_res.stats_efetivos.ea_base,
     ea_max: switch_res.stats_efetivos.ea_base,
     estado_foguinho,
