@@ -37,6 +37,7 @@ import {
   processarFaseInicio,
 } from './turno';
 import { resolverAcao } from './acao';
+import { hexBordaAleatorio } from './hexGrid';
 
 // ============================================================
 // Construção de JogadorEstado a partir da ficha + deck
@@ -230,4 +231,19 @@ export function partidaEncerrada(partida: PartidaEstado): boolean {
 
 export function getVencedor(partida: PartidaEstado): IdJogador | null {
   return partida.vencedor;
+}
+
+// ============================================================
+// Slots 24/25 — entrada na arena (borda aleatoria / coordenada)
+// ============================================================
+export function posicionarFeiticeiro(partida: PartidaEstado, id: IdJogador, h: { q: number; r: number }): PartidaEstado {
+  const pos = partida.posicao_hex ?? { p1: { q: -3, r: 0 }, p2: { q: 3, r: 0 } };
+  return { ...partida, posicao_hex: { ...pos, [id]: h } };
+}
+
+export function spawnAleatorio(partida: PartidaEstado, id: IdJogador, rng: () => number = Math.random): PartidaEstado {
+  const h = hexBordaAleatorio(5, rng);
+  const nome = partida.jogadores[id].ficha.name;
+  const log: LogEntry = { turno: partida.turno_atual, fase: partida.fase_atual, tipo: 'inicio_partida', mensagem: `${nome} entrou na arena`, payload: { entrou: true } };
+  return { ...posicionarFeiticeiro(partida, id, h), log_combate: [...partida.log_combate, log] };
 }
