@@ -3,3 +3,13 @@
 == script: scripts/20270102-123001-fila-18.sh
 == sha256: 7931ec01c8374dc49c7d4c6c9ef61efb5a1163474d572f0c45451827dd9a17b1
 
+[main 9c47036] tests: replay resumo
+ 3 files changed, 11 insertions(+), 1 deletion(-)
+ create mode 100644 logs/20270102-123001-fila-18.log
+ create mode 100644 tests/replay-resumo.test.ts
+From https://github.com/geraldoMatheus21/jujutsu-cards
+ * branch            main       -> FETCH_HEAD
+
+== fim: 2027-01-02T15:30:42+0000
+== codigo_saida: 0
+== duracao_ms: 1644
