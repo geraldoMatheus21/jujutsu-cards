@@ -1,0 +1,9 @@
+{
+  "id": "20270101-220453-fila-8",
+  "descricao": "fila 8",
+  "script": "scripts/20270101-220453-fila-8.sh",
+  "sha256": "e3b6e7d841a6c7ccd0e5a1574786fbf1afd74894031b57f3b5dc344d58935d6e",
+  "criado_em": "2027-01-02T01:04:55.599Z",
+  "autor": "web:fila",
+  "status": "pendente"
+}
