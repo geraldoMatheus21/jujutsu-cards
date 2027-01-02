@@ -164,6 +164,7 @@ return(<div className="arena-combate-tatica" style={{display:'flex',flexDirectio
 <button type="button" style={mbt('cpu')} onClick={()=>setModo('cpu')} disabled={encerrada}>Contra CPU</button>
 <button type="button" style={mbt('replay',!replay_payload)} onClick={()=>{setModo('replay');setCursor(replay_payload?criarCursor(replay_payload):null)}} disabled={!replay_payload}>Assistir Replay</button>
 </div></div>
+<TopoArena nomeAlvo={oponente.ficha.name} armaAlvo={oponente.ferramenta_equipada?.nome ?? null} foco={!encerrada} timeP1={[{nome:partida.jogadores.p1.ficha.name,segmentos:Math.min(4,Math.ceil(partida.jogadores.p1.pv_atual/Math.max(1,partida.jogadores.p1.pv_max)*4)),vivo:partida.jogadores.p1.pv_atual>0}]} timeP2={[{nome:partida.jogadores.p2.ficha.name,segmentos:Math.min(4,Math.ceil(partida.jogadores.p2.pv_atual/Math.max(1,partida.jogadores.p2.pv_max)*4)),vivo:partida.jogadores.p2.pv_atual>0}]} />
 {modo==='replay'&&replay_payload&&cursor&&(<div style={box}>
 <div style={{display:'flex',gap:8,alignItems:'center',marginBottom:12}}>
 <button type="button" onClick={rV} disabled={!resumoCursor(cursor).pode_voltar} style={resumoCursor(cursor).pode_voltar?act:actD}>← Voltar</button>
