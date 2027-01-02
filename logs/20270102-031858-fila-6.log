@@ -3,3 +3,13 @@
 == script: scripts/20270102-031858-fila-6.sh
 == sha256: df1eebad832d4dff9c28c3d34ed3cc242318489c7bff2af4e6a4fb6ee5ea6273
 
+[main 01133f6] dominioSimples: carga + imunidade
+ 3 files changed, 20 insertions(+), 1 deletion(-)
+ create mode 100644 logs/20270102-031858-fila-6.log
+ create mode 100644 src/engine/dominioSimples.ts
+From https://github.com/geraldoMatheus21/jujutsu-cards
+ * branch            main       -> FETCH_HEAD
+
+== fim: 2027-01-02T06:19:53+0000
+== codigo_saida: 0
+== duracao_ms: 1452

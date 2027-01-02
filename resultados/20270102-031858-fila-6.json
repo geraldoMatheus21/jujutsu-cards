@@ -1,0 +1,9 @@
+{
+  "id": "20270102-031858-fila-6",
+  "codigo_saida": 0,
+  "duracao_ms": 1452,
+  "inicio": "2027-01-02T06:19:52+0000",
+  "fim": "2027-01-02T06:19:53+0000",
+  "log": "logs/20270102-031858-fila-6.log",
+  "saida": "== maquinario: 20270102-031858-fila-6\n== inicio: 2027-01-02T06:19:52+0000\n== script: scripts/20270102-031858-fila-6.sh\n== sha256: df1eebad832d4dff9c28c3d34ed3cc242318489c7bff2af4e6a4fb6ee5ea6273\n\n[main 01133f6] dominioSimples: carga + imunidade\n 3 files changed, 20 insertions(+), 1 deletion(-)\n create mode 100644 logs/20270102-031858-fila-6.log\n create mode 100644 src/engine/dominioSimples.ts\nFrom https://github.com/geraldoMatheus21/jujutsu-cards\n * branch            main       -> FETCH_HEAD\n\n== fim: 2027-01-02T06:19:53+0000\n== codigo_saida: 0\n== duracao_ms: 1452"
+}
