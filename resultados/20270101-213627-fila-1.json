@@ -1,0 +1,9 @@
+{
+  "id": "20270101-213627-fila-1",
+  "codigo_saida": 1,
+  "duracao_ms": 185,
+  "inicio": "2027-01-02T00:37:07+0000",
+  "fim": "2027-01-02T00:37:07+0000",
+  "log": "logs/20270101-213627-fila-1.log",
+  "saida": "== maquinario: 20270101-213627-fila-1\n== inicio: 2027-01-02T00:37:07+0000\n== script: scripts/20270101-213627-fila-1.sh\n== sha256: 890d41fb1e3eaf85a2ac179013dfe5cfd0fc17b823c667dad6a31d391ed24328\n\nnode:fs:487\n    return binding.readFileUtf8(path, stringToFlags(options.flag));\n                   ^\n\nError: ENOENT: no such file or directory, open 'data/config/rules-global.json'\n    at Object.readFileSync (node:fs:487:20)\n    at [stdin]:1:65\n    at runScriptInThisContext (node:internal/vm:219:10)\n    at node:internal/process/execution:451:12\n    at [stdin]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:449:60)\n    at evalFunction (node:internal/process/execution:283:30)\n    at evalTypeScript (node:internal/process/execution:295:3)\n    at node:internal/main/eval_stdin:51:5\n    at Socket.<anonymous> (node:internal/process/execution:205:5) {\n  errno: -2,\n  code: 'ENOENT',\n  syscall: 'open',\n  path: 'data/config/rules-global.json'\n}\n\nNode.js v24.24.0\n\n== fim: 2027-01-02T00:37:07+0000\n== codigo_saida: 1\n== duracao_ms: 185"
+}
