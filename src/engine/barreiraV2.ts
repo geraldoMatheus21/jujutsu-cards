@@ -25,3 +25,15 @@ export function criarBarreiraV2(tipo: TipoBarreira, hpBase: number, nivel: numbe
   const hp = hpBase * hpMultBarreira(nivel);
   return { tipo, casca, hp_max: hp, hp_atual: hp, ativa: true, nivel };
 }
+
+export function bloqueiaEa(b: BarreiraV2): boolean {
+  return b.ativa && (b.tipo === 'bloqueio_ea' || b.tipo === 'bloqueio_fisico' || b.tipo === 'cortina');
+}
+
+export function bloqueiaFisico(b: BarreiraV2): boolean {
+  return b.ativa && (b.tipo === 'bloqueio_fisico' || b.tipo === 'direcional');
+}
+
+export function barreiraEncomendada(tipo: TipoBarreira, hpBase: number, nivel: number): BarreiraV2 {
+  return criarBarreiraV2(tipo, hpBase, nivel);
+}
