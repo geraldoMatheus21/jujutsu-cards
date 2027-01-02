@@ -159,7 +159,7 @@ const casasAtuais=useMemo(()=>{
  for(const t of partida.shikigami?.tokens??[])if(t.posicao_hex)ocupadas.add(`${t.posicao_hex.q},${t.posicao_hex.r}`);
  return hexNeighbors(atual).filter(h=>hexDistance({q:0,r:0},h)<=raioHex&&!ocupadas.has(`${h.q},${h.r}`));
 },[partida.posicao_hex,partida.jogador_ativo,raioHex,partida.shikigami]);
-const moverHex=(h:Hex)=>{if(vezCpu||encerrada||movimentos>=3)return;const atual=partida.posicao_hex?.[partida.jogador_ativo]??(partida.jogador_ativo==='p1'?{q:-3,r:0}:{q:3,r:0});if(hexDistance(atual,h)!==1||hexDistance({q:0,r:0},h)>raioHex)return;setPartida(p=>({...p,posicao_hex:{...(p.posicao_hex??{p1:{q:-3,r:0},p2:{q:3,r:0}}),[p.jogador_ativo]:h}}));setMovimentando(false);consumirMovimento()};
+const moverHex=(h:Hex)=>{if(!podeClicarHex(vezCpu,encerrada)||movimentos>=3)return;const atual=partida.posicao_hex?.[partida.jogador_ativo]??(partida.jogador_ativo==='p1'?{q:-3,r:0}:{q:3,r:0});if(!hexValidoParaMover(atual,h,raioHex))return;setPartida(p=>({...p,posicao_hex:{...(p.posicao_hex??{p1:{q:-3,r:0},p2:{q:3,r:0}}),[p.jogador_ativo]:h}}));setMovimentando(false);consumirMovimento()};
 return(<div className="arena-combate-tatica" style={{display:'flex',flexDirection:'column',gap:12,padding:12,background:'#0d0d0d',color:'#eee',fontFamily:'monospace',minHeight:'100vh'}}>
 <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',...box}}><strong style={{fontSize:14}}>{titulo} · Nível {nivel_jogo}</strong><div style={{display:'flex',gap:6}}>
 <button type="button" style={mbt('1v1',true)} onClick={()=>setModo('1v1')} disabled>1v1 desativado</button>
