@@ -79,3 +79,14 @@ export function buildCartasDistribuiveis(): Carta[] {
 
   return cartas;
 }
+
+// ============================================================
+// Slot 18 — Deck de Feiticeiros x Baralho Esporádico
+// ============================================================
+export function buildDeckFeiticeiros(): Carta[] {
+  return buildCartasDistribuiveis().filter((c) => c.tipo === 'arte_marcial');
+}
+
+export function buildBaralhoEsporadico(): Carta[] {
+  return buildCartasDistribuiveis().filter((c) => c.tipo !== 'arte_marcial');
+}
