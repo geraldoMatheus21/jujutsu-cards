@@ -214,6 +214,11 @@ function aplicarDanoNoAlvo(
 ): PartidaEstado {
   const alvo = partida.jogadores[id_alvo];
 
+  if (alvo.dominio_simples && alvo.dominio_simples.ativo && alvo.dominio_simples.carga >= 1) {
+    logs.push({ turno: partida.turno_atual, fase: partida.fase_atual, tipo: 'status', mensagem: `${alvo.ficha.name} está em Domínio Simples — dano anulado`, alvo: id_alvo });
+    return partida;
+  }
+
   const _cm = modificadoresAgregados(((partida as any).condicao ?? estadoCondicaoVazio()));
   const _rd = typeof _cm.reducao_dano_recebido === 'number' ? _cm.reducao_dano_recebido : 0;
   if (_rd > 0) dano_bruto = dano_bruto * (1 - _rd);
