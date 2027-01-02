@@ -1196,3 +1196,7 @@ export function resolverAcao(
       };
   }
 }
+
+export function aplicarAutomitigacao(alvo: JogadorEstado): boolean {
+  return automitigacaoAtiva(alvo.alma_segmentos ?? 4, alvo.ea_atual, alvo.ea_max);
+}
