@@ -3,3 +3,13 @@
 == script: scripts/20270102-122418-fila-7.sh
 == sha256: b2387cf9350dc4284a7614f1dd054e8632fe1a7954f17cdf5ea336991b4c08e0
 
+[main 09d1f72] pov: hexesVisiveis
+ 3 files changed, 14 insertions(+), 1 deletion(-)
+ create mode 100644 logs/20270102-122418-fila-7.log
+ create mode 100644 src/engine/visaoPov.ts
+From https://github.com/geraldoMatheus21/jujutsu-cards
+ * branch            main       -> FETCH_HEAD
+
+== fim: 2027-01-02T15:24:57+0000
+== codigo_saida: 0
+== duracao_ms: 1619
