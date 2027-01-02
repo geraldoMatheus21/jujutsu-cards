@@ -4,3 +4,12 @@
 == sha256: d99a54b170a3842f3a9922b3b6758130f20eb1578611a53bafb1f773a65b633a
 
 ok modal filtro
+[main f4b4567] ModalReacao: so cartas que satisfazem custo/gatilho (slot 07)
+ 3 files changed, 8 insertions(+), 2 deletions(-)
+ create mode 100644 logs/20270101-230143-fila-10.log
+From https://github.com/geraldoMatheus21/jujutsu-cards
+ * branch            main       -> FETCH_HEAD
+
+== fim: 2027-01-02T02:02:21+0000
+== codigo_saida: 0
+== duracao_ms: 1902
