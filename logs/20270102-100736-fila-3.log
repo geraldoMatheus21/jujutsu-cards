@@ -3,3 +3,13 @@
 == script: scripts/20270102-100736-fila-3.sh
 == sha256: 33d563d6b98cdf5907376446be770a10c0a52250cec4f7ed9391f7036fadfb4d
 
+[main e8fd3d2] wireframe: ColunaDireita log+filtros + fila T1xT2 (slots 32-33)
+ 3 files changed, 49 insertions(+), 1 deletion(-)
+ create mode 100644 logs/20270102-100736-fila-3.log
+ create mode 100644 src/components/ColunaDireita.tsx
+From https://github.com/geraldoMatheus21/jujutsu-cards
+ * branch            main       -> FETCH_HEAD
+
+== fim: 2027-01-02T13:08:17+0000
+== codigo_saida: 0
+== duracao_ms: 1310
