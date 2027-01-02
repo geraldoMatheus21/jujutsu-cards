@@ -4,13 +4,18 @@
   "arc": "A Morte do Feto Amaldiçoado",
   "schema_slots": {
     "1_grau": "2º Grau",
-    "2_categoria_taxonomica": ["Feiticeiro"],
+    "2_categoria_taxonomica": [
+      "Feiticeiro"
+    ],
     "3_pv_base": 28,
     "4_ea_base": 70,
     "5_def_base": 4,
     "6_atk_base": 6,
     "7_manipulacao_ea": "2º Grau",
-    "8_vocacao": ["Artes Marciais", "Mestre de Shikigami"],
+    "8_vocacao": [
+      "Artes Marciais",
+      "Mestre de Shikigami"
+    ],
     "9_inventario": {
       "weapon_slots": 1,
       "equipped_weapon": null,
@@ -21,7 +26,10 @@
     "11_estado_ea_switch": {
       "ui_control": "foguinho",
       "default_state": "OFF",
-      "targets": ["TASO", "card"]
+      "targets": [
+        "TASO",
+        "card"
+      ]
     },
     "12_nivel_luta": "2º Grau"
   },
@@ -31,9 +39,24 @@
       "id": "cortina-de-ocultacao",
       "nome": "Cortina de Ocultação",
       "descricao": "Ergue cortina sobre a área; aciona nivel_barreira: 2 (verde-esmeralda).",
-      "efeito": { "nivel_barreira": 2 }
+      "efeito": {
+        "nivel_barreira": 2
+      }
     }
   ],
   "pacto_vinculativo_usado": false,
-  "pacto_vinculativo_ativo": false
+  "pacto_vinculativo_ativo": false,
+  "atributos_10": {
+    "controle_ea": 4,
+    "forca_bruta": 3,
+    "tecnica_de_luta": 3,
+    "habilidade_armas": 1,
+    "alma": 3,
+    "energia_amaldicoada": 3,
+    "nucleo_switch": 5,
+    "tecnicas_barreira": 2,
+    "precisao_ea": 3,
+    "probabilidade_kokusen": 1
+  },
+  "nucleo_switch_cor": "Azul"
 }

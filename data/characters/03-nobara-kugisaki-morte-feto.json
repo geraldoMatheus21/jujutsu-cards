@@ -3,14 +3,18 @@
   "name": "Nobara Kugisaki",
   "arc": "A Morte do Feto Amaldiçoado",
   "schema_slots": {
-    "1_grau": "2º Grau",
-    "2_categoria_taxonomica": ["Feiticeiro"],
+    "1_grau": "Semi-1º Grau",
+    "2_categoria_taxonomica": [
+      "Feiticeiro"
+    ],
     "3_pv_base": 34,
     "4_ea_base": 72,
     "5_def_base": 5,
     "6_atk_base": 8,
     "7_manipulacao_ea": "2º Grau",
-    "8_vocacao": ["Feitiço"],
+    "8_vocacao": [
+      "Feitiço"
+    ],
     "9_inventario": {
       "weapon_slots": 1,
       "equipped_weapon": "martelo",
@@ -21,9 +25,12 @@
     "11_estado_ea_switch": {
       "ui_control": "foguinho",
       "default_state": "OFF",
-      "targets": ["TASO", "card"]
+      "targets": [
+        "TASO",
+        "card"
+      ]
     },
-    "12_nivel_luta": "2º Grau"
+    "12_nivel_luta": "Semi-1º Grau"
   },
   "nivel_barreira": 0,
   "skills": [
@@ -31,21 +38,61 @@
       "id": "atirar-prego",
       "nome": "Atirar Prego",
       "descricao": "Disparo com ou sem EA; pregos sem EA não podem ativar o Grampo.",
-      "efeito": { "marca_prego": true, "permite_ea": true, "com_ea_hab_grampo": true, "dano_extra_ea": 3, "alcance": "curta" }
+      "efeito": {
+        "marca_prego": true,
+        "permite_ea": true,
+        "com_ea_hab_grampo": true,
+        "dano_extra_ea": 3,
+        "alcance": "curta"
+      }
     },
     {
       "id": "grampo",
       "nome": "Grampo (Hairpin)",
       "descricao": "Detona os pregos marcados com EA cravados no alvo. Bloqueado se o prego não tem EA.",
-      "efeito": { "requer_prego_com_ea": true, "detona_marcas": true, "dano_multiplicador": 2 }
+      "efeito": {
+        "requer_prego_com_ea": true,
+        "detona_marcas": true,
+        "dano_multiplicador": 2
+      }
     },
     {
       "id": "boneco-de-palha",
       "nome": "Boneco de Palha (Ressonância)",
       "descricao": "Dano remoto ao acertar/marcar um prego no inimigo; curta, média e longa distância.",
-      "efeito": { "alcances": ["curta", "media", "longa"], "requer_marca_prego": true, "dano_multiplicador": 1.5 }
+      "efeito": {
+        "alcances": [
+          "curta",
+          "media",
+          "longa"
+        ],
+        "requer_marca_prego": true,
+        "dano_multiplicador": 1.5
+      }
+    },
+    {
+      "id": "ressonancia",
+      "nome": "Ressonancia",
+      "descricao": "Dano direto na Alma ignorando automitigacao de EA; paralisa 1 turno.",
+      "efeito": {
+        "dano_alma": true,
+        "paralisa": 1
+      }
     }
   ],
   "pacto_vinculativo_usado": false,
-  "pacto_vinculativo_ativo": false
+  "pacto_vinculativo_ativo": false,
+  "atributos_10": {
+    "controle_ea": 4,
+    "forca_bruta": 3,
+    "tecnica_de_luta": 3,
+    "habilidade_armas": 4,
+    "alma": 4,
+    "energia_amaldicoada": 4,
+    "nucleo_switch": 5,
+    "tecnicas_barreira": 0,
+    "precisao_ea": 3,
+    "probabilidade_kokusen": 1
+  },
+  "nucleo_switch_cor": "Azul"
 }
