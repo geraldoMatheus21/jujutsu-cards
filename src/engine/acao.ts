@@ -346,6 +346,8 @@ function acaoArteMarcial(
   const atacante = partida.jogadores[id_atacante];
   const alvo = partida.jogadores[id_alvo];
   const logs: LogEntry[] = [];
+  const comEa = Boolean(intencao.parametros?.com_ea);
+  if (comEa && atacante.estado_foguinho !== 'ON') return { ok: false, motivo: 'energia_amaldicoada_desligada', partida, logs };
 
   if (!intencao.carta_id) {
     return { ok: false, motivo: 'carta_id_obrigatorio', partida, logs };
