@@ -1,0 +1,9 @@
+{
+  "id": "20270102-111152-fila-5",
+  "descricao": "fila 5",
+  "script": "scripts/20270102-111152-fila-5.sh",
+  "sha256": "8bd014fd81aeb2e4efc7c3eea7582d3cff6c360820fd8af9dc08ea56a304de3c",
+  "criado_em": "2027-01-02T14:11:53.651Z",
+  "autor": "web:fila",
+  "status": "pendente"
+}
