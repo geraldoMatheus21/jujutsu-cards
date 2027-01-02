@@ -3,3 +3,13 @@
 == script: scripts/20270102-031647-fila-1.sh
 == sha256: 9fd0c138f119d217e2c027873ab0e3eb81710a4a307204957f47fbc7fdd9e13b
 
+[main 9905ade] barreiraV2: tipos + escala hp
+ 3 files changed, 18 insertions(+), 1 deletion(-)
+ create mode 100644 logs/20270102-031647-fila-1.log
+ create mode 100644 src/engine/barreiraV2.ts
+From https://github.com/geraldoMatheus21/jujutsu-cards
+ * branch            main       -> FETCH_HEAD
+
+== fim: 2027-01-02T06:17:28+0000
+== codigo_saida: 0
+== duracao_ms: 1350
