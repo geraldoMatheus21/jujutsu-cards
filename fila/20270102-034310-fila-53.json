@@ -1,0 +1,9 @@
+{
+  "id": "20270102-034310-fila-53",
+  "descricao": "fila 53",
+  "script": "scripts/20270102-034310-fila-53.sh",
+  "sha256": "457b572984ab8ce55beeb0870c5efe0e9ebf170d5149577175202716368e07de",
+  "criado_em": "2027-01-02T06:43:11.800Z",
+  "autor": "web:fila",
+  "status": "pendente"
+}
