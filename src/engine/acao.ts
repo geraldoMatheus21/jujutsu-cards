@@ -240,6 +240,15 @@ function aplicarDanoNoAlvo(
     },
   });
 
+  if (res.barreira_quebrada) {
+    log(partida, logs, {
+      tipo: 'barreira',
+      mensagem: `Barreira de ${alvo.ficha.name} quebrou — gatilho ao_quebrar_barreira`,
+      alvo: id_alvo,
+      payload: { gatilho: 'ao_quebrar_barreira' },
+    });
+  }
+
   const novo_alvo: JogadorEstado = {
     ...alvo,
     barreira: res.barreira_resultante,
