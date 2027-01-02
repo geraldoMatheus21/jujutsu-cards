@@ -168,3 +168,28 @@ export function rolarDadoPotencia(grau: string, rng: () => number = Math.random)
   const pct = d.pct_min + ((face - 1) / Math.max(1, d.faces - 1)) * (d.pct_max - d.pct_min);
   return { face, faces: d.faces, pct: Math.round(pct * 100) / 100 };
 }
+
+// ============================================================
+// Slot 13 — EA > Alma e quebra da automitigação
+// ============================================================
+export const LIMIAR_ALMA_BAIXA_SEGMENTOS = 2;
+export const LIMIAR_EA_CRITICO_PCT = 0.2;
+
+export function automitigacaoAtiva(alma_segmentos: number, ea_atual: number, ea_max: number): boolean {
+  if (alma_segmentos <= LIMIAR_ALMA_BAIXA_SEGMENTOS && ea_max > 0 && ea_atual / ea_max <= LIMIAR_EA_CRITICO_PCT) return false;
+  return true;
+}
+
+export function absorverComEa(dano_bruto: number, ea_atual: number): { dano_restante: number; ea_restante: number; absorvido: number } {
+  const absorvido = Math.max(0, Math.min(ea_atual, dano_bruto));
+  return { dano_restante: Math.max(0, dano_bruto - absorvido), ea_restante: ea_atual - absorvido, absorvido };
+}
+
+// ============================================================
+// Slot 11 — Esquiva
+// ============================================================
+export function aplicarEsquiva(dano_bruto: number, chance_esquiva: number, rng: () => number = Math.random): { dano: number; esquivou: boolean } {
+  const c = Math.max(0, Math.min(0.95, chance_esquiva));
+  const esquivou = rng() < c;
+  return { dano: esquivou ? 0 : dano_bruto, esquivou };
+}
