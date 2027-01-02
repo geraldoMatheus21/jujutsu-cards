@@ -143,3 +143,6 @@ export default defineConfig([
 ])
 
 ```
+
+## Bloco 4 (47-60)
+botPov, botHeuristicas, replaySnapshot, bootValidacao, auditoria, helpers de ligacao, testes e docs.
