@@ -26,6 +26,12 @@ import type{IdJogador,IntencaoAcao,JogadorEstado,LogEntry}from'../types/game';
 import{hexDistance,hexNeighbors,type Hex}from'../engine/hexGrid';
 import{hexesEmAlcance}from'../engine/alcanceHex';
 import{podeClicarHex,hexValidoParaMover}from'../engine/cliqueHex';
+import{DockAtaque}from'./DockAtaque';
+import{DockCondicoes}from'./DockCondicoes';
+import{DockSkills}from'./DockSkills';
+import{DockArtesMarciais}from'./DockArtesMarciais';
+import{InventarioArmas}from'./InventarioArmas';
+import{FilaMovimento}from'./FilaMovimento';
 import rulesGlobal from '../../data/config/rules-global.json';
 export type ModoJogo='1v1'|'cpu'|'replay';
 export interface ReacaoPendente{gatilho:GatilhoReacao;dano_bruto:number;atacante_id:IdJogador}
@@ -161,12 +167,11 @@ const casasAtuais=useMemo(()=>{
 },[partida.posicao_hex,partida.jogador_ativo,raioHex,partida.shikigami]);
 const moverHex=(h:Hex)=>{if(!podeClicarHex(vezCpu,encerrada)||movimentos>=3)return;const atual=partida.posicao_hex?.[partida.jogador_ativo]??(partida.jogador_ativo==='p1'?{q:-3,r:0}:{q:3,r:0});if(!hexValidoParaMover(atual,h,raioHex))return;setPartida(p=>({...p,posicao_hex:{...(p.posicao_hex??{p1:{q:-3,r:0},p2:{q:3,r:0}}),[p.jogador_ativo]:h}}));setMovimentando(false);consumirMovimento()};
 return(<ArenaLayout topo={<>{
-<div style={{display:'flex',justifyContent:'space-between',alignItems:'center',...box}}><strong style={{fontSize:14}}>{titulo} · Nível {nivel_jogo}</strong><div style={{display:'flex',gap:6}}>
-<button type="button" style={mbt('1v1',true)} onClick={()=>setModo('1v1')} disabled>1v1 desativado</button>
-<button type="button" style={mbt('cpu')} onClick={()=>setModo('cpu')} disabled={encerrada}>Contra CPU</button>
-<button type="button" style={mbt('replay',!replay_payload)} onClick={()=>{setModo('replay');setCursor(replay_payload?criarCursor(replay_payload):null)}} disabled={!replay_payload}>Assistir Replay</button>
-</div></div>
-<TopoArena nomeAlvo={oponente.ficha.name} armaAlvo={oponente.ferramenta_equipada?.nome ?? null} foco={!encerrada} timeP1={[{nome:partida.jogadores.p1.ficha.name,segmentos:Math.min(4,Math.ceil(partida.jogadores.p1.pv_atual/Math.max(1,partida.jogadores.p1.pv_max)*4)),vivo:partida.jogadores.p1.pv_atual>0}]} timeP2={[{nome:partida.jogadores.p2.ficha.name,segmentos:Math.min(4,Math.ceil(partida.jogadores.p2.pv_atual/Math.max(1,partida.jogadores.p2.pv_max)*4)),vivo:partida.jogadores.p2.pv_atual>0}]} />}</>} coluna={<>{<ColunaDireita logs={partida.log_combate} t1="T1" t2="T2" />}</>} centro={<>{
+    <><div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', ...box }}><strong style={{ fontSize: 14 }}>{titulo} · Nível {nivel_jogo}</strong><div style={{ display: 'flex', gap: 6 }}>
+        <button type="button" style={mbt('1v1', true)} onClick={() => setModo('1v1')} disabled>1v1 desativado</button>
+        <button type="button" style={mbt('cpu')} onClick={() => setModo('cpu')} disabled={encerrada}>Contra CPU</button>
+        <button type="button" style={mbt('replay', !replay_payload)} onClick={() => { setModo('replay'); setCursor(replay_payload ? criarCursor(replay_payload) : null); } } disabled={!replay_payload}>Assistir Replay</button>
+    </div></div><TopoArena nomeAlvo={oponente.ficha.name} armaAlvo={oponente.ferramenta_equipada?.nome ?? null} foco={!encerrada} timeP1={[{ nome: partida.jogadores.p1.ficha.name, segmentos: Math.min(4, Math.ceil(partida.jogadores.p1.pv_atual / Math.max(1, partida.jogadores.p1.pv_max) * 4)), vivo: partida.jogadores.p1.pv_atual > 0 }]} timeP2={[{ nome: partida.jogadores.p2.ficha.name, segmentos: Math.min(4, Math.ceil(partida.jogadores.p2.pv_atual / Math.max(1, partida.jogadores.p2.pv_max) * 4)), vivo: partida.jogadores.p2.pv_atual > 0 }]} /></>}</>} coluna={<>{<ColunaDireita logs={partida.log_combate} t1="T1" t2="T2" />}</>} centro={<>
 
 {modo==='replay'&&replay_payload&&cursor&&(<div style={box}>
 <div style={{display:'flex',gap:8,alignItems:'center',marginBottom:12}}>
@@ -235,5 +240,6 @@ return <details key={tipo} open style={{border:'1px solid #333',borderRadius:6,p
 </div></div>)}</>)}
 <ModalReacao aberto={abre} gatilho={reacao_pendente?.gatilho??'ao_receber_ataque_corpo_a_corpo'} dano_bruto={reacao_pendente?.dano_bruto??0} cartas={rcand} ea_defensor={partida.jogadores[defId].ea_atual} onAtivar={c=>decidir(c)} onDeixarPassar={()=>decidir(null)}/>
 <ModalFimPartida aberto={encerrada&&!fimFechado} partida={partida} acoes={acoes} config={{id_partida:partida.id_partida,ficha_p1:partida.jogadores.p1.ficha,ficha_p2:partida.jogadores.p2.ficha}} onReiniciar={()=>{setPartida(np(partida_inicial));setAcoes([]);setUltimo(null)}} onFechar={()=>setFimFechado(true)}/>
-}</>} dock={<></>} />)
+</>} dock={<></>} />)}
+
 export default ArenaCombateTatico;

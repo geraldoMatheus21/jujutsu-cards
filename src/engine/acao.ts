@@ -34,7 +34,7 @@ import type {
   IntencaoAcao,
   ResultadoAcao,
 } from '../types/game';
-import { mitigarComSwitch, rolarDadoPotencia } from './mitigacao';
+import { automitigacaoAtiva, mitigarComSwitch, rolarDadoPotencia } from './mitigacao';
 import { modificadoresAgregados, estadoCondicaoVazio } from './condicao';
 import { specSkill } from './skillsEspeciais';
 import { emAlcance } from './posicionamento';
