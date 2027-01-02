@@ -22,7 +22,7 @@
  *
  * Ações implementadas: ataque_basico, arte_marcial, atirar_prego, grampo,
  * boneco_de_palha, usar_torcer, usar_barreira, ativar_pacto, passar.
- * Ações NÃO implementadas (retornam ok=false): tecnica, esquiva, usar_item,
+ * Ações NÃO implementadas (retornam ok=false): esquiva, usar_item,
  * usar_reacao — dependem de dados/spec que ainda não temos.
  */
 
@@ -38,7 +38,7 @@ import { mitigarComSwitch } from './mitigacao';
 import { modificadoresAgregados, estadoCondicaoVazio } from './condicao';
 import { specSkill } from './skillsEspeciais';
 import { emAlcance } from './posicionamento';
-import { hexDistance } from './hexGrid';
+import { hexDistance, emAlcanceHex, hexLoS, hexLine, deslocarHex } from './hexGrid';
 import { criarBarreira, grauParaNivel } from './barreiraEncomendada';
 import { aplicarTorcer } from './torcer';
 import type { ShikigamiEstado } from './shikigami';
@@ -66,6 +66,7 @@ const ACERTO_BASE = 0.75;
 const CUSTO_TORCER_PADRAO = 5;
 const CUSTO_BARREIRA_PADRAO = 4;
 const DANO_BONECO_PCT = 0.50;
+const CUSTO_TECNICA_PADRAO = 5;
 
 // ============================================================
 // Helpers de curva (nivel_luta_curva)
@@ -929,6 +930,133 @@ function acaoPassar(
 }
 
 // ============================================================
+function acaoTecnica(
+  partida: PartidaEstado,
+  id_atacante: IdJogador,
+  id_alvo: IdJogador,
+  intencao: IntencaoAcao
+): ResultadoAcao {
+  const atacante = partida.jogadores[id_atacante];
+  const alvo = partida.jogadores[id_alvo];
+  const logs: LogEntry[] = [];
+
+  // Slot 01 — contrato: ator do turno + localizar a técnica (ficha -> mão -> spec)
+  const ator = intencao.parametros?.ator_id;
+  if (typeof ator === 'string' && ator !== id_atacante) {
+    return { ok: false, motivo: 'fora_do_turno', partida, logs };
+  }
+  const skillId =
+    intencao.carta_id ??
+    (typeof intencao.parametros?.skill_id === 'string' ? intencao.parametros.skill_id : null);
+  if (!skillId) return { ok: false, motivo: 'tecnica_sem_id', partida, logs };
+
+  const daFicha = atacante.ficha.skills.find((s) => s.id === skillId) ?? null;
+  const daMao = atacante.cartas_mao.find((c) => c.id === skillId) ?? null;
+  const spec = specSkill(skillId);
+  if (!daFicha && !daMao && !spec) {
+    return { ok: false, motivo: `tecnica_nao_encontrada (${skillId})`, partida, logs };
+  }
+  const nome = daFicha?.nome ?? skillId;
+  const efeito = (daFicha?.efeito ?? {}) as Record<string, unknown>;
+
+  // Slot 02 — EA (com reduções ativas), alcance hex + LoS, alvo
+  const cme =
+    modificadoresAgregados((partida as any).condicao ?? estadoCondicaoVazio())
+      .modificador_custo_ea_global ?? 0;
+  const custoNom =
+    typeof efeito.custo_ea === 'number' ? efeito.custo_ea : CUSTO_TECNICA_PADRAO;
+  const custo = Math.max(0, custoNom * atacante.custo_ea_mult * (1 + cme));
+  if (atacante.ea_atual < custo) {
+    return {
+      ok: false,
+      motivo: `ea_insuficiente (necessário=${custo.toFixed(2)}, atual=${atacante.ea_atual.toFixed(2)})`,
+      partida,
+      logs,
+    };
+  }
+  const alcance = typeof efeito.alcance === 'string' ? efeito.alcance : 'media';
+  const pos = (partida as any).posicao_hex as
+    | Record<IdJogador, { q: number; r: number }>
+    | undefined;
+  if (pos && pos[id_atacante] && pos[id_alvo]) {
+    if (!emAlcanceHex(pos[id_atacante], pos[id_alvo], alcance)) {
+      return { ok: false, motivo: `fora_de_alcance (${alcance})`, partida, logs };
+    }
+    if (!hexLoS(pos[id_atacante], pos[id_alvo], new Set<string>())) {
+      return { ok: false, motivo: 'sem_linha_de_visao', partida, logs };
+    }
+  } else if (!emAlcance(alcance, partida.distancia ?? 1)) {
+    return { ok: false, motivo: `fora_de_alcance (${alcance})`, partida, logs };
+  }
+
+  // Slot 03 — consome EA, aplica dano/deslocamento e loga
+  const atacante_pos: JogadorEstado = {
+    ...atacante,
+    ea_atual: Math.max(0, atacante.ea_atual - custo),
+  };
+  log(partida, logs, {
+    tipo: 'acao',
+    mensagem: `${atacante.ficha.name} usa a técnica "${nome}" em ${alvo.ficha.name}`,
+    autor: id_atacante,
+    alvo: id_alvo,
+    payload: { tecnica: skillId, custo_ea: custo, alcance },
+  });
+  log(partida, logs, {
+    tipo: 'ea_gasto',
+    mensagem: `EA: -${custo.toFixed(2)} (atual=${atacante_pos.ea_atual.toFixed(2)})`,
+    autor: id_atacante,
+    payload: { custo, ea_restante: atacante_pos.ea_atual },
+  });
+
+  let partida_pos: PartidaEstado = {
+    ...partida,
+    jogadores: { ...partida.jogadores, [id_atacante]: atacante_pos },
+  };
+
+  const desl = spec?.deslocamento;
+  if (desl) {
+    if (pos && pos[id_atacante] && pos[id_alvo]) {
+      const linha = hexLine(pos[id_atacante], pos[id_alvo]);
+      const passo = linha.length > 1
+        ? { q: linha[1].q - pos[id_atacante].q, r: linha[1].r - pos[id_atacante].r }
+        : { q: 1, r: 0 };
+      const sinal = desl.tipo === 'puxar' || desl.tipo === 'recuar' ? -1 : 1;
+      const novo = deslocarHex(pos[id_alvo], { q: passo.q * sinal, r: passo.r * sinal }, desl.casas);
+      const pHex: Record<IdJogador, { q: number; r: number }> = { ...pos, [id_alvo]: novo };
+      partida_pos = { ...partida_pos, posicao_hex: pHex };
+      log(partida_pos, logs, {
+        tipo: 'status',
+        mensagem: `Deslocamento ${desl.tipo} (${desl.casas} casas): ${id_alvo} -> ${novo.q},${novo.r}`,
+        autor: id_atacante,
+        alvo: id_alvo,
+        payload: { deslocamento: desl.tipo, casas: desl.casas, q: novo.q, r: novo.r },
+      });
+    } else {
+      const d0 = partida.distancia ?? 1;
+      const d1 = desl.tipo === 'puxar' || desl.tipo === 'recuar'
+        ? Math.max(0, d0 - desl.casas)
+        : Math.min(12, d0 + desl.casas);
+      partida_pos = { ...partida_pos, distancia: d1 };
+      log(partida_pos, logs, {
+        tipo: 'status',
+        mensagem: `Deslocamento ${desl.tipo}: ${d0} -> ${d1}`,
+        autor: id_atacante,
+        alvo: id_alvo,
+        payload: { deslocamento: desl.tipo, casas: desl.casas, distancia: d1 },
+      });
+    }
+  }
+
+  const modDano = typeof efeito.modificador_dano === 'number' ? efeito.modificador_dano : 1;
+  const dano = getDanoTecnica(atacante_pos, modDano, getNivelLuta(atacante)) * (spec?.crit_mult ?? 1);
+  if (dano > 0) partida_pos = aplicarDanoNoAlvo(partida_pos, id_alvo, dano, logs);
+
+  return {
+    ok: true,
+    partida: { ...partida_pos, log_combate: [...partida.log_combate, ...logs] },
+    logs,
+  };
+}
 // Resolvedor (entry point)
 // ============================================================
 
@@ -982,6 +1110,7 @@ export function resolverAcao(
     case 'passar':
       return acaoPassar(partida, id_atacante);
     case 'tecnica':
+      return acaoTecnica(partida, id_atacante, id_alvo, intencao);
     case 'esquiva':
     case 'usar_item':
     case 'usar_reacao':
