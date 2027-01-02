@@ -293,7 +293,7 @@ export function almaPct(pv_atual: number, pv_max: number): number {
 // ============================================================
 // Slot 16 — Categorias de feiticeiro e os 9 atributos
 // ============================================================
-export type CategoriaFeiticeiro = 'Feiticeiro' | 'Restrição Celestial' | 'Congênita' | 'Receptáculo';
+export type CategoriaFeiticeiro = 'Feiticeiro' | 'Restrição Celestial' | 'Congênita' | 'Receptáculo' | 'Corpo Amaldiçoado' | 'Espírito Amaldiçoado';
 
 export interface NoveAtributos {
   controle_ea: number;
@@ -305,6 +305,7 @@ export interface NoveAtributos {
   nucleo_switch: number;
   tecnicas_barreira: number;
   precisao_ea: number;
+  probabilidade_kokusen: number;
 }
 
 export const CAMPOS_ATRIBUTOS_9 = [
@@ -313,3 +314,14 @@ export const CAMPOS_ATRIBUTOS_9 = [
 ] as const;
 
 export const ESCALA_ATRIBUTOS = { min: 0, max: 10 } as const;
+export type DezAtributos = NoveAtributos;
+export const CAMPOS_ATRIBUTOS_10 = [...CAMPOS_ATRIBUTOS_9, 'probabilidade_kokusen'] as const;
+
+export const ESCALA_NIVEL: Record<string, number> = {
+  zero: 0, '4º grau': 1, '3º grau': 2, '2º grau': 3, 'semi-1º grau': 4, '1º grau': 5, especial: 6, 'especial calamidade': 7, s: 8,
+};
+
+export function nivelParaNumero(nivel: string): number {
+  const k = nivel.trim().toLowerCase();
+  return ESCALA_NIVEL[k] ?? NaN;
+}

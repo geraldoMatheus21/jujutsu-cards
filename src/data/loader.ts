@@ -343,13 +343,13 @@ export function validarTudo(): { ok: boolean; erros: string[] } {
 // ============================================================
 // Slot 16 — validação dos 9 atributos / categoria
 // ============================================================
-export const CATEGORIAS_FEITICEIRO = ['Feiticeiro', 'Restrição Celestial', 'Congênita', 'Receptáculo'] as const;
+export const CATEGORIAS_FEITICEIRO = ['Feiticeiro', 'Restrição Celestial', 'Congênita', 'Receptáculo', 'Corpo Amaldiçoado', 'Espírito Amaldiçoado'] as const;
 
 export function validarNoveAtributos(raw: unknown): string[] {
   const erros: string[] = [];
   if (!raw || typeof raw !== 'object') return ['atributos_9 ausente'];
   const r = raw as Record<string, unknown>;
-  for (const k of ['controle_ea', 'forca_bruta', 'tecnica_de_luta', 'habilidade_armas', 'alma', 'energia_amaldicoada', 'nucleo_switch', 'tecnicas_barreira', 'precisao_ea']) {
+  for (const k of ['controle_ea', 'forca_bruta', 'tecnica_de_luta', 'habilidade_armas', 'alma', 'energia_amaldicoada', 'nucleo_switch', 'tecnicas_barreira', 'precisao_ea', 'probabilidade_kokusen']) {
     const v = r[k];
     if (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || v > 10) erros.push(`atributo ${k} fora da escala (${String(v)})`);
   }
