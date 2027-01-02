@@ -894,5 +894,10 @@
         "pct_max": 2.5
       }
     }
+  },
+  "kokusen": {
+    "prob": 0.05,
+    "mult_dano": 2.5,
+    "restaura_ea_pct": 0.1
   }
 }
