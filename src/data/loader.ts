@@ -116,6 +116,23 @@ import megumiRaw from '../../data/characters/02-megumi-fushiguro-morte-feto.json
 import nobaraRaw from '../../data/characters/03-nobara-kugisaki-morte-feto.json';
 import nanamiRaw from '../../data/characters/04-kento-nanami-morte-feto.json';
 import gojoRaw from '../../data/characters/05-satoru-gojo-primeira-temporada.json';
+import yutaRaw from '../../data/characters/06-yuta-okkotsu-jjk0.json';
+import getoRaw from '../../data/characters/07-suguru-geto.json';
+import tojiRaw from '../../data/characters/08-toji-fushiguro.json';
+import todoRaw from '../../data/characters/09-aoi-todo.json';
+import inumakiRaw from '../../data/characters/10-toge-inumaki.json';
+import pandaRaw from '../../data/characters/11-panda.json';
+import makiRaw from '../../data/characters/12-maki-zenin.json';
+import noritoshiRaw from '../../data/characters/13-noritoshi-kamo.json';
+import momoRaw from '../../data/characters/14-momo-nishimiya.json';
+import maiRaw from '../../data/characters/15-mai-zenin.json';
+import kokichiRaw from '../../data/characters/16-kokichi-muta-mechamaru.json';
+import miwaRaw from '../../data/characters/17-kasumi-miwa.json';
+import hanamiRaw from '../../data/characters/18-hanami.json';
+import kusakabeRaw from '../../data/characters/19-atsuya-kusakabe.json';
+import yujiIntRaw from '../../data/characters/20-yuji-itadori-intercambio.json';
+import megumiIntRaw from '../../data/characters/21-megumi-fushiguro-intercambio.json';
+import nobaraIntRaw from '../../data/characters/22-nobara-kugisaki-intercambio.json';
 
 // ============================================================
 // Validação de ficha
@@ -215,6 +232,91 @@ const FICHAS_RAW: readonly FichaEntrada[] = [
     raw: gojoRaw,
     contexto: '05-satoru-gojo-primeira-temporada.json',
     id_esperado: 'satoru-gojo-primeira-temporada',
+  },
+  {
+    raw: yutaRaw,
+    contexto: '06-yuta-okkotsu-jjk0.json',
+    id_esperado: 'yuta-okkotsu-jjk0',
+  },
+  {
+    raw: getoRaw,
+    contexto: '07-suguru-geto.json',
+    id_esperado: 'suguru-geto',
+  },
+  {
+    raw: tojiRaw,
+    contexto: '08-toji-fushiguro.json',
+    id_esperado: 'toji-fushiguro',
+  },
+  {
+    raw: todoRaw,
+    contexto: '09-aoi-todo.json',
+    id_esperado: 'aoi-todo',
+  },
+  {
+    raw: inumakiRaw,
+    contexto: '10-toge-inumaki.json',
+    id_esperado: 'toge-inumaki',
+  },
+  {
+    raw: pandaRaw,
+    contexto: '11-panda.json',
+    id_esperado: 'panda',
+  },
+  {
+    raw: makiRaw,
+    contexto: '12-maki-zenin.json',
+    id_esperado: 'maki-zenin',
+  },
+  {
+    raw: noritoshiRaw,
+    contexto: '13-noritoshi-kamo.json',
+    id_esperado: 'noritoshi-kamo',
+  },
+  {
+    raw: momoRaw,
+    contexto: '14-momo-nishimiya.json',
+    id_esperado: 'momo-nishimiya',
+  },
+  {
+    raw: maiRaw,
+    contexto: '15-mai-zenin.json',
+    id_esperado: 'mai-zenin',
+  },
+  {
+    raw: kokichiRaw,
+    contexto: '16-kokichi-muta-mechamaru.json',
+    id_esperado: 'kokichi-muta-mechamaru',
+  },
+  {
+    raw: miwaRaw,
+    contexto: '17-kasumi-miwa.json',
+    id_esperado: 'kasumi-miwa',
+  },
+  {
+    raw: hanamiRaw,
+    contexto: '18-hanami.json',
+    id_esperado: 'hanami',
+  },
+  {
+    raw: kusakabeRaw,
+    contexto: '19-atsuya-kusakabe.json',
+    id_esperado: 'atsuya-kusakabe',
+  },
+  {
+    raw: yujiIntRaw,
+    contexto: '20-yuji-itadori-intercambio.json',
+    id_esperado: 'yuji-itadori-intercambio',
+  },
+  {
+    raw: megumiIntRaw,
+    contexto: '21-megumi-fushiguro-intercambio.json',
+    id_esperado: 'megumi-fushiguro-intercambio',
+  },
+  {
+    raw: nobaraIntRaw,
+    contexto: '22-nobara-kugisaki-intercambio.json',
+    id_esperado: 'nobara-kugisaki-intercambio',
   },
 ];
 
