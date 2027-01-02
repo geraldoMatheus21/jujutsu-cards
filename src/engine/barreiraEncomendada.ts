@@ -153,3 +153,17 @@ export function desfazer(barreira: Barreira): Barreira {
   if (!barreira.ativa) return barreira;
   return { ...barreira, hp_atual: 0, ativa: false };
 }
+
+// ============================================================
+// Slot 08 — evento ao_quebrar_barreira
+// ============================================================
+export interface EventoQuebraBarreira {
+  tipo: 'ao_quebrar_barreira';
+  criada_por: string;
+  hp_max: number;
+}
+
+export function eventoQuebraBarreira(r: AplicarDanoResult): EventoQuebraBarreira | null {
+  if (!r.quebrada) return null;
+  return { tipo: 'ao_quebrar_barreira', criada_por: r.barreira.criada_por, hp_max: r.barreira.hp_max };
+}
