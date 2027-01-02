@@ -1,0 +1,9 @@
+{
+  "id": "20270102-093925-fila-29",
+  "descricao": "fila 29",
+  "script": "scripts/20270102-093925-fila-29.sh",
+  "sha256": "457b572984ab8ce55beeb0870c5efe0e9ebf170d5149577175202716368e07de",
+  "criado_em": "2027-01-02T12:39:27.295Z",
+  "autor": "web:fila",
+  "status": "pendente"
+}
