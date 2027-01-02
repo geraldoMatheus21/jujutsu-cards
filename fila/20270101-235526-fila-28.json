@@ -1,0 +1,9 @@
+{
+  "id": "20270101-235526-fila-28",
+  "descricao": "fila 28",
+  "script": "scripts/20270101-235526-fila-28.sh",
+  "sha256": "457b572984ab8ce55beeb0870c5efe0e9ebf170d5149577175202716368e07de",
+  "criado_em": "2027-01-02T02:55:27.534Z",
+  "autor": "web:fila",
+  "status": "pendente"
+}
