@@ -427,10 +427,21 @@ function acaoArteMarcial(
     };
   }
 
-  const dano_bruto =
+  let dano_bruto =
     getDanoTecnica(atacante_pos, tecnica.modificador_dano, nivel)
       * (sp?.crit_mult ?? 1)
       * (atacante.ficha.id.toLowerCase().includes('megumi') && tecnica.alcance === 'corpo-a-corpo' ? 0.7 : 1);
+  if (comEa) {
+    const d = rolarDadoPotencia(atacante.ficha.schema_slots['1_grau'], rng);
+    dano_bruto = dano_bruto * d.pct;
+    log(partida, logs, {
+      tipo: 'acao',
+      mensagem: `Dado de potencia (${atacante.ficha.schema_slots['1_grau']}): d${d.faces}=${d.face} -> x${d.pct}`,
+      autor: id_atacante,
+      alvo: id_alvo,
+      payload: { face: d.face, faces: d.faces, pct: d.pct },
+    });
+  }
   partida_pos = aplicarDanoNoAlvo(partida_pos, id_alvo, dano_bruto, logs);
 
   return {
