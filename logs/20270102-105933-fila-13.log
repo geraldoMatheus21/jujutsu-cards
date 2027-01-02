@@ -3,3 +3,13 @@
 == script: scripts/20270102-105933-fila-13.sh
 == sha256: fc0ac4ab1a145a79d5cef820bc0591ef5c4dcc422f4de1b1033faf46e82beec7
 
+[main 9383899] wireframe: alcanceHex LoS+vetor (slot 36)
+ 3 files changed, 26 insertions(+), 1 deletion(-)
+ create mode 100644 logs/20270102-105933-fila-13.log
+ create mode 100644 src/engine/alcanceHex.ts
+From https://github.com/geraldoMatheus21/jujutsu-cards
+ * branch            main       -> FETCH_HEAD
+
+== fim: 2027-01-02T14:00:17+0000
+== codigo_saida: 0
+== duracao_ms: 1785
