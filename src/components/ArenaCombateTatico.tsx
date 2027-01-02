@@ -193,6 +193,7 @@ return(<div className="arena-combate-tatica" style={{display:'flex',flexDirectio
 {encerrada&&(<div style={{...box,textAlign:'center',fontSize:14,color:'#4caf50',fontWeight:'bold'}}>Partida encerrada. Vencedor: {partida.vencedor?partida.jogadores[partida.vencedor].ficha.name:'—'}</div>)}
 {!encerrada&&(<div style={box}>
 <div style={{fontSize:12,color:'#888',marginBottom:8}}>Ações — {ativo.ficha.name} (turno {partida.turno_atual})</div>
+<InventarioArmas armas={[ativo.ferramenta_equipada?.nome].filter((x):x is string=>Boolean(x))} equipada={ativo.ferramenta_equipada?.nome ?? null} onEquipar={()=>{}} />
 <DockArtesMarciais artes={ativo.cartas_mao.filter((x:any)=>x.tipo==="arte_marcial").map((x:any)=>({id:x.id,nome:x.nome,danoMedio:danoMedioCarta(ativo,x)}))} onUsar={(id)=>uc(id)} />
 <DockAtaque variantes={[{id:"ataque_basico",nome:"Ataque básico",danoMedio:danoMedioBasico(ativo)}]} onUsar={()=>ab()} />
 <DockSkills skills={ativo.ficha.skills.map(s=>({id:s.id,nome:s.nome,custoEa:0}))} onUsar={(id)=>usarSkill(id)} />
