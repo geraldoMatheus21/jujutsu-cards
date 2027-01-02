@@ -3,3 +3,13 @@
 == script: scripts/20270102-122325-fila-5.sh
 == sha256: 872b8fd4f59efca827f1461f32ca6084a0d12f069222b9f5625f1ec7adbdf30f
 
+[main da21600] esquiva: helper resolverEsquiva
+ 3 files changed, 10 insertions(+), 1 deletion(-)
+ create mode 100644 logs/20270102-122325-fila-5.log
+ create mode 100644 src/engine/esquiva.ts
+From https://github.com/geraldoMatheus21/jujutsu-cards
+ * branch            main       -> FETCH_HEAD
+
+== fim: 2027-01-02T15:24:05+0000
+== codigo_saida: 0
+== duracao_ms: 1652
