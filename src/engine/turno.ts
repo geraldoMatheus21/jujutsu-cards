@@ -185,6 +185,7 @@ export function processarFaseInicio(partida: PartidaEstado): PartidaEstado {
     fase_atual: 'inicio',
     vencedor,
     encerrada,
+    pontos_movimento: pontosMovimentoDoTurno(partida.turno_atual),
   };
   nova_partida = logLista(nova_partida, logs);
   nova_partida = logAdicionar(nova_partida, {
