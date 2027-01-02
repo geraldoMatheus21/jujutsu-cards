@@ -1,0 +1,9 @@
+{
+  "id": "20270102-122829-fila-15",
+  "descricao": "fila 15",
+  "script": "scripts/20270102-122829-fila-15.sh",
+  "sha256": "afa1fd9001a7c53f285fcedb6c06067f113884be13bf6c0e432747c7c9e5ce84",
+  "criado_em": "2027-01-02T15:28:31.036Z",
+  "autor": "web:fila",
+  "status": "pendente"
+}
