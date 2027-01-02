@@ -3,3 +3,14 @@
 == script: scripts/20270102-120604-fila-2.sh
 == sha256: 853f04e76cb5bfb385a75c7487a29128f1d708f618c71998baf5d2b71098ddac
 
+[main 4dcd620] replay snapshot + validarBoot (slots 49-50)
+ 4 files changed, 12 insertions(+), 1 deletion(-)
+ create mode 100644 logs/20270102-120604-fila-2.log
+ create mode 100644 src/engine/bootValidacao.ts
+ create mode 100644 src/engine/replaySnapshot.ts
+From https://github.com/geraldoMatheus21/jujutsu-cards
+ * branch            main       -> FETCH_HEAD
+
+== fim: 2027-01-02T15:06:48+0000
+== codigo_saida: 0
+== duracao_ms: 1534
