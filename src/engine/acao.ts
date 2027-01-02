@@ -464,6 +464,14 @@ function acaoArteMarcial(
       payload: { face: d.face, faces: d.faces, pct: d.pct },
     });
   }
+  const kkCfg2 = (rulesGlobal as any)?.kokusen ?? {};
+  const kkProb2 = typeof kkCfg2.prob === 'number' ? kkCfg2.prob : 0.05;
+  const kkMult2 = typeof kkCfg2.mult_dano === 'number' ? kkCfg2.mult_dano : 2.5;
+  const kokusen2 = rng() < kkProb2;
+  if (kokusen2) {
+    dano_bruto = dano_bruto * kkMult2;
+    log(partida, logs, { tipo: 'acao', mensagem: `KOKUSEN! dano x${kkMult2}`, autor: id_atacante, alvo: id_alvo, payload: { kokusen: true, mult: kkMult2 } });
+  }
   partida_pos = aplicarDanoNoAlvo(partida_pos, id_alvo, dano_bruto, logs);
 
   return {
@@ -621,6 +629,14 @@ function acaoGrampo(
       [id_alvo]: { ...alvo, pregos_cravados: res.estado_pos.pregos },
     },
   };
+  const kkCfg2 = (rulesGlobal as any)?.kokusen ?? {};
+  const kkProb2 = typeof kkCfg2.prob === 'number' ? kkCfg2.prob : 0.05;
+  const kkMult2 = typeof kkCfg2.mult_dano === 'number' ? kkCfg2.mult_dano : 2.5;
+  const kokusen2 = rng() < kkProb2;
+  if (kokusen2) {
+    dano_bruto = dano_bruto * kkMult2;
+    log(partida, logs, { tipo: 'acao', mensagem: `KOKUSEN! dano x${kkMult2}`, autor: id_atacante, alvo: id_alvo, payload: { kokusen: true, mult: kkMult2 } });
+  }
   partida_pos = aplicarDanoNoAlvo(partida_pos, id_alvo, dano_bruto, logs);
 
   return {
