@@ -158,3 +158,16 @@ export function puxar(distancia: number, casas: number): number {
 export function distanciaEntre(pos_a: number, pos_b: number): number {
   return Math.abs(pos_a - pos_b);
 }
+
+// ============================================================
+// Slot 11 — Esquiva e mobilidade no hex
+// ============================================================
+export function custoMovimentoTerreno(terreno: string, base = 1): number {
+  if (terreno === 'risco') return base + 1;
+  if (terreno === 'cobertura') return base + 1;
+  return base;
+}
+
+export function chanceEsquivaTotal(modificador_esquiva: number): number {
+  return Math.max(0, Math.min(0.9, modificador_esquiva));
+}
