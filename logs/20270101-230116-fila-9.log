@@ -3,3 +3,12 @@
 == script: scripts/20270101-230116-fila-9.sh
 == sha256: 67a9b9ea1bbbcc0c13a876143d52539c5dce9eb82f1a28b319791bfe4393e063
 
+[main d3496d8] reacao: janela pre-dano + reacoesDaMao (slot 07)
+ 3 files changed, 25 insertions(+), 1 deletion(-)
+ create mode 100644 logs/20270101-230116-fila-9.log
+From https://github.com/geraldoMatheus21/jujutsu-cards
+ * branch            main       -> FETCH_HEAD
+
+== fim: 2027-01-02T02:01:57+0000
+== codigo_saida: 0
+== duracao_ms: 1416
