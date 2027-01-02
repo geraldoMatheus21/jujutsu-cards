@@ -150,3 +150,21 @@ export function mitigarComSwitch(input: MitigarComSwitchInput): MitigarComSwitch
     barreira_quebrada,
   };
 }
+
+// ============================================================
+// Dado de potência por grau (Slot 04)
+// ============================================================
+export interface DadoPotencia { faces: number; pct_min: number; pct_max: number }
+
+export function dadoPotenciaDoGrau(grau: string): DadoPotencia {
+  const g = (rulesGlobal as any)?.dado_potencia?.graus?.[grau];
+  if (g && typeof g.faces === 'number') return g as DadoPotencia;
+  return { faces: 6, pct_min: 0.6, pct_max: 1.1 };
+}
+
+export function rolarDadoPotencia(grau: string, rng: () => number = Math.random): { face: number; faces: number; pct: number } {
+  const d = dadoPotenciaDoGrau(grau);
+  const face = Math.min(d.faces, Math.max(1, Math.floor(rng() * d.faces) + 1));
+  const pct = d.pct_min + ((face - 1) / Math.max(1, d.faces - 1)) * (d.pct_max - d.pct_min);
+  return { face, faces: d.faces, pct: Math.round(pct * 100) / 100 };
+}
