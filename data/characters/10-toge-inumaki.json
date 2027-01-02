@@ -1,0 +1,71 @@
+{
+  "id": "toge-inumaki",
+  "name": "Toge Inumaki",
+  "arc": "Intercâmbio das Escolas Irmãs",
+  "schema_slots": {
+    "1_grau": "1º Grau",
+    "2_categoria_taxonomica": [
+      "Congênita"
+    ],
+    "3_pv_base": 40,
+    "4_ea_base": 85,
+    "5_def_base": 7,
+    "6_atk_base": 8,
+    "7_manipulacao_ea": "1º Grau",
+    "8_vocacao": [
+      "Artes Marciais"
+    ],
+    "9_inventario": {
+      "weapon_slots": 1,
+      "equipped_weapon": "spray-de-garganta",
+      "deck_capacity": "padrao",
+      "pending_tasks": []
+    },
+    "10_removido": null,
+    "11_estado_ea_switch": {
+      "ui_control": "foguinho",
+      "default_state": "OFF",
+      "targets": [
+        "TASO",
+        "card"
+      ]
+    },
+    "12_nivel_luta": "1º Grau"
+  },
+  "nivel_barreira": 2,
+  "skills": [
+    {
+      "id": "desapareca",
+      "nome": "Desapareça",
+      "descricao": "",
+      "efeito": {}
+    },
+    {
+      "id": "se-esmaga",
+      "nome": "Se Esmaga",
+      "descricao": "",
+      "efeito": {}
+    },
+    {
+      "id": "se-explode",
+      "nome": "Se Explode",
+      "descricao": "",
+      "efeito": {}
+    }
+  ],
+  "atributos_10": {
+    "controle_ea": 3,
+    "forca_bruta": 3,
+    "tecnica_de_luta": 3,
+    "habilidade_armas": 1,
+    "alma": 5,
+    "energia_amaldicoada": 5,
+    "nucleo_switch": 5,
+    "tecnicas_barreira": 4,
+    "precisao_ea": 5,
+    "probabilidade_kokusen": 1
+  },
+  "nucleo_switch_cor": "Azul",
+  "pacto_vinculativo_usado": false,
+  "pacto_vinculativo_ativo": false
+}

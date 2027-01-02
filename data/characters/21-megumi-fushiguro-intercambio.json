@@ -1,0 +1,83 @@
+{
+  "id": "megumi-fushiguro-intercambio",
+  "name": "Megumi Fushiguro (Intercâmbio)",
+  "arc": "Intercâmbio das Escolas Irmãs",
+  "schema_slots": {
+    "1_grau": "Semi-1º Grau",
+    "2_categoria_taxonomica": [
+      "Feiticeiro"
+    ],
+    "3_pv_base": 34,
+    "4_ea_base": 85,
+    "5_def_base": 6,
+    "6_atk_base": 7,
+    "7_manipulacao_ea": "Semi-1º Grau",
+    "8_vocacao": [
+      "Artes Marciais"
+    ],
+    "9_inventario": {
+      "weapon_slots": 1,
+      "equipped_weapon": null,
+      "deck_capacity": "padrao",
+      "pending_tasks": []
+    },
+    "10_removido": null,
+    "11_estado_ea_switch": {
+      "ui_control": "foguinho",
+      "default_state": "OFF",
+      "targets": [
+        "TASO",
+        "card"
+      ]
+    },
+    "12_nivel_luta": "Semi-1º Grau"
+  },
+  "nivel_barreira": 3,
+  "skills": [
+    {
+      "id": "inventario-nas-sombras-3-ferramentas",
+      "nome": "Inventário nas Sombras (3 Ferramentas)",
+      "descricao": "",
+      "efeito": {}
+    },
+    {
+      "id": "cao-divino-totalidade-kon",
+      "nome": "Cão Divino: Totalidade (Kon)",
+      "descricao": "",
+      "efeito": {}
+    },
+    {
+      "id": "bansho-elefante-maximo",
+      "nome": "Bansho (Elefante Máximo)",
+      "descricao": "",
+      "efeito": {}
+    },
+    {
+      "id": "nue",
+      "nome": "Nue",
+      "descricao": "",
+      "efeito": {}
+    },
+    {
+      "id": "gama-coelhos-em-fuga",
+      "nome": "Gama & Coelhos em Fuga",
+      "descricao": "",
+      "efeito": {}
+    }
+  ],
+  "atributos_10": {
+    "controle_ea": 5,
+    "forca_bruta": 4,
+    "tecnica_de_luta": 3,
+    "habilidade_armas": 3,
+    "alma": 4,
+    "energia_amaldicoada": 4,
+    "nucleo_switch": 5,
+    "tecnicas_barreira": 3,
+    "precisao_ea": 4,
+    "probabilidade_kokusen": 2
+  },
+  "nucleo_switch_cor": "Azul",
+  "pacto_vinculativo_usado": false,
+  "pacto_vinculativo_ativo": false
+}

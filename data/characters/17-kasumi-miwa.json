@@ -1,0 +1,71 @@
+{
+  "id": "kasumi-miwa",
+  "name": "Kasumi Miwa",
+  "arc": "Intercâmbio das Escolas Irmãs",
+  "schema_slots": {
+    "1_grau": "3º Grau",
+    "2_categoria_taxonomica": [
+      "Feiticeiro"
+    ],
+    "3_pv_base": 22,
+    "4_ea_base": 38,
+    "5_def_base": 2,
+    "6_atk_base": 4,
+    "7_manipulacao_ea": "3º Grau",
+    "8_vocacao": [
+      "Artes Marciais"
+    ],
+    "9_inventario": {
+      "weapon_slots": 1,
+      "equipped_weapon": "katana-amaldicoada",
+      "deck_capacity": "padrao",
+      "pending_tasks": []
+    },
+    "10_removido": null,
+    "11_estado_ea_switch": {
+      "ui_control": "foguinho",
+      "default_state": "OFF",
+      "targets": [
+        "TASO",
+        "card"
+      ]
+    },
+    "12_nivel_luta": "3º Grau"
+  },
+  "nivel_barreira": 2,
+  "skills": [
+    {
+      "id": "dominio-simples-postura-de-carga",
+      "nome": "Domínio Simples — Postura de Carga",
+      "descricao": "",
+      "efeito": {}
+    },
+    {
+      "id": "saque-da-espada-battojutsu",
+      "nome": "Saque da Espada (Battojutsu)",
+      "descricao": "",
+      "efeito": {}
+    },
+    {
+      "id": "cortes-de-defesa-com-katana",
+      "nome": "Cortes de Defesa com Katana",
+      "descricao": "",
+      "efeito": {}
+    }
+  ],
+  "atributos_10": {
+    "controle_ea": 2,
+    "forca_bruta": 2,
+    "tecnica_de_luta": 2,
+    "habilidade_armas": 4,
+    "alma": 2,
+    "energia_amaldicoada": 2,
+    "nucleo_switch": 5,
+    "tecnicas_barreira": 2,
+    "precisao_ea": 3,
+    "probabilidade_kokusen": 2
+  },
+  "nucleo_switch_cor": "Azul",
+  "pacto_vinculativo_usado": false,
+  "pacto_vinculativo_ativo": false
+}

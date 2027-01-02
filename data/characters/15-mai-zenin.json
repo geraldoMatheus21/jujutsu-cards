@@ -1,0 +1,71 @@
+{
+  "id": "mai-zenin",
+  "name": "Mai Zenin",
+  "arc": "Intercâmbio das Escolas Irmãs",
+  "schema_slots": {
+    "1_grau": "3º Grau",
+    "2_categoria_taxonomica": [
+      "Feiticeiro"
+    ],
+    "3_pv_base": 22,
+    "4_ea_base": 38,
+    "5_def_base": 2,
+    "6_atk_base": 4,
+    "7_manipulacao_ea": "3º Grau",
+    "8_vocacao": [
+      "Artes Marciais"
+    ],
+    "9_inventario": {
+      "weapon_slots": 1,
+      "equipped_weapon": "revolver",
+      "deck_capacity": "padrao",
+      "pending_tasks": []
+    },
+    "10_removido": null,
+    "11_estado_ea_switch": {
+      "ui_control": "foguinho",
+      "default_state": "OFF",
+      "targets": [
+        "TASO",
+        "card"
+      ]
+    },
+    "12_nivel_luta": "3º Grau"
+  },
+  "nivel_barreira": 4,
+  "skills": [
+    {
+      "id": "disparo-preciso",
+      "nome": "Disparo Preciso",
+      "descricao": "",
+      "efeito": {}
+    },
+    {
+      "id": "rajada-de-tambores",
+      "nome": "Rajada de Tambores",
+      "descricao": "",
+      "efeito": {}
+    },
+    {
+      "id": "construcao-bala-surpresa",
+      "nome": "Construção — Bala Surpresa",
+      "descricao": "",
+      "efeito": {}
+    }
+  ],
+  "atributos_10": {
+    "controle_ea": 2,
+    "forca_bruta": 2,
+    "tecnica_de_luta": 2,
+    "habilidade_armas": 4,
+    "alma": 2,
+    "energia_amaldicoada": 3,
+    "nucleo_switch": 5,
+    "tecnicas_barreira": 4,
+    "precisao_ea": 5,
+    "probabilidade_kokusen": 2
+  },
+  "nucleo_switch_cor": "Azul",
+  "pacto_vinculativo_usado": false,
+  "pacto_vinculativo_ativo": false
+}

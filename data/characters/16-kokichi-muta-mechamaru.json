@@ -1,0 +1,72 @@
+{
+  "id": "kokichi-muta-mechamaru",
+  "name": "Kokichi Muta (Mechamaru)",
+  "arc": "Intercâmbio das Escolas Irmãs / Shibuya",
+  "schema_slots": {
+    "1_grau": "Semi-1º Grau",
+    "2_categoria_taxonomica": [
+      "Feiticeiro",
+      "Restrição Celestial"
+    ],
+    "3_pv_base": 34,
+    "4_ea_base": 85,
+    "5_def_base": 6,
+    "6_atk_base": 7,
+    "7_manipulacao_ea": "Semi-1º Grau",
+    "8_vocacao": [
+      "Artes Marciais"
+    ],
+    "9_inventario": {
+      "weapon_slots": 1,
+      "equipped_weapon": "corpo-marionete-mechamaru",
+      "deck_capacity": "padrao",
+      "pending_tasks": []
+    },
+    "10_removido": null,
+    "11_estado_ea_switch": {
+      "ui_control": "foguinho",
+      "default_state": "OFF",
+      "targets": [
+        "TASO",
+        "card"
+      ]
+    },
+    "12_nivel_luta": "Semi-1º Grau"
+  },
+  "nivel_barreira": 3,
+  "skills": [
+    {
+      "id": "ultra-canhao",
+      "nome": "Ultra Canhão",
+      "descricao": "",
+      "efeito": {}
+    },
+    {
+      "id": "modo-impulso-lamina-mecanica",
+      "nome": "Modo Impulso / Lâmina Mecânica",
+      "descricao": "",
+      "efeito": {}
+    },
+    {
+      "id": "sobrecarga-de-marionete",
+      "nome": "Sobrecarga de Marionete",
+      "descricao": "",
+      "efeito": {}
+    }
+  ],
+  "atributos_10": {
+    "controle_ea": 5,
+    "forca_bruta": 5,
+    "tecnica_de_luta": 3,
+    "habilidade_armas": 3,
+    "alma": 4,
+    "energia_amaldicoada": 6,
+    "nucleo_switch": 5,
+    "tecnicas_barreira": 3,
+    "precisao_ea": 5,
+    "probabilidade_kokusen": 2
+  },
+  "nucleo_switch_cor": "Azul",
+  "pacto_vinculativo_usado": false,
+  "pacto_vinculativo_ativo": false
+}

@@ -1,0 +1,83 @@
+{
+  "id": "noritoshi-kamo",
+  "name": "Noritoshi Kamo",
+  "arc": "Intercâmbio das Escolas Irmãs",
+  "schema_slots": {
+    "1_grau": "Semi-1º Grau",
+    "2_categoria_taxonomica": [
+      "Feiticeiro"
+    ],
+    "3_pv_base": 34,
+    "4_ea_base": 85,
+    "5_def_base": 6,
+    "6_atk_base": 7,
+    "7_manipulacao_ea": "Semi-1º Grau",
+    "8_vocacao": [
+      "Artes Marciais"
+    ],
+    "9_inventario": {
+      "weapon_slots": 1,
+      "equipped_weapon": "arco-e-flecha-amaldicoado",
+      "deck_capacity": "padrao",
+      "pending_tasks": []
+    },
+    "10_removido": null,
+    "11_estado_ea_switch": {
+      "ui_control": "foguinho",
+      "default_state": "OFF",
+      "targets": [
+        "TASO",
+        "card"
+      ]
+    },
+    "12_nivel_luta": "Semi-1º Grau"
+  },
+  "nivel_barreira": 4,
+  "skills": [
+    {
+      "id": "sangue-perfurante",
+      "nome": "Sangue Perfurante",
+      "descricao": "",
+      "efeito": {}
+    },
+    {
+      "id": "flecha",
+      "nome": "Flecha",
+      "descricao": "",
+      "efeito": {}
+    },
+    {
+      "id": "chuva-de-flechas-com-ea",
+      "nome": "Chuva de Flechas com EA",
+      "descricao": "",
+      "efeito": {}
+    },
+    {
+      "id": "prisao-de-sangue",
+      "nome": "Prisão de Sangue",
+      "descricao": "",
+      "efeito": {}
+    },
+    {
+      "id": "fluxo-das-escamas-vermelhas",
+      "nome": "Fluxo das Escamas Vermelhas",
+      "descricao": "",
+      "efeito": {}
+    }
+  ],
+  "atributos_10": {
+    "controle_ea": 4,
+    "forca_bruta": 3,
+    "tecnica_de_luta": 3,
+    "habilidade_armas": 4,
+    "alma": 4,
+    "energia_amaldicoada": 4,
+    "nucleo_switch": 5,
+    "tecnicas_barreira": 4,
+    "precisao_ea": 4,
+    "probabilidade_kokusen": 3
+  },
+  "nucleo_switch_cor": "Azul",
+  "pacto_vinculativo_usado": false,
+  "pacto_vinculativo_ativo": false
+}

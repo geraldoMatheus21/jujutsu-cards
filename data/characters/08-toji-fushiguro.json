@@ -1,0 +1,71 @@
+{
+  "id": "toji-fushiguro",
+  "name": "Toji Fushiguro",
+  "arc": "Inventário Oculto / Shibuya",
+  "schema_slots": {
+    "1_grau": "1º Grau",
+    "2_categoria_taxonomica": [
+      "Restrição Celestial"
+    ],
+    "3_pv_base": 40,
+    "4_ea_base": 85,
+    "5_def_base": 7,
+    "6_atk_base": 8,
+    "7_manipulacao_ea": "1º Grau",
+    "8_vocacao": [
+      "Artes Marciais"
+    ],
+    "9_inventario": {
+      "weapon_slots": 1,
+      "equipped_weapon": "tosama-longa",
+      "deck_capacity": "padrao",
+      "pending_tasks": []
+    },
+    "10_removido": null,
+    "11_estado_ea_switch": {
+      "ui_control": "foguinho",
+      "default_state": "OFF",
+      "targets": [
+        "TASO",
+        "card"
+      ]
+    },
+    "12_nivel_luta": "1º Grau"
+  },
+  "nivel_barreira": 0,
+  "skills": [
+    {
+      "id": "avancar-20-casas",
+      "nome": "Avançar 20 Casas",
+      "descricao": "",
+      "efeito": {}
+    },
+    {
+      "id": "corte-da-lamina-invertida",
+      "nome": "Corte da Lâmina Invertida",
+      "descricao": "",
+      "efeito": {}
+    },
+    {
+      "id": "emboscada-zero-ea",
+      "nome": "Emboscada Zero-EA",
+      "descricao": "",
+      "efeito": {}
+    }
+  ],
+  "atributos_10": {
+    "controle_ea": 0,
+    "forca_bruta": 6,
+    "tecnica_de_luta": 6,
+    "habilidade_armas": 6,
+    "alma": 5,
+    "energia_amaldicoada": 0,
+    "nucleo_switch": 0,
+    "tecnicas_barreira": 0,
+    "precisao_ea": 0,
+    "probabilidade_kokusen": 0
+  },
+  "nucleo_switch_cor": "Inativo",
+  "pacto_vinculativo_usado": false,
+  "pacto_vinculativo_ativo": false
+}

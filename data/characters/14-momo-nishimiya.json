@@ -1,0 +1,71 @@
+{
+  "id": "momo-nishimiya",
+  "name": "Momo Nishimiya",
+  "arc": "Intercâmbio das Escolas Irmãs",
+  "schema_slots": {
+    "1_grau": "2º Grau",
+    "2_categoria_taxonomica": [
+      "Feiticeiro"
+    ],
+    "3_pv_base": 29,
+    "4_ea_base": 62,
+    "5_def_base": 4,
+    "6_atk_base": 6,
+    "7_manipulacao_ea": "2º Grau",
+    "8_vocacao": [
+      "Artes Marciais"
+    ],
+    "9_inventario": {
+      "weapon_slots": 1,
+      "equipped_weapon": "vassoura",
+      "deck_capacity": "padrao",
+      "pending_tasks": []
+    },
+    "10_removido": null,
+    "11_estado_ea_switch": {
+      "ui_control": "foguinho",
+      "default_state": "OFF",
+      "targets": [
+        "TASO",
+        "card"
+      ]
+    },
+    "12_nivel_luta": "2º Grau"
+  },
+  "nivel_barreira": 4,
+  "skills": [
+    {
+      "id": "rajada-de-vento",
+      "nome": "Rajada de Vento",
+      "descricao": "",
+      "efeito": {}
+    },
+    {
+      "id": "reconhecimento",
+      "nome": "Reconhecimento",
+      "descricao": "",
+      "efeito": {}
+    },
+    {
+      "id": "voo-evasivo",
+      "nome": "Voo Evasivo",
+      "descricao": "",
+      "efeito": {}
+    }
+  ],
+  "atributos_10": {
+    "controle_ea": 3,
+    "forca_bruta": 2,
+    "tecnica_de_luta": 2,
+    "habilidade_armas": 3,
+    "alma": 3,
+    "energia_amaldicoada": 3,
+    "nucleo_switch": 5,
+    "tecnicas_barreira": 4,
+    "precisao_ea": 3,
+    "probabilidade_kokusen": 2
+  },
+  "nucleo_switch_cor": "Azul",
+  "pacto_vinculativo_usado": false,
+  "pacto_vinculativo_ativo": false
+}

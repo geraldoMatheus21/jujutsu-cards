@@ -1,0 +1,71 @@
+{
+  "id": "maki-zenin",
+  "name": "Maki Zenin",
+  "arc": "Intercâmbio das Escolas Irmãs",
+  "schema_slots": {
+    "1_grau": "4º Grau",
+    "2_categoria_taxonomica": [
+      "Restrição Celestial"
+    ],
+    "3_pv_base": 16,
+    "4_ea_base": 25,
+    "5_def_base": 2,
+    "6_atk_base": 3,
+    "7_manipulacao_ea": "4º Grau",
+    "8_vocacao": [
+      "Artes Marciais"
+    ],
+    "9_inventario": {
+      "weapon_slots": 1,
+      "equipped_weapon": "lanca-amaldicoada",
+      "deck_capacity": "padrao",
+      "pending_tasks": []
+    },
+    "10_removido": null,
+    "11_estado_ea_switch": {
+      "ui_control": "foguinho",
+      "default_state": "OFF",
+      "targets": [
+        "TASO",
+        "card"
+      ]
+    },
+    "12_nivel_luta": "4º Grau"
+  },
+  "nivel_barreira": 0,
+  "skills": [
+    {
+      "id": "artes-marciais-todas",
+      "nome": "Artes Marciais (todas)",
+      "descricao": "",
+      "efeito": {}
+    },
+    {
+      "id": "desarmar",
+      "nome": "Desarmar",
+      "descricao": "",
+      "efeito": {}
+    },
+    {
+      "id": "investida-com-lanca-naginata",
+      "nome": "Investida com Lança/Naginata",
+      "descricao": "",
+      "efeito": {}
+    }
+  ],
+  "atributos_10": {
+    "controle_ea": 0,
+    "forca_bruta": 5,
+    "tecnica_de_luta": 5,
+    "habilidade_armas": 5,
+    "alma": 5,
+    "energia_amaldicoada": 0,
+    "nucleo_switch": 0,
+    "tecnicas_barreira": 0,
+    "precisao_ea": 0,
+    "probabilidade_kokusen": 0
+  },
+  "nucleo_switch_cor": "Inativo",
+  "pacto_vinculativo_usado": false,
+  "pacto_vinculativo_ativo": false
+}
