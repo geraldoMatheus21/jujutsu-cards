@@ -289,3 +289,27 @@ export function almaPct(pv_atual: number, pv_max: number): number {
   if (pv_max <= 0) return 0;
   return Math.max(0, Math.min(1, pv_atual / pv_max));
 }
+
+// ============================================================
+// Slot 16 — Categorias de feiticeiro e os 9 atributos
+// ============================================================
+export type CategoriaFeiticeiro = 'Feiticeiro' | 'Restrição Celestial' | 'Congênita' | 'Receptáculo';
+
+export interface NoveAtributos {
+  controle_ea: number;
+  forca_bruta: number;
+  tecnica_de_luta: number;
+  habilidade_armas: number;
+  alma: number;
+  energia_amaldicoada: number;
+  nucleo_switch: number;
+  tecnicas_barreira: number;
+  precisao_ea: number;
+}
+
+export const CAMPOS_ATRIBUTOS_9 = [
+  'controle_ea', 'forca_bruta', 'tecnica_de_luta', 'habilidade_armas', 'alma',
+  'energia_amaldicoada', 'nucleo_switch', 'tecnicas_barreira', 'precisao_ea',
+] as const;
+
+export const ESCALA_ATRIBUTOS = { min: 0, max: 10 } as const;
