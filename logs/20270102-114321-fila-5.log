@@ -1,0 +1,18 @@
+== maquinario: 20270102-114321-fila-5
+== inicio: 2027-01-02T14:44:04+0000
+== script: scripts/20270102-114321-fila-5.sh
+== sha256: 9b80aaacea4a3f4e162f8199e3e48650eab519f883ebdfc0dfaec1310db209a7
+
+BUILD FALHOU
+
+> jujutsu-cards@0.0.0 build
+> tsc -b && vite build
+
+src/components/ArenaCombateTatico.tsx(164,1): error TS2657: JSX expressions must have one parent element.
+src/components/ArenaCombateTatico.tsx(171,6): error TS1005: ',' expected.
+src/components/ArenaCombateTatico.tsx(238,1): error TS1381: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+src/components/ArenaCombateTatico.tsx(240,1): error TS1005: '}' expected.
+
+== fim: 2027-01-02T14:44:08+0000
+== codigo_saida: 0
+== duracao_ms: 4834
