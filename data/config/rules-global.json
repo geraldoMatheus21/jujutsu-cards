@@ -854,5 +854,45 @@
         "dano_ea_bonus": "acima_do_normal"
       }
     }
+  },
+  "dado_potencia": {
+    "descricao": "Dado de potencia de EA por grau: rola 1d<faces> e a face vira multiplicador (pct_min..pct_max).",
+    "graus": {
+      "4º Grau": {
+        "faces": 4,
+        "pct_min": 0.5,
+        "pct_max": 1
+      },
+      "3º Grau": {
+        "faces": 6,
+        "pct_min": 0.6,
+        "pct_max": 1.1
+      },
+      "2º Grau": {
+        "faces": 8,
+        "pct_min": 0.7,
+        "pct_max": 1.2
+      },
+      "Semi-1º Grau": {
+        "faces": 10,
+        "pct_min": 0.8,
+        "pct_max": 1.3
+      },
+      "1º Grau": {
+        "faces": 12,
+        "pct_min": 0.9,
+        "pct_max": 1.4
+      },
+      "Especial": {
+        "faces": 20,
+        "pct_min": 1,
+        "pct_max": 2
+      },
+      "Especial Calamidade": {
+        "faces": 30,
+        "pct_min": 1.2,
+        "pct_max": 2.5
+      }
+    }
   }
 }
