@@ -11,3 +11,11 @@
 - [ ] Modo CPU: botão "CPU joga" quando p2.
 - [ ] Fim: Partida encerrada → ModalFimPartida; Exportar Replay (JSON); onReiniciar.
 - [ ] Replay: escolher o JSON exportado e andar com <->.
+
+## Checklist manual (wireframe)
+1. ArenaLayout: topo (alvo + 5x5) / centro (tabuleiro) / coluna (log + fila)
+2. TopoArena: alvo com foco; placar 5x5 reflete alma
+3. ColunaDireita: filtros P1/P2/HEX/SISTEMA
+4. ZoomControles: + / - / reset
+5. Docks: Ataque, Condicoes, FilaMovimento 3-3-3-5, CartaoFeiticeiro, Skills, Artes Marciais
+6. PainelAtributos: 10 linhas + nucleo cor
