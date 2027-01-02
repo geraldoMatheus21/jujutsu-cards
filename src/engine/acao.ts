@@ -313,6 +313,17 @@ function acaoAtaqueBasico(
     atacante.ficha.id.toLowerCase().includes('megumi')
       ? getAtkEfetivo(atacante) * multDanoNivel(nivel) * 0.7
       : getAtkEfetivo(atacante) * multDanoNivel(nivel);
+  if (comEa) {
+    const d = rolarDadoPotencia(atacante.ficha.schema_slots['1_grau'], rng);
+    dano_bruto = dano_bruto * d.pct;
+    log(partida, logs, {
+      tipo: 'acao',
+      mensagem: `Dado de potencia (${atacante.ficha.schema_slots['1_grau']}): d${d.faces}=${d.face} -> x${d.pct}`,
+      autor: id_atacante,
+      alvo: id_alvo,
+      payload: { face: d.face, faces: d.faces, pct: d.pct },
+    });
+  }
   const partida_pos = aplicarDanoNoAlvo(partida, id_alvo, dano_bruto, logs);
 
   return {
