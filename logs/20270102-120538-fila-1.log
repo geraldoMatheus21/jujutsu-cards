@@ -3,3 +3,14 @@
 == script: scripts/20270102-120538-fila-1.sh
 == sha256: d18af12fa0a7f1a050ec38fe296d79635162fb543d76981d98c360c54a044173
 
+[main 262aba4] bot: POV + heuristicas (slots 47-48)
+ 4 files changed, 13 insertions(+), 1 deletion(-)
+ create mode 100644 logs/20270102-120538-fila-1.log
+ create mode 100644 src/engine/botHeuristicas.ts
+ create mode 100644 src/engine/botPov.ts
+From https://github.com/geraldoMatheus21/jujutsu-cards
+ * branch            main       -> FETCH_HEAD
+
+== fim: 2027-01-02T15:06:18+0000
+== codigo_saida: 0
+== duracao_ms: 1845
