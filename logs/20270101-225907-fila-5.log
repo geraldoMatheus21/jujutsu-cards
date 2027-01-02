@@ -4,3 +4,12 @@
 == sha256: 551a807f912944262a4cf07c7633663ac6d580b8f32298136fbe269ebfbc5ebc
 
 ok turno dreno
+[main ba5e1f9] turno: dreno EA de condicoes + expurgo (slot 10)
+ 3 files changed, 26 insertions(+), 1 deletion(-)
+ create mode 100644 logs/20270101-225907-fila-5.log
+From https://github.com/geraldoMatheus21/jujutsu-cards
+ * branch            main       -> FETCH_HEAD
+
+== fim: 2027-01-02T01:59:48+0000
+== codigo_saida: 0
+== duracao_ms: 2008
