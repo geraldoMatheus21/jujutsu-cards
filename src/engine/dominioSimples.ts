@@ -12,3 +12,12 @@ export function imunidadeDominioSimples(ds: DominioSimplesEstado): boolean {
 }
 
 export function podeManterDominioSimples(ds: DominioSimplesEstado): boolean { return ds.turnos < 5; }
+
+export function liberarSaque(ds: DominioSimplesEstado, casas = 5): { ok: boolean; casas: number } {
+  if (!ds.ativo || ds.carga < 1) return { ok: false, casas: 0 };
+  return { ok: true, casas: Math.min(5, casas) };
+}
+
+export function dominioSimplesNativo(tecnicasBarreira: number, novoEstiloSombra: boolean): boolean {
+  return novoEstiloSombra || tecnicasBarreira >= 2;
+}
