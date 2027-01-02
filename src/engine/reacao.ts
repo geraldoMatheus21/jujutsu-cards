@@ -16,3 +16,22 @@ export const listarReacoesValidas=(cs:CartaReacao[],ctx:ContextoReacao):CartaRea
 export const reacoesAtivaveis=(cs:CartaReacao[],ctx:ContextoReacao)=>cs.filter(c=>podeUsar(c,ctx).ok);
 export function aplicarReacao(c:CartaReacao,ctx:ContextoReacao):ResultadoReacao{const co=custoEfetivo(c,ctx.ea_mult_defensor);const b=Math.max(0,ctx.dano_bruto);let d=b;let ct=0;let rs=`${c.nome}: ${c.efeito}`;if(c.efeito==='esquiva'){d=0;rs=`${c.nome}: ESQUIVA`}else if(c.efeito==='reducao'){const p=Math.max(0,Math.min(1,c.reducao_pct??0));const fx=Math.max(0,c.reducao_fixa??0);d=Math.max(0,b*(1-p)-fx);rs=`${c.nome}: REDUÇÃO ${(p*100).toFixed(0)}%`}else{ct=Math.max(0,c.contra_pct?c.contra_pct*b:(c.contra_dano??0));if(c.deixa_passar_dano===false)d=0;rs=`${c.nome}: CONTRA-GOLPE ${ct.toFixed(2)}`}return{dano_bruto_apos:d,contra_dano:ct,custo_ea_gasto:co,resumo:rs}}
 export function aplicarPrimeiraValida(cs:CartaReacao[],ctx:ContextoReacao):{carta:CartaReacao;resultado:ResultadoReacao}|null{for(const c of cs)if(podeUsar(c,ctx).ok)return{carta:c,resultado:aplicarReacao(c,ctx)};return null}
+
+// ============================================================
+// Slot 07 — reação em duas etapas (pré-dano) + filtro pela mão
+// ============================================================
+export type EtapaReacao = 'pre_dano' | 'pos_dano';
+
+export interface JanelaReacao {
+  gatilho: GatilhoReacao;
+  dano_bruto: number;
+  etapa: EtapaReacao;
+}
+
+export function abrirJanelaPreDano(gatilho: GatilhoReacao, dano_bruto: number): JanelaReacao {
+  return { gatilho, dano_bruto, etapa: 'pre_dano' };
+}
+
+/** Só as cartas da mão que satisfazem custo e gatilho (Slot 07). */
+export const reacoesDaMao = (mao: CartaReacao[], ctx: ContextoReacao): CartaReacaoResolvida[] =>
+  listarReacoesValidas(mao, ctx).filter((r) => r.pode_usar);
