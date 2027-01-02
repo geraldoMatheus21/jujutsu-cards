@@ -3,3 +3,13 @@
 == script: scripts/20270102-122259-fila-4.sh
 == sha256: cd5c4e818a4eb133919eb3112c0c7fb9cc0600c3a6431fbebd99626913e25896
 
+[main db01a9b] kokusen: prob por atributo
+ 3 files changed, 8 insertions(+), 1 deletion(-)
+ create mode 100644 logs/20270102-122259-fila-4.log
+ create mode 100644 src/engine/kokusen.ts
+From https://github.com/geraldoMatheus21/jujutsu-cards
+ * branch            main       -> FETCH_HEAD
+
+== fim: 2027-01-02T15:23:41+0000
+== codigo_saida: 0
+== duracao_ms: 1623
