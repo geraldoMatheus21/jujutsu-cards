@@ -34,7 +34,7 @@ import type {
   IntencaoAcao,
   ResultadoAcao,
 } from '../types/game';
-import { mitigarComSwitch } from './mitigacao';
+import { mitigarComSwitch, rolarDadoPotencia } from './mitigacao';
 import { modificadoresAgregados, estadoCondicaoVazio } from './condicao';
 import { specSkill } from './skillsEspeciais';
 import { emAlcance } from './posicionamento';
@@ -275,6 +275,7 @@ function acaoAtaqueBasico(
   partida: PartidaEstado,
   id_atacante: IdJogador,
   id_alvo: IdJogador,
+  intencao: IntencaoAcao,
   rng: () => number
 ): ResultadoAcao {
   const atacante = partida.jogadores[id_atacante];
@@ -1092,7 +1093,7 @@ export function resolverAcao(
 
   switch (intencao.tipo) {
     case 'ataque_basico':
-      return acaoAtaqueBasico(partida, id_atacante, id_alvo, rng);
+      return acaoAtaqueBasico(partida, id_atacante, id_alvo, intencao, rng);
     case 'arte_marcial':
       return acaoArteMarcial(partida, id_atacante, id_alvo, intencao, rng);
     case 'atirar_prego':
