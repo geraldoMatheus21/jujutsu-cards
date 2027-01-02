@@ -193,6 +193,8 @@ return(<div className="arena-combate-tatica" style={{display:'flex',flexDirectio
 {encerrada&&(<div style={{...box,textAlign:'center',fontSize:14,color:'#4caf50',fontWeight:'bold'}}>Partida encerrada. Vencedor: {partida.vencedor?partida.jogadores[partida.vencedor].ficha.name:'—'}</div>)}
 {!encerrada&&(<div style={box}>
 <div style={{fontSize:12,color:'#888',marginBottom:8}}>Ações — {ativo.ficha.name} (turno {partida.turno_atual})</div>
+<CartaoFeiticeiro nome={ativo.ficha.name} pv={ativo.pv_atual} pvMax={ativo.pv_max} almaSegmentos={ativo.alma_segmentos} ea={ativo.ea_atual} eaMax={ativo.ea_max} eaOn={ativo.estado_foguinho==="ON"} />
+<PainelAtributos atributos={(ativo as any).atributos_10 ?? {}} nucleo={(ativo as any).nucleo_switch_cor} />
 <div style={{display:'flex',flexWrap:'wrap',gap:6,marginBottom:8}}>
 <button type="button" style={act} onClick={ab} disabled={vezCpu||hexDistance(posP1,posP2)>1||ativo.estado_foguinho==='OFF'}>Ataque Corpo a Corpo · médio {danoMedioBasico(ativo).toFixed(1)}</button>
 {alvoShikigami&&<button type="button" style={act} onClick={()=>atirarPregoEmAlvo(alvoShikigami.id)} disabled={vezCpu||movimentos>=3}>Atirar Prego — {alvoShikigami.nome}</button>}
