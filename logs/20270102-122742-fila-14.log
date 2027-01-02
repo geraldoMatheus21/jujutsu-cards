@@ -3,3 +3,13 @@
 == script: scripts/20270102-122742-fila-14.sh
 == sha256: 41f271792ba19b65fdbfb6fa32e119b5549f38aaff8cc649ee50bbc5a1ba4950
 
+[main 8d2b66a] docs: pendencias de teste
+ 3 files changed, 28 insertions(+), 1 deletion(-)
+ create mode 100644 docs/pendencias.md
+ create mode 100644 logs/20270102-122742-fila-14.log
+From https://github.com/geraldoMatheus21/jujutsu-cards
+ * branch            main       -> FETCH_HEAD
+
+== fim: 2027-01-02T15:28:45+0000
+== codigo_saida: 0
+== duracao_ms: 1101
