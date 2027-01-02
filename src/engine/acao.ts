@@ -333,7 +333,20 @@ function acaoAtaqueBasico(
       payload: { face: d.face, faces: d.faces, pct: d.pct },
     });
   }
-  const partida_pos = aplicarDanoNoAlvo(partida, id_alvo, dano_bruto, logs);
+  const kkCfg = (rulesGlobal as any)?.kokusen ?? {};
+  const kkProb = typeof kkCfg.prob === 'number' ? kkCfg.prob : 0.05;
+  const kkMult = typeof kkCfg.mult_dano === 'number' ? kkCfg.mult_dano : 2.5;
+  const kokusen = acertou && rng() < kkProb;
+  if (kokusen) {
+    dano_bruto = dano_bruto * kkMult;
+    log(partida, logs, { tipo: 'acao', mensagem: `KOKUSEN! dano x${kkMult}`, autor: id_atacante, alvo: id_alvo, payload: { kokusen: true, mult: kkMult } });
+  }
+  let partida_pos = aplicarDanoNoAlvo(partida, id_alvo, dano_bruto, logs);
+  if (kokusen) {
+    const jk = partida_pos.jogadores[id_atacante];
+    const ganho = Math.round(jk.ea_max * (typeof kkCfg.restaura_ea_pct === 'number' ? kkCfg.restaura_ea_pct : 0.1));
+    partida_pos = { ...partida_pos, jogadores: { ...partida_pos.jogadores, [id_atacante]: { ...jk, ea_atual: Math.min(jk.ea_max, jk.ea_atual + ganho) } } };
+  }
 
   return {
     ok: true,
