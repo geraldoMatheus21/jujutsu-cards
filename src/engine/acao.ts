@@ -282,6 +282,9 @@ function acaoAtaqueBasico(
   const alvo = partida.jogadores[id_alvo];
   const logs: LogEntry[] = [];
 
+  const comEa = Boolean(intencao.parametros?.com_ea);
+  if (comEa && atacante.estado_foguinho !== 'ON') return { ok: false, motivo: 'energia_amaldicoada_desligada', partida, logs };
+
   log(partida, logs, {
     tipo: 'acao',
     mensagem: `${atacante.ficha.name} desfere ataque básico em ${alvo.ficha.name}`,
@@ -306,7 +309,7 @@ function acaoAtaqueBasico(
     };
   }
 
-  const dano_bruto =
+  let dano_bruto =
     atacante.ficha.id.toLowerCase().includes('megumi')
       ? getAtkEfetivo(atacante) * multDanoNivel(nivel) * 0.7
       : getAtkEfetivo(atacante) * multDanoNivel(nivel);
