@@ -1,0 +1,9 @@
+{
+  "id": "20270102-034442-fila-56",
+  "descricao": "fila 56",
+  "script": "scripts/20270102-034442-fila-56.sh",
+  "sha256": "457b572984ab8ce55beeb0870c5efe0e9ebf170d5149577175202716368e07de",
+  "criado_em": "2027-01-02T06:44:43.695Z",
+  "autor": "web:fila",
+  "status": "pendente"
+}
