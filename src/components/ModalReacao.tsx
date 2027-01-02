@@ -15,7 +15,7 @@ const bAt=(p:boolean):React.CSSProperties=>({padding:'6px 12px',border:'none',bo
 return(<div style={ov} role="dialog" aria-modal="true"><div style={mo}>
 <div style={{marginBottom:12,fontSize:14}}><strong>Reação disponível</strong><div style={{fontSize:12,color:'#aaa',marginTop:4}}>{fmtG(gatilho)}</div></div>
 <div style={{display:'flex',justifyContent:'space-between',fontSize:12,color:'#bbb',marginBottom:12}}><span>Dano bruto: {dano_bruto.toFixed(2)}</span><span>EA: {ea_defensor.toFixed(2)}</span></div>
-{cartas.map(c=><div key={c.carta.id} style={row(c.pode_usar)}>
+{cartas.filter(c=>c.pode_usar).map(c=><div key={c.carta.id} style={row(c.pode_usar)}>
 <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:4}}><strong style={{fontSize:13}}>{c.carta.nome}</strong><span style={{fontSize:11,color:c.pode_usar?'#4fc3f7':'#f44336'}}>EA: {c.custo_efetivo.toFixed(2)}</span></div>
 <div style={{fontSize:11,color:'#bbb'}}>{descE(c.carta)}</div>
 {!c.pode_usar&&c.motivo&&<div style={{fontSize:11,color:'#f44336',marginTop:4}}>{c.motivo}</div>}
