@@ -325,3 +325,16 @@ export function nivelParaNumero(nivel: string): number {
   const k = nivel.trim().toLowerCase();
   return ESCALA_NIVEL[k] ?? NaN;
 }
+
+// ---- campos dos sistemas (merge de interface) ----
+export interface JogadorEstado {
+  dominio_simples?: { carga: number; turnos: number; ativo: boolean } | null;
+  amplificacao?: { ativa: boolean; usada: boolean; grau: number } | null;
+  dedo_sukuna?: { consumidos: number; ultimo_round: number; possessao_restante: number } | null;
+  inventario_sombra?: string[];
+}
+
+export interface PartidaEstado {
+  dominio?: { arquetipo: 1 | 2 | 3; ativo: boolean; turnos: number; alvos: string[]; custo_ea: number } | null;
+  barreiras_v2?: Array<{ dono: string; tipo: string; hp_max: number; hp_atual: number; ativa: boolean; nivel: number }>;
+}
