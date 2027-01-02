@@ -213,7 +213,8 @@ return(<div className="arena-combate-tatica" style={{display:'flex',flexDirectio
 </div>
 </div>)}
 {ultimo&&!ultimo.ok&&(<div style={{fontSize:11,color:'#f85149',marginBottom:6}}>⚠ {ultimo.motivo??'ação recusada'}</div>)}
-<div style={{fontSize:11,color:'#888',marginBottom:4}}>Condições:</div><div style={{display:'flex',flexWrap:'wrap',gap:6,marginBottom:8}}>{condCards.map(c=><button key={c.id} type="button" style={act} onClick={()=>ativarC(c.id)}>{c.nome}</button>)}</div>
+<div style={{fontSize:11,color:'#888',marginBottom:4}}>Condições:</div>
+<DockCondicoes itens={condCards.map(cc=>({id:cc.id,nome:cc.nome,turnos:cc.duracao_rodadas}))} onAtivar={(id)=>ativarC(id)} /><div style={{display:'flex',flexWrap:'wrap',gap:6,marginBottom:8}}>{condCards.map(c=><button key={c.id} type="button" style={act} onClick={()=>ativarC(c.id)}>{c.nome}</button>)}</div>
 <div style={{fontSize:11,color:'#ffb300',marginBottom:8}}>Movimentos neste turno: {movimentos}/3</div>
 <FilaMovimento total={3} usados={movimentos} />
 <div style={{fontSize:11,color:'#888',marginBottom:4}}>Cartas e skills ({ativo.cartas_mao.length + ativo.ficha.skills.length}):</div>
