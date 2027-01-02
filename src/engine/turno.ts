@@ -249,6 +249,25 @@ export function processarFaseResolucao(partida: PartidaEstado): PartidaEstado {
     }
   }
 
+  // --- Dreno de EA por condicoes ativas (Slot 10) ---
+  for (const id of ['p1', 'p2'] as IdJogador[]) {
+    const j = jogadores[id];
+    let ea = j.ea_atual;
+    const mantidos: typeof j.status_ativos = [];
+    for (const st of j.status_ativos) {
+      const custo = typeof st.custo_manutencao_ea === 'number' ? st.custo_manutencao_ea : 0;
+      if (custo > 0 && ea < custo) {
+        logs.push({ turno: partida.turno_atual, fase: 'resolucao', tipo: 'status', mensagem: `${st.nome} expurgada (EA insuficiente)`, autor: id });
+        continue;
+      }
+      if (custo > 0) { ea = Math.max(0, ea - custo); }
+      mantidos.push(st);
+    }
+    if (mantidos.length !== j.status_ativos.length || ea !== j.ea_atual) {
+      jogadores = { ...jogadores, [id]: { ...j, ea_atual: ea, status_ativos: mantidos } };
+    }
+  }
+
   // --- Decrementar duração global ---
   const globais_novos = partida.status_globais
     .map((st) => ({ ...st, duracao_restante: st.duracao_restante - 1 }))
