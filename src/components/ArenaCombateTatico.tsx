@@ -24,6 +24,8 @@ import{criarCursor,avancarTurno,voltarTurno,logsDoTurnoAtual,resumoCursor,type R
 import type{ReplayPayload,AcaoRegistrada}from'../engine/replayExport';
 import type{IdJogador,IntencaoAcao,JogadorEstado,LogEntry}from'../types/game';
 import{hexDistance,hexNeighbors,type Hex}from'../engine/hexGrid';
+import{hexesEmAlcance}from'../engine/alcanceHex';
+import{podeClicarHex,hexValidoParaMover}from'../engine/cliqueHex';
 import rulesGlobal from '../../data/config/rules-global.json';
 export type ModoJogo='1v1'|'cpu'|'replay';
 export interface ReacaoPendente{gatilho:GatilhoReacao;dano_bruto:number;atacante_id:IdJogador}
